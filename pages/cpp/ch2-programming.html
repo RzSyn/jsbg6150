@@ -1,12 +1,13 @@
 <!DOCTYPE html>
+
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>บทที่ 2 การเขียนโปรแกรมภาษา C++ | ครูวรายุภัสร์ ปานอำพันธ์</title>
-  <meta name="description" content="บทที่ 2 การเขียนโปรแกรมภาษา C++ — เว็บไซต์การเรียนการสอนของครูวรายุภัสร์ ปานอำพันธ์ โรงเรียนยอแซฟอุปถัมภ์ สามพราน">
-  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>บทที่ 2 การเขียนโปรแกรมภาษา C++ | ครูวรายุภัสร์ ปานอำพันธ์</title>
+<meta content="บทที่ 2 การเขียนโปรแกรมภาษา C++ — เว็บไซต์การเรียนการสอนของครูวรายุภัสร์ ปานอำพันธ์ โรงเรียนยอแซฟอุปถัมภ์ สามพราน" name="description"/>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
       --bg:#0a0a0f;--bg2:#0f0f1a;--bg3:#141424;
@@ -174,36 +175,33 @@
   </style>
 </head>
 <body>
-  
-  <!-- Top Bar -->
-  <div class="topbar">
-    <a class="back-btn" href="../../index.html">&#8592; กลับหน้าหลัก</a>
-    <div class="breadcrumb">ภาษา C/C++ &rsaquo; <span>บทที่ 2 การเขียนโปรแกรมภาษา C++</span></div>
-    <a class="src-btn" href="ch2-programming.html" target="_blank">&#128279; ต้นฉบับ 2562</a>
-  </div>
-  
-  <!-- Page Header -->
-  <div class="page-header">
-    <div class="ph-icon">💻</div>
-    <div class="ph-cat">ภาษา C/C++</div>
-    <h1 class="ph-title">บทที่ 2 การเขียนโปรแกรมภาษา C++</h1>
-  </div>
-  
-  <!-- Content -->
-  <div class="content-wrap">
-    <div class="lesson-body"><p><strong>โครงสร้างของโปรแกรมภาษาซีแบ่งออกเป็น </strong><strong>3 ส่วน </strong></p>
-<p><strong><a style="" class="thumbnail" href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/images/stories/m5/form.jpg" rel="lightbox[93]" title="" target="_blank"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/></strong><strong><br/>1. ส่วนหัวของโปรแกรม <br/></strong> ส่วนหัวของโปรแกรมนี้เรียกว่า Preprocessing Directive ใช้ระบุเพื่อบอกให้<br/>คอมไพเลอร์กระทำการใด ๆ  ก่อนการแปลผลโปรแกรม การ include library File ชื่อ<br/>iostream เข้ามาเพื่อเราจะได้ใช้ โอเปอเรเตอร์ cout ได้  โดยปกติ Compiler จะเตรียม<br/>Header File ที่จำเป็นมาให้อยู่แล้ว แต่เราสามารถสร้าง Header File ขึ้นมาใหม่ได้  <br/>ใน 1 โปรแกรมสามารถ include Header File ได้หลาย File</p>
+<!-- Top Bar -->
+<div class="topbar">
+<a class="back-btn" href="../../index.html">← กลับหน้าหลัก</a>
+<div class="breadcrumb">ภาษา C/C++ › <span>บทที่ 2 การเขียนโปรแกรมภาษา C++</span></div>
+<a class="src-btn" href="ch2-programming.html" target="_blank">🔗 ต้นฉบับ 2562</a>
+</div>
+<!-- Page Header -->
+<div class="page-header">
+<div class="ph-icon">💻</div>
+<div class="ph-cat">ภาษา C/C++</div>
+<h1 class="ph-title">บทที่ 2 การเขียนโปรแกรมภาษา C++</h1>
+</div>
+<!-- Content -->
+<div class="content-wrap">
+<div class="lesson-body"><p><strong>โครงสร้างของโปรแกรมภาษาซีแบ่งออกเป็น </strong><strong>3 ส่วน </strong></p>
+<p><strong><a class="thumbnail" href="http://joseph.ac.th" rel="lightbox[93]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><span class="new-web-warning"> (ข้อมูลอาจไม่มีเพราะเป็นเว็บใหม่)</span></a><br/></strong><strong><br/>1. ส่วนหัวของโปรแกรม <br/></strong> ส่วนหัวของโปรแกรมนี้เรียกว่า Preprocessing Directive ใช้ระบุเพื่อบอกให้<br/>คอมไพเลอร์กระทำการใด ๆ  ก่อนการแปลผลโปรแกรม การ include library File ชื่อ<br/>iostream เข้ามาเพื่อเราจะได้ใช้ โอเปอเรเตอร์ cout ได้  โดยปกติ Compiler จะเตรียม<br/>Header File ที่จำเป็นมาให้อยู่แล้ว แต่เราสามารถสร้าง Header File ขึ้นมาใหม่ได้  <br/>ใน 1 โปรแกรมสามารถ include Header File ได้หลาย File</p>
 <p>Header File สามารถเขียนได้ 2 รูปแบบ คือ<br/>- <strong>#include &lt; ชื่อเฮดเดอร์ไฟล์ &gt; </strong>คอมไพเลอร์จะทำการค้นหา Header File ที่ระบุ<br/>จากไดเรกทอรีที่ใช้สำหรับเก็บ Header File โดยเฉพาะ ( ปกติคือไดเรกทอรีชื่อ include)</p>
 <p>- <strong>#include “ ชื่อเฮดเดอร์ไฟล์ ” </strong>คอมไพเลอร์จะทำการค้นหา Header File ที่ระบุ <br/>จากไดเร็คทอรีเดียวกันกับไฟล์ source code นั้น แต้ถ้าไม่พบก็จะไปค้นหาไดเร็คทอรีที่ใช้<br/>เก็บ Header File โดยเฉพาะ</p>
 <p><strong>2. ส่วนของฟังก์ชั่นหลัก <br/></strong>- ฟังก์ชั่นหลักของภาษาซี คือ ฟังก์ชั่น main( )     main แปลว่า “ หลัก ” <br/> ดังนั้น การเขียนโปรแกรมภาษซีจึงขาดฟังก์ชั่นนี้ไม่ได้<br/>- ขอบเขตของฟังก์ชั่น เริ่มต้นที่เครื่องหมาย { และจะสิ้นสุดที่เครื่องหมาย } <br/>- int main() // มีการส่งค่าแบบ integer กลับ<br/> void main() // ไม่มีการส่งค่ากลับ<br/> การเขียน void main(void) หรือ void main( ) มีความหมายเหมือนกัน คือ <br/> ฟังก์ชั่น main( ) ไม่มีอาร์กิวเมนต์ (argument)<br/> คือไม่มีการรับค่าใด ๆ เข้ามาประมวลผลภายในฟังก์ชั่น <br/> และจะไม่มีการคืนค่าใด ๆ กลับออกไปจากฟังก์ชั่น<br/>หมายเหตุ argument  คือ  ตัวรับค่าเข้ามาในฟังก์ชั่น<br/> parameter คือ  ค่าที่ส่งไปยังฟังก์ชั่น<br/>โดยค่าของ argument และ parameter ต้องเป็นชนิดเดียวกัน</p>
-<p><a style="" class="thumbnail" href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/images/stories/m5/void.jpg" rel="lightbox[93]" title="" target="_blank"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></p>
+<p><a class="thumbnail" href="http://joseph.ac.th" rel="lightbox[93]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><span class="new-web-warning"> (ข้อมูลอาจไม่มีเพราะเป็นเว็บใหม่)</span></a></p>
 <p><strong>3. ส่วนของการเขียนโปรแกรม<br/> การแสดงข้อความในภาษา C++<br/><span style="COLOR: #008000"> cout &lt;&lt; "ข้อความที่ต้องการแสดง"; </span><br/> เมื่อรวมกับโครงสร้าง ต้องเขียนดังนี้<br/> <br/> #include &lt;iostream&gt;<br/> using <span style="COLOR: #003366; FONT-WEIGHT: bold">namespace</span> std;<br/> int main<span style="COLOR: #66cc66">(</span><span style="COLOR: #66cc66">)</span><br/> <span style="COLOR: #66cc66">{</span><br/> cout &lt;&lt; <span style="COLOR: #3366cc">" Hello world !!! "</span>;<br/> <span style="066; FONT-WEIGHT: bold">return</span> <span style="COLOR: #cc0000">0</span>;<br/> <span style="COLOR: #66cc66">}</span><br/> <br/><strong> ผลลัพท์ที่จอภาพ     Hello world !!!</strong></strong></p>
 <p><strong><strong> <span style="color: #ff0000;"> ใบงาน 1   โครงสร้างภาษา c++</span><br/> ให้นักเรียน เขียนโปรแกรมให้ได้ผลลัพท์ดังนี้<br/><br/> My name is .............  ............... <br/> Matayom .../...   No..........<br/> What do you think about Computer <span id="result_box" lang="en"><span>Language...................</span></span></strong></strong></p>
 <p><strong><strong><span lang="en"><span><br/></span></span></strong></strong></p>
 <p><strong><strong><span lang="en"><span> </span></span></strong></strong><strong><span style="0ff;">คำสั่ง ขึ้นบรรทัดใหม่ </span>มี 2 แบบคือ<br/> แบบที่ 1 ใช้ endl</strong><strong><span style="COLOR: #008000"> <br/> วิธีที่ 1 </span></strong><strong></strong><strong><span style="color: #008000;">cout &lt;&lt; " Hello world!!! " ;<br/> cout &lt;&lt; endl ; </span></strong></p>
 <p><strong><span style="color: #008000;"> </span></strong><strong><span style="color: #008000;"> วิธีที่ 2 เขียนแบบย่อ </span></strong><strong><span style="color: #008000;">cout &lt;&lt; " Hello world!!! " &lt;&lt; endl; </span></strong><strong> </strong></p>
 <p><strong> แบบที่ 2 ใช้ \n</strong><strong><span style="COLOR: #008000"> <br/></span><span style="color: #008000;"> วิธีที่ 1 </span></strong><strong><span style="color: #008000;">cout &lt;&lt; " Hello world!!! " ;<br/> cout &lt;&lt; "\n" ; </span></strong></p>
-<p><strong><span style="color: #008000;"> วิธีที่ 2 เขียนแบบย่อ </span></strong><strong><span style="color: #008000;">cout &lt;&lt; " Hello world!!! \n" ;</span></strong><strong><span style="COLOR: #008000"> </span><br/><br/> <span style="0ff;">การเขียน comment (หมายเหตุ,คำอธิบาย)</span><br/> การเขียน comment ในภาษา C++ เขียนได้ 2 รูปแบบ <br/> •  comment แบบบรรทัดเดียว ใช้เครื่องหมาย //<br/> •  comment แบบหลายบรรทัด ใช้เครื่องหมาย /* และ */<br/> ตัวอย่างการเขียน comment มาตรฐานภาษา C<br/><br/> แบบที่ 1             /* this is a C++ style comment */<br/><br/> แบบที่ 2             /* this is a c++ <br/> style comment */<br/><br/> แบบที่ 3             // this is a C++ style comment<br/><br/> การเขียน comment มีความจำเป็น กรณีโปรแกรมเมอร์ ต้องการใส่หมายเหตุในโปรแกรม<br/><br/><a style="" class="thumbnail" href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/images/stories/m5/test.jpg" rel="lightbox[93]" title="" target="_blank"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/></strong></p>
+<p><strong><span style="color: #008000;"> วิธีที่ 2 เขียนแบบย่อ </span></strong><strong><span style="color: #008000;">cout &lt;&lt; " Hello world!!! \n" ;</span></strong><strong><span style="COLOR: #008000"> </span><br/><br/> <span style="0ff;">การเขียน comment (หมายเหตุ,คำอธิบาย)</span><br/> การเขียน comment ในภาษา C++ เขียนได้ 2 รูปแบบ <br/> •  comment แบบบรรทัดเดียว ใช้เครื่องหมาย //<br/> •  comment แบบหลายบรรทัด ใช้เครื่องหมาย /* และ */<br/> ตัวอย่างการเขียน comment มาตรฐานภาษา C<br/><br/> แบบที่ 1             /* this is a C++ style comment */<br/><br/> แบบที่ 2             /* this is a c++ <br/> style comment */<br/><br/> แบบที่ 3             // this is a C++ style comment<br/><br/> การเขียน comment มีความจำเป็น กรณีโปรแกรมเมอร์ ต้องการใส่หมายเหตุในโปรแกรม<br/><br/><a class="thumbnail" href="http://joseph.ac.th" rel="lightbox[93]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><span class="new-web-warning"> (ข้อมูลอาจไม่มีเพราะเป็นเว็บใหม่)</span></a><br/></strong></p>
 <p> </p>
 <p><strong> </strong> <strong><strong> <span style="color: #ff0000;"> ใบงาน 2   โครงสร้างภาษา c++<br/> <span style="color: #333300;">ให้นักเรียนออกแบบชิ้นงานอิสระ เป็นรูปคน สัตว์ สิ่งของ ตามจินตนาการ <br/> โดยใช้สัญญลักษณ์ * ในการวาดรูป ไม่น้อยกว่า 10 บรรทัด <br/> นำข้อความในใบงานที่1 มาใส่เป็น comment ไว้ หลังจากนั้นจึงทำงาน<br/> ตามใบงานที่2</span></span></strong></strong></p>
 <p> </p>
@@ -217,12 +215,10 @@
 <p><strong> </strong></p>
 <p> </p>
 <p> </p></div>
+</div>
+<!-- Footer -->
+<div class="page-footer">
+    เนื้อหาจาก <a href="ch2-programming.html" target="_blank">jsbg.joseph.ac.th/6150</a> — ครูวรายุภัสร์ ปานอำพันธ์  ·  โรงเรียนยอแซฟอุปถัมภ์ สามพราน
   </div>
-  
-  <!-- Footer -->
-  <div class="page-footer">
-    เนื้อหาจาก <a href="ch2-programming.html" target="_blank">jsbg.joseph.ac.th/6150</a> — ครูวรายุภัสร์ ปานอำพันธ์ &nbsp;·&nbsp; โรงเรียนยอแซฟอุปถัมภ์ สามพราน
-  </div>
-
 </body>
 </html>

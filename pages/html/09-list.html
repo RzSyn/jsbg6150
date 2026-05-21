@@ -1,12 +1,13 @@
 <!DOCTYPE html>
+
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>การใช้ List — ครูปู · Kru Pu</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>การใช้ List — ครูปู · Kru Pu</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
@@ -153,36 +154,30 @@
     </style>
 </head>
 <body>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-
-    <!-- Top navigation bar -->
-    <header class="topbar">
-        <a class="topbar-brand" href="../../index.html">
-            <div class="topbar-logo">KP</div>
-            <span class="topbar-name">ครูปู</span>
-        </a>
-        <span class="topbar-sep">/</span>
-        <span class="topbar-lesson">การใช้ List</span>
-        <a class="back-btn" href="../../index.html">← หน้าหลัก</a>
-    </header>
-
-    <div class="page-wrap">
-        <!-- Lesson Header -->
-        <div class="lesson-header">
-            <div class="lesson-tag">📖 บทเรียน</div>
-            <h1 class="lesson-title">การใช้ List</h1>
-        </div>
-
-        <!-- Lesson Content -->
-        <div class="content-card">
-            <table class="contentpaneopen">
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<!-- Top navigation bar -->
+<header class="topbar">
+<a class="topbar-brand" href="../../index.html">
+<div class="topbar-logo">KP</div>
+<span class="topbar-name">ครูปู</span>
+</a>
+<span class="topbar-sep">/</span>
+<span class="topbar-lesson">การใช้ List</span>
+<a class="back-btn" href="../../index.html">← หน้าหลัก</a>
+</header>
+<div class="page-wrap">
+<!-- Lesson Header -->
+<div class="lesson-header">
+<div class="lesson-tag">📖 บทเรียน</div>
+<h1 class="lesson-title">การใช้ List</h1>
+</div>
+<!-- Lesson Content -->
+<div class="content-card">
+<table class="contentpaneopen">
 <tr>
 <td class="contentheading" width="100%">
 					09 การใช้ลิสต์ (List)			</td>
-
-
-
 </tr>
 </table><table class="contentpaneopen">
 <tr>
@@ -198,7 +193,7 @@
 </tr>
 <tr>
 <td valign="top">
-<p><a href="https://web.archive.org/web/20190825064952/https://www.google.com/url?sa=t&amp;rct=j&amp;q=&amp;esrc=s&amp;source=web&amp;cd=1&amp;cad=rja&amp;uact=8&amp;ved=2ahUKEwj49ZLe4arfAhXKMo8KHbe0CVUQFjAAegQIChAB&amp;url=http%3A%2F%2Fwww.kts.ac.th%2Fkts%2Fkanghan%2Fhtml%2Funit402.htm&amp;usg=AOvVaw1MQf-GmLt-bXJ0Iqyz95NB">
+<p><a href="https://www.google.com/url?sa=t&amp;rct=j&amp;q=&amp;esrc=s&amp;source=web&amp;cd=1&amp;cad=rja&amp;uact=8&amp;ved=2ahUKEwj49ZLe4arfAhXKMo8KHbe0CVUQFjAAegQIChAB&amp;url=http%3A%2F%2Fwww.kts.ac.th%2Fkts%2Fkanghan%2Fhtml%2Funit402.htm&amp;usg=AOvVaw1MQf-GmLt-bXJ0Iqyz95NB">
 <h3>การใช้ลิสต์ (List) ในการสร้างรายการแบบต่าง ๆ</h3>
 </a></p>
 <p>การนำเสนอข้อมูลต่าง ๆ ในเว็บเพจให้น่าสนใจ คือ แยกข้อมูลออกเป็นประเด็น โดยการจัดเป็นรายการ หรือที่เราเรียกว่า        List  ซึ่ง       มีอยู่ด้วยการหลายแบบ       แต่ที่นิยมใช้งานในปัจจุบันและพบบ่อยที่สุดมี 2 แบบ คือ<br/> <span> 1.การสร้างรายการ (List) แบบไม่มีลำดับ       (Unordered List)</span> โดยใช้แท็ก &lt;ul&gt; ร่วมกับแท็ก &lt;li&gt;<br/> <span> 2.การสร้างรายการ (List) แบบมีลำดับ (Order List)</span> โดยใช้แท็ก &lt;ol&gt; ร่วมกับแท็ก &lt;li&gt;<br/> ดังต่อไปนี้</p>
@@ -216,16 +211,15 @@
 <p> </p>
 <p>&lt;html&gt;<br/> &lt;head&gt;<br/> &lt;title&gt;List แบบลำดับ &lt;/title&gt;<br/> &lt;/head&gt;<br/> &lt;body&gt;การเขียนเว็บเพจ&lt;br&gt;<br/> &lt;hr&gt;<br/> <span>&lt;ol type="1" <span>start="7"</span>&gt;<br/> รายการแบบแสดงลำดับ<br/> &lt;li&gt;รายการที่1&lt;/li&gt;<br/> &lt;li&gt;รายการที่2&lt;/li&gt;<br/> &lt;li&gt;รายการที่3&lt;/li&gt;<br/> &lt;li <span>value="15"</span> &gt;รายการที่4&lt;/li&gt;<br/> &lt;/ol&gt;</span><br/> &lt;/body&gt;<br/> &lt;/html&gt;</p>
 <p> </p>
-<p>&lt;html&gt;<br/> &lt;head&gt;<br/> &lt;title&gt;List แบบซ้อนกัน &lt;/title&gt;<br/>&lt;/head&gt;<br/>&lt;body&gt;การเขียนเว็บเพจ&lt;br&gt;<br/>&lt;hr&gt;<a href="https://web.archive.org/web/20190825064952/http://school.obec.go.th/pp_school/html/ol3.html" target="_blank"><br/> </a><span>&lt;ol type="1"&gt;<br/> &lt;li&gt;ทุเรียนพันธ์ใดเป็นที่นิยมมากที่สุด&lt;/li&gt;<br/> <span>&lt;ol type="a"&gt; <br/> &lt;li&gt;ชะนี&lt;/li&gt;<br/> &lt;li&gt;หมอนทอง&lt;/li&gt;<br/> &lt;li&gt;กระดุม&lt;/li&gt;<br/> &lt;li&gt;รวงทอง&lt;/li&gt;<br/> &lt;/ol&gt;</span><br/> &lt;li&gt;หนังสือยอดนิยมได้แก่&lt;/li&gt;<br/> <span>&lt;ol type="i"&gt; <br/> &lt;li&gt;คอมพิวเตอร์&lt;/li&gt;<br/> &lt;li&gt;นวนิยาย&lt;/li&gt;<br/> &lt;li&gt;ประวัติศาสตร์&lt;/li&gt;<br/> &lt;li&gt;วารสาร&lt;/li&gt;<br/> &lt;/ol&gt;</span><br/> &lt;/ol&gt;</span><a href="https://web.archive.org/web/20190825064952/http://school.obec.go.th/pp_school/html/ol3.html" target="_blank"><br/> </a>&lt;/body&gt;<br/> &lt;/html&gt;</p>
+<p>&lt;html&gt;<br/> &lt;head&gt;<br/> &lt;title&gt;List แบบซ้อนกัน &lt;/title&gt;<br/>&lt;/head&gt;<br/>&lt;body&gt;การเขียนเว็บเพจ&lt;br&gt;<br/>&lt;hr&gt;<a class="broken-link" href="http://school.obec.go.th/pp_school/html/ol3.html" target="_blank"><br/> <span class="broken-link"> (ลิงค์ไม่สามารถใช้งานได้)</span></a><span>&lt;ol type="1"&gt;<br/> &lt;li&gt;ทุเรียนพันธ์ใดเป็นที่นิยมมากที่สุด&lt;/li&gt;<br/> <span>&lt;ol type="a"&gt; <br/> &lt;li&gt;ชะนี&lt;/li&gt;<br/> &lt;li&gt;หมอนทอง&lt;/li&gt;<br/> &lt;li&gt;กระดุม&lt;/li&gt;<br/> &lt;li&gt;รวงทอง&lt;/li&gt;<br/> &lt;/ol&gt;</span><br/> &lt;li&gt;หนังสือยอดนิยมได้แก่&lt;/li&gt;<br/> <span>&lt;ol type="i"&gt; <br/> &lt;li&gt;คอมพิวเตอร์&lt;/li&gt;<br/> &lt;li&gt;นวนิยาย&lt;/li&gt;<br/> &lt;li&gt;ประวัติศาสตร์&lt;/li&gt;<br/> &lt;li&gt;วารสาร&lt;/li&gt;<br/> &lt;/ol&gt;</span><br/> &lt;/ol&gt;</span><a class="broken-link" href="http://school.obec.go.th/pp_school/html/ol3.html" target="_blank"><br/> <span class="broken-link"> (ลิงค์ไม่สามารถใช้งานได้)</span></a>&lt;/body&gt;<br/> &lt;/html&gt;</p>
 </td>
 </tr>
 </table>
-        </div>
-
-        <!-- Footer back button -->
-        <div class="lesson-footer">
-            <a class="footer-back" href="../../index.html">← กลับไปหน้าหลัก</a>
-        </div>
-    </div>
+</div>
+<!-- Footer back button -->
+<div class="lesson-footer">
+<a class="footer-back" href="../../index.html">← กลับไปหน้าหลัก</a>
+</div>
+</div>
 </body>
 </html>

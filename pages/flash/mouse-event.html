@@ -1,12 +1,13 @@
 <!DOCTYPE html>
+
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mouse Event — ครูปู · Kru Pu</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mouse Event — ครูปู · Kru Pu</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
@@ -153,36 +154,30 @@
     </style>
 </head>
 <body>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-
-    <!-- Top navigation bar -->
-    <header class="topbar">
-        <a class="topbar-brand" href="../../index.html">
-            <div class="topbar-logo">KP</div>
-            <span class="topbar-name">ครูปู</span>
-        </a>
-        <span class="topbar-sep">/</span>
-        <span class="topbar-lesson">Mouse Event</span>
-        <a class="back-btn" href="../../index.html">← หน้าหลัก</a>
-    </header>
-
-    <div class="page-wrap">
-        <!-- Lesson Header -->
-        <div class="lesson-header">
-            <div class="lesson-tag">📖 บทเรียน</div>
-            <h1 class="lesson-title">Mouse Event</h1>
-        </div>
-
-        <!-- Lesson Content -->
-        <div class="content-card">
-            <table class="contentpaneopen">
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<!-- Top navigation bar -->
+<header class="topbar">
+<a class="topbar-brand" href="../../index.html">
+<div class="topbar-logo">KP</div>
+<span class="topbar-name">ครูปู</span>
+</a>
+<span class="topbar-sep">/</span>
+<span class="topbar-lesson">Mouse Event</span>
+<a class="back-btn" href="../../index.html">← หน้าหลัก</a>
+</header>
+<div class="page-wrap">
+<!-- Lesson Header -->
+<div class="lesson-header">
+<div class="lesson-tag">📖 บทเรียน</div>
+<h1 class="lesson-title">Mouse Event</h1>
+</div>
+<!-- Lesson Content -->
+<div class="content-card">
+<table class="contentpaneopen">
 <tr>
 <td class="contentheading" width="100%">
 					Mouse Event			</td>
-
-
-
 </tr>
 </table><table class="contentpaneopen">
 <tr>
@@ -211,11 +206,11 @@
 <hr/>
 <p> </p>
 <p>ซึ่งในหัวข้อนี้ เราจะทำ "ปุ่มคำสั่ง" ซึ่งมีขั้นตอนดังนี้</p>
-<p>1.เปิดโปรแกรม Flach CS5&gt;Create New&gt;Actionscript 3.0<br/><br/><a class="thumbnail" href="https://web.archive.org/web/20181226230937/http://jsbg.joseph.ac.th/6150/images/stories/MouseEvent/1.jpg" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/><br/>2.สร้างเลเยอร์ใหม่ 3 ตัวคือ<br/>- Action<br/>- Button<br/>- Page<br/>โดยสร้างคีย์เฟรมโดยกด F6 ที่เฟรมที่ 2 ทั้ง 3 เลเยอร์<br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></p>
-<p>3.ที่เลเยอร์ Page พิมพ์ตัวเลข 1 และ 2 ขนาด 100pt ไว้ที่เฟรมที่ 1 และ 2 ตามลำดับ<br/><br/><a class="thumbnail" href="https://web.archive.org/web/20181226230937/http://jsbg.joseph.ac.th/6150/images/stories/MouseEvent/3-1.1.jpg" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/><a class="thumbnail" href="https://web.archive.org/web/20181226230937/http://jsbg.joseph.ac.th/6150/images/stories/MouseEvent/3-2.1.jpg" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>4.ที่เฟรมที่ 1 ของเลเยอร์ Button วาดรูปร่างมาตรฐานขึ้นมา 1 รูป (วงกลม สามเหลี่ยม สี่เหลี่ยม ฯลฯ) ไว้ใต้เลข 1 มุมขวามือ<br/><br/><a class="thumbnail" href="https://web.archive.org/web/20181226230937/http://jsbg.joseph.ac.th/6150/images/stories/MouseEvent/4.1.jpg" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>5.คลิกขวาที่รูปที่เราวาด&gt;covert to symbol..<br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>6.ตั้งชื่อว่า Shape แล้วกด OK<br/><br/><a class="thumbnail" href="https://web.archive.org/web/20181226230937/http://jsbg.joseph.ac.th/6150/images/stories/MouseEvent/6.jpg" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/><br/>7.คลิกที่รูป 1 ครั้ง ที่แท็บ properties ใส่คำว่า bt1 ลงในช่อง instant name<br/><br/><a class="thumbnail" href="https://web.archive.org/web/20181226230937/http://jsbg.joseph.ac.th/6150/images/stories/MouseEvent/7.jpg" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/><br/>8.คลิกที่เฟรมที่ 2 ของเลเยอร์ Button ลาก Symbol ชื่อ Shape ที่วาดไว้จาก Library มาวางไว้ใต้เลข 2 มุมซ้ายมือ<br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>9.คลิกที่รูปใหม่ 1 ครั้ง ที่แท็บ properties ใส่คำว่า bt2 ลงในช่อง instant name<br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>10.คลิกที่เฟรมที่ 1 ของเลเยอร์ Action แล้ว คลิกขวา&gt;action<br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>11.พิมพ์โค้ดดังนี้</p>
-<p><span style=""><a class="thumbnail" href="https://web.archive.org/web/20181226230937/http://jsbg.joseph.ac.th/6150/images/stories/MouseEvent/11_2.jpg" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></span></p>
+<p>1.เปิดโปรแกรม Flach CS5&gt;Create New&gt;Actionscript 3.0<br/><br/><a class="thumbnail" href="http://joseph.ac.th" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><span class="new-web-warning"> (ข้อมูลอาจไม่มีเพราะเป็นเว็บใหม่)</span></a><br/><br/>2.สร้างเลเยอร์ใหม่ 3 ตัวคือ<br/>- Action<br/>- Button<br/>- Page<br/>โดยสร้างคีย์เฟรมโดยกด F6 ที่เฟรมที่ 2 ทั้ง 3 เลเยอร์<br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></p>
+<p>3.ที่เลเยอร์ Page พิมพ์ตัวเลข 1 และ 2 ขนาด 100pt ไว้ที่เฟรมที่ 1 และ 2 ตามลำดับ<br/><br/><a class="thumbnail" href="http://joseph.ac.th" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><span class="new-web-warning"> (ข้อมูลอาจไม่มีเพราะเป็นเว็บใหม่)</span></a><br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/><a class="thumbnail" href="http://joseph.ac.th" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><span class="new-web-warning"> (ข้อมูลอาจไม่มีเพราะเป็นเว็บใหม่)</span></a><br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>4.ที่เฟรมที่ 1 ของเลเยอร์ Button วาดรูปร่างมาตรฐานขึ้นมา 1 รูป (วงกลม สามเหลี่ยม สี่เหลี่ยม ฯลฯ) ไว้ใต้เลข 1 มุมขวามือ<br/><br/><a class="thumbnail" href="http://joseph.ac.th" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><span class="new-web-warning"> (ข้อมูลอาจไม่มีเพราะเป็นเว็บใหม่)</span></a><br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>5.คลิกขวาที่รูปที่เราวาด&gt;covert to symbol..<br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>6.ตั้งชื่อว่า Shape แล้วกด OK<br/><br/><a class="thumbnail" href="http://joseph.ac.th" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><span class="new-web-warning"> (ข้อมูลอาจไม่มีเพราะเป็นเว็บใหม่)</span></a><br/><br/>7.คลิกที่รูป 1 ครั้ง ที่แท็บ properties ใส่คำว่า bt1 ลงในช่อง instant name<br/><br/><a class="thumbnail" href="http://joseph.ac.th" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><span class="new-web-warning"> (ข้อมูลอาจไม่มีเพราะเป็นเว็บใหม่)</span></a><br/><br/>8.คลิกที่เฟรมที่ 2 ของเลเยอร์ Button ลาก Symbol ชื่อ Shape ที่วาดไว้จาก Library มาวางไว้ใต้เลข 2 มุมซ้ายมือ<br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>9.คลิกที่รูปใหม่ 1 ครั้ง ที่แท็บ properties ใส่คำว่า bt2 ลงในช่อง instant name<br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>10.คลิกที่เฟรมที่ 1 ของเลเยอร์ Action แล้ว คลิกขวา&gt;action<br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>11.พิมพ์โค้ดดังนี้</p>
+<p><span style=""><a class="thumbnail" href="http://joseph.ac.th" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><span class="new-web-warning"> (ข้อมูลอาจไม่มีเพราะเป็นเว็บใหม่)</span></a></span></p>
 <p><span style="color: #339966;"></span>12.คลิกที่เฟรมที่ 2 ของเลเยอร์ Action แล้ว คลิกซ้าย<br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>13.พิมพ์โค้ดดังนี้</p>
-<p style="text-align: left;"><span style=""><a class="thumbnail" href="https://web.archive.org/web/20181226230937/http://jsbg.joseph.ac.th/6150/images/stories/MouseEvent/13_2.jpg" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/></span><br/>14.Ctrl+Enter ดูผล จะได้ว่าเมื่อคลิกที่รูปร่างที่เราวาดไว้ (Shape) จะเปลี่ยนหน้าที่มีตัวเลข 1 และ 2 ไปมา</p>
+<p style="text-align: left;"><span style=""><a class="thumbnail" href="http://joseph.ac.th" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><span class="new-web-warning"> (ข้อมูลอาจไม่มีเพราะเป็นเว็บใหม่)</span></a><br/></span><br/>14.Ctrl+Enter ดูผล จะได้ว่าเมื่อคลิกที่รูปร่างที่เราวาดไว้ (Shape) จะเปลี่ยนหน้าที่มีตัวเลข 1 และ 2 ไปมา</p>
 <p style="text-align: left;">
 <!-- JoomlaWorks "AllVideos" Plugin (v4.1) starts here -->
 <div class="avPlayerWrapper">
@@ -240,12 +235,11 @@
 		Last Updated on Friday, 30 November 2012 04:33	</td>
 </tr>
 </table>
-        </div>
-
-        <!-- Footer back button -->
-        <div class="lesson-footer">
-            <a class="footer-back" href="../../index.html">← กลับไปหน้าหลัก</a>
-        </div>
-    </div>
+</div>
+<!-- Footer back button -->
+<div class="lesson-footer">
+<a class="footer-back" href="../../index.html">← กลับไปหน้าหลัก</a>
+</div>
+</div>
 </body>
 </html>

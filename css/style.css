@@ -1330,3 +1330,15 @@ footer {
   .hero-stem-pills { gap: 8px; }
   .stem-pill { padding: 8px 18px; font-size: 13px; }
 }
+
+
+/* Link Warnings */
+.broken-link {
+  color: #ff4d4f !important;
+  text-decoration: underline;
+}
+.new-web-warning {
+  color: #faad14;
+  font-size: 0.9em;
+  font-style: italic;
+}
