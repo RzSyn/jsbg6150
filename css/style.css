@@ -1342,3 +1342,17 @@ footer {
   font-size: 0.9em;
   font-style: italic;
 }
+
+
+/* Broken Link Alert Banner */
+.broken-link-alert {
+  background-color: rgba(255, 77, 79, 0.1);
+  color: #ff4d4f;
+  border: 1px solid #ff4d4f;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
