@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บทที่ 2 การเขียนโปรแกรมภาษา C++ | ครูวรายุภัสร์ ปานอำพันธ์</title>
+  <meta name="description" content="บทที่ 2 การเขียนโปรแกรมภาษา C++ — เว็บไซต์การเรียนการสอนของครูวรายุภัสร์ ปานอำพันธ์ โรงเรียนยอแซฟอุปถัมภ์ สามพราน">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0a0a0f;--bg2:#0f0f1a;--bg3:#141424;
+      --glass:rgba(255,255,255,0.05);--glass-b:rgba(255,255,255,0.09);
+      --purple:#10b981;--accent:#a78bfa;
+      --text:#f1f5f9;--text2:#94a3b8;--text3:#475569;
+      --border:rgba(255,255,255,0.08);
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;min-height:100vh;}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--purple);border-radius:3px}
+    
+    /* === TOP BAR === */
+    .topbar{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 32px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+    .back-btn{display:flex;align-items:center;gap:7px;color:var(--accent);text-decoration:none;font-size:14px;font-weight:700;padding:7px 16px;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.2);border-radius:100px;transition:all 0.3s;white-space:nowrap}
+    .back-btn:hover{background:rgba(124,58,237,0.22);transform:translateX(-2px)}
+    .breadcrumb{font-size:13px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+    .breadcrumb span{color:#10b981}
+    .src-btn{display:flex;align-items:center;gap:7px;color:var(--text3);text-decoration:none;font-size:12px;padding:6px 14px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:100px;transition:all 0.3s;margin-left:auto;white-space:nowrap}
+    .src-btn:hover{color:var(--text2);border-color:rgba(255,255,255,0.18)}
+    
+    /* === PAGE HEADER === */
+    .page-header{background:linear-gradient(135deg,rgba(10,10,15,0.8),rgba(30,10,60,0.6));border-bottom:1px solid var(--border);padding:40px 80px 32px;position:relative;overflow:hidden}
+    .page-header::before{content:'';position:absolute;top:-60%;right:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(124,58,237,0.12),transparent 60%);pointer-events:none}
+    .ph-icon{font-size:36px;margin-bottom:12px}
+    .ph-cat{font-size:11px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+    .ph-title{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:800;line-height:1.25;background:linear-gradient(135deg,#fff 20%,#10b981 80%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    
+    /* === CONTENT AREA === */
+    .content-wrap{max-width:900px;margin:0 auto;padding:48px 40px 80px}
+    
+    /* === LESSON BODY (original content styles overridden) === */
+    .lesson-body{color:var(--text2);font-size:16px;line-height:1.9}
+    .lesson-body h1,.lesson-body h2,.lesson-body h3,.lesson-body h4{
+      color:var(--text);font-weight:700;margin:2rem 0 0.8rem;
+      padding-left:14px;border-left:3px solid #10b981;
+    }
+    .lesson-body h1{font-size:1.8rem;border-left-width:4px}
+    .lesson-body h2{font-size:1.4rem}
+    .lesson-body h3{font-size:1.2rem}
+    .lesson-body p{margin-bottom:1rem;color:var(--text2)}
+    .lesson-body strong,.lesson-body b{color:var(--text);font-weight:700}
+    .lesson-body em,.lesson-body i{color:#10b981;font-style:normal;font-weight:600}
+    
+    .lesson-body a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(167,139,250,0.3);transition:border-color 0.2s}
+    .lesson-body a:hover{border-color:var(--accent)}
+    
+    .lesson-body ul,.lesson-body ol{padding-left:24px;margin-bottom:1rem;}
+    .lesson-body li{margin-bottom:0.4rem;color:var(--text2)}
+    .lesson-body li::marker{color:#10b981}
+    
+    .lesson-body table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:14px;background:var(--glass);border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+    .lesson-body th{background:rgba(124,58,237,0.15);color:var(--text);font-weight:700;padding:12px 16px;text-align:left;border-bottom:1px solid var(--border)}
+    .lesson-body td{padding:10px 16px;color:var(--text2);border-bottom:1px solid rgba(255,255,255,0.04)}
+    .lesson-body tr:last-child td{border-bottom:none}
+    .lesson-body tr:hover td{background:rgba(255,255,255,0.03)}
+    
+    .lesson-body img{max-width:100%;border-radius:12px;margin:1rem 0;border:1px solid var(--border);box-shadow:0 4px 20px rgba(0,0,0,0.4);display:block}
+    .lesson-body center{text-align:center;margin:1rem 0}
+    .lesson-body center img{margin:0 auto;display:inline-block}
+    
+    /* Code blocks */
+    .lesson-body pre,.lesson-body code{
+      font-family:'JetBrains Mono',monospace;
+      background:rgba(0,0,0,0.4);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:8px;
+      font-size:13px;color:#e2e8f0;
+    }
+    .lesson-body code{padding:2px 8px;border-radius:4px}
+    .lesson-body pre{padding:16px 20px;overflow-x:auto;margin:1rem 0;line-height:1.6}
+    .lesson-body pre code{background:none;border:none;padding:0;font-size:inherit}
+    
+    /* Box styles from original */
+    .lesson-body .box,.lesson-body .note,.lesson-body blockquote{
+      background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.2);
+      border-left:3px solid #10b981;border-radius:8px;
+      padding:16px 20px;margin:1.2rem 0;color:var(--text2)
+    }
+    
+    /* Font color overrides from original site */
+    .lesson-body [color],[style*="color:red"],[style*="color:blue"],[style*="color:green"]{
+      /* Keep original colors but slightly adjusted for dark bg */
+    }
+    .lesson-body font[color="red"]{color:#f87171!important}
+    .lesson-body font[color="blue"]{color:#60a5fa!important}
+    .lesson-body font[color="green"]{color:#34d399!important}
+    .lesson-body font[color="#FF0000"]{color:#f87171!important}
+    .lesson-body font[color="#0000FF"]{color:#60a5fa!important}
+    .lesson-body font[color="#006600"],.lesson-body font[color="#009900"]{color:#34d399!important}
+    .lesson-body font{color:inherit}
+    
+    /* No content */
+    .no-content{text-align:center;padding:80px 40px;color:var(--text3)}
+    .nc-icon{font-size:64px;margin-bottom:20px;opacity:0.5}
+    .nc-link{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3);border-radius:100px;color:var(--accent);text-decoration:none;font-weight:600;margin-top:16px;transition:all 0.3s}
+    .nc-link:hover{background:rgba(124,58,237,0.25)}
+    
+    /* Footer */
+    .page-footer{text-align:center;padding:24px 40px;border-top:1px solid var(--border);color:var(--text3);font-size:13px;margin-top:40px}
+    .page-footer a{color:var(--accent);text-decoration:none}
+    
+    /* Responsive */
+    @media(max-width:768px){
+      .topbar,.content-wrap{padding-left:20px;padding-right:20px}
+      .page-header{padding:32px 20px 24px}
+      .src-btn{display:none}
+    }
+  
+    /* === MODERN PREVENTATIVE GALLERY OVERRIDES === */
+    .sigFreeContainer {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)) !important;
+      gap: 16px !important;
+      list-style: none !important;
+      padding: 0 !important;
+      margin: 2rem 0 !important;
+    }
+    .sigFreeThumb {
+      margin: 0 !important;
+      background: var(--glass) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      aspect-ratio: 4/3 !important;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .sigFreeThumb:hover {
+      transform: translateY(-4px) scale(1.02) !important;
+      border-color: var(--purple) !important;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25) !important;
+    }
+    .sigFreeLinkOuterWrapper, .sigFreeLinkWrapper, .sigFreeLink {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .sigFreeImg {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      background-size: cover !important;
+      background-position: center !important;
+      background-repeat: no-repeat !important;
+      opacity: 0.85 !important;
+      transition: all 0.3s ease !important;
+      border: none !important;
+      box-shadow: none !important;
+      margin: 0 !important;
+    }
+    .sigFreeThumb:hover .sigFreeImg {
+      opacity: 1 !important;
+    }
+    /* Hide transparent placeholder gif and show background image */
+    .sigFreeImg[src*="transparent.gif"] {
+      object-position: -9999px -9999px !important;
+    }
+
+  </style>
+</head>
+<body>
+  
+  <!-- Top Bar -->
+  <div class="topbar">
+    <a class="back-btn" href="../../index.html">&#8592; กลับหน้าหลัก</a>
+    <div class="breadcrumb">ภาษา C/C++ &rsaquo; <span>บทที่ 2 การเขียนโปรแกรมภาษา C++</span></div>
+    <a class="src-btn" href="ch2-programming.html" target="_blank">&#128279; ต้นฉบับ 2562</a>
+  </div>
+  
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="ph-icon">💻</div>
+    <div class="ph-cat">ภาษา C/C++</div>
+    <h1 class="ph-title">บทที่ 2 การเขียนโปรแกรมภาษา C++</h1>
+  </div>
+  
+  <!-- Content -->
+  <div class="content-wrap">
+    <div class="lesson-body"><p><strong>โครงสร้างของโปรแกรมภาษาซีแบ่งออกเป็น </strong><strong>3 ส่วน </strong></p>
+<p><strong><a style="" class="thumbnail" href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/images/stories/m5/form.jpg" rel="lightbox[93]" title="" target="_blank"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/></strong><strong><br/>1. ส่วนหัวของโปรแกรม <br/></strong> ส่วนหัวของโปรแกรมนี้เรียกว่า Preprocessing Directive ใช้ระบุเพื่อบอกให้<br/>คอมไพเลอร์กระทำการใด ๆ  ก่อนการแปลผลโปรแกรม การ include library File ชื่อ<br/>iostream เข้ามาเพื่อเราจะได้ใช้ โอเปอเรเตอร์ cout ได้  โดยปกติ Compiler จะเตรียม<br/>Header File ที่จำเป็นมาให้อยู่แล้ว แต่เราสามารถสร้าง Header File ขึ้นมาใหม่ได้  <br/>ใน 1 โปรแกรมสามารถ include Header File ได้หลาย File</p>
+<p>Header File สามารถเขียนได้ 2 รูปแบบ คือ<br/>- <strong>#include &lt; ชื่อเฮดเดอร์ไฟล์ &gt; </strong>คอมไพเลอร์จะทำการค้นหา Header File ที่ระบุ<br/>จากไดเรกทอรีที่ใช้สำหรับเก็บ Header File โดยเฉพาะ ( ปกติคือไดเรกทอรีชื่อ include)</p>
+<p>- <strong>#include “ ชื่อเฮดเดอร์ไฟล์ ” </strong>คอมไพเลอร์จะทำการค้นหา Header File ที่ระบุ <br/>จากไดเร็คทอรีเดียวกันกับไฟล์ source code นั้น แต้ถ้าไม่พบก็จะไปค้นหาไดเร็คทอรีที่ใช้<br/>เก็บ Header File โดยเฉพาะ</p>
+<p><strong>2. ส่วนของฟังก์ชั่นหลัก <br/></strong>- ฟังก์ชั่นหลักของภาษาซี คือ ฟังก์ชั่น main( )     main แปลว่า “ หลัก ” <br/> ดังนั้น การเขียนโปรแกรมภาษซีจึงขาดฟังก์ชั่นนี้ไม่ได้<br/>- ขอบเขตของฟังก์ชั่น เริ่มต้นที่เครื่องหมาย { และจะสิ้นสุดที่เครื่องหมาย } <br/>- int main() // มีการส่งค่าแบบ integer กลับ<br/> void main() // ไม่มีการส่งค่ากลับ<br/> การเขียน void main(void) หรือ void main( ) มีความหมายเหมือนกัน คือ <br/> ฟังก์ชั่น main( ) ไม่มีอาร์กิวเมนต์ (argument)<br/> คือไม่มีการรับค่าใด ๆ เข้ามาประมวลผลภายในฟังก์ชั่น <br/> และจะไม่มีการคืนค่าใด ๆ กลับออกไปจากฟังก์ชั่น<br/>หมายเหตุ argument  คือ  ตัวรับค่าเข้ามาในฟังก์ชั่น<br/> parameter คือ  ค่าที่ส่งไปยังฟังก์ชั่น<br/>โดยค่าของ argument และ parameter ต้องเป็นชนิดเดียวกัน</p>
+<p><a style="" class="thumbnail" href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/images/stories/m5/void.jpg" rel="lightbox[93]" title="" target="_blank"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></p>
+<p><strong>3. ส่วนของการเขียนโปรแกรม<br/> การแสดงข้อความในภาษา C++<br/><span style="COLOR: #008000"> cout &lt;&lt; "ข้อความที่ต้องการแสดง"; </span><br/> เมื่อรวมกับโครงสร้าง ต้องเขียนดังนี้<br/> <br/> #include &lt;iostream&gt;<br/> using <span style="COLOR: #003366; FONT-WEIGHT: bold">namespace</span> std;<br/> int main<span style="COLOR: #66cc66">(</span><span style="COLOR: #66cc66">)</span><br/> <span style="COLOR: #66cc66">{</span><br/> cout &lt;&lt; <span style="COLOR: #3366cc">" Hello world !!! "</span>;<br/> <span style="066; FONT-WEIGHT: bold">return</span> <span style="COLOR: #cc0000">0</span>;<br/> <span style="COLOR: #66cc66">}</span><br/> <br/><strong> ผลลัพท์ที่จอภาพ     Hello world !!!</strong></strong></p>
+<p><strong><strong> <span style="color: #ff0000;"> ใบงาน 1   โครงสร้างภาษา c++</span><br/> ให้นักเรียน เขียนโปรแกรมให้ได้ผลลัพท์ดังนี้<br/><br/> My name is .............  ............... <br/> Matayom .../...   No..........<br/> What do you think about Computer <span id="result_box" lang="en"><span>Language...................</span></span></strong></strong></p>
+<p><strong><strong><span lang="en"><span><br/></span></span></strong></strong></p>
+<p><strong><strong><span lang="en"><span> </span></span></strong></strong><strong><span style="0ff;">คำสั่ง ขึ้นบรรทัดใหม่ </span>มี 2 แบบคือ<br/> แบบที่ 1 ใช้ endl</strong><strong><span style="COLOR: #008000"> <br/> วิธีที่ 1 </span></strong><strong></strong><strong><span style="color: #008000;">cout &lt;&lt; " Hello world!!! " ;<br/> cout &lt;&lt; endl ; </span></strong></p>
+<p><strong><span style="color: #008000;"> </span></strong><strong><span style="color: #008000;"> วิธีที่ 2 เขียนแบบย่อ </span></strong><strong><span style="color: #008000;">cout &lt;&lt; " Hello world!!! " &lt;&lt; endl; </span></strong><strong> </strong></p>
+<p><strong> แบบที่ 2 ใช้ \n</strong><strong><span style="COLOR: #008000"> <br/></span><span style="color: #008000;"> วิธีที่ 1 </span></strong><strong><span style="color: #008000;">cout &lt;&lt; " Hello world!!! " ;<br/> cout &lt;&lt; "\n" ; </span></strong></p>
+<p><strong><span style="color: #008000;"> วิธีที่ 2 เขียนแบบย่อ </span></strong><strong><span style="color: #008000;">cout &lt;&lt; " Hello world!!! \n" ;</span></strong><strong><span style="COLOR: #008000"> </span><br/><br/> <span style="0ff;">การเขียน comment (หมายเหตุ,คำอธิบาย)</span><br/> การเขียน comment ในภาษา C++ เขียนได้ 2 รูปแบบ <br/> •  comment แบบบรรทัดเดียว ใช้เครื่องหมาย //<br/> •  comment แบบหลายบรรทัด ใช้เครื่องหมาย /* และ */<br/> ตัวอย่างการเขียน comment มาตรฐานภาษา C<br/><br/> แบบที่ 1             /* this is a C++ style comment */<br/><br/> แบบที่ 2             /* this is a c++ <br/> style comment */<br/><br/> แบบที่ 3             // this is a C++ style comment<br/><br/> การเขียน comment มีความจำเป็น กรณีโปรแกรมเมอร์ ต้องการใส่หมายเหตุในโปรแกรม<br/><br/><a style="" class="thumbnail" href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/images/stories/m5/test.jpg" rel="lightbox[93]" title="" target="_blank"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/></strong></p>
+<p> </p>
+<p><strong> </strong> <strong><strong> <span style="color: #ff0000;"> ใบงาน 2   โครงสร้างภาษา c++<br/> <span style="color: #333300;">ให้นักเรียนออกแบบชิ้นงานอิสระ เป็นรูปคน สัตว์ สิ่งของ ตามจินตนาการ <br/> โดยใช้สัญญลักษณ์ * ในการวาดรูป ไม่น้อยกว่า 10 บรรทัด <br/> นำข้อความในใบงานที่1 มาใส่เป็น comment ไว้ หลังจากนั้นจึงทำงาน<br/> ตามใบงานที่2</span></span></strong></strong></p>
+<p> </p>
+<p><strong><strong><span style="color: #ff0000;"><span style="color: #333300;"> </span></span></strong></strong></p>
+<p> </p>
+<p><strong> </strong></p>
+<p><strong> </strong></p>
+<p><strong> </strong></p>
+<p><strong></strong></p>
+<p><strong></strong></p>
+<p><strong> </strong></p>
+<p> </p>
+<p> </p></div>
+  </div>
+  
+  <!-- Footer -->
+  <div class="page-footer">
+    เนื้อหาจาก <a href="ch2-programming.html" target="_blank">jsbg.joseph.ac.th/6150</a> — ครูวรายุภัสร์ ปานอำพันธ์ &nbsp;·&nbsp; โรงเรียนยอแซฟอุปถัมภ์ สามพราน
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บทที่ 1 Algorithm และการเขียนโปรแกรม | ครูวรายุภัสร์ ปานอำพันธ์</title>
+  <meta name="description" content="บทที่ 1 Algorithm และการเขียนโปรแกรม — เว็บไซต์การเรียนการสอนของครูวรายุภัสร์ ปานอำพันธ์ โรงเรียนยอแซฟอุปถัมภ์ สามพราน">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0a0a0f;--bg2:#0f0f1a;--bg3:#141424;
+      --glass:rgba(255,255,255,0.05);--glass-b:rgba(255,255,255,0.09);
+      --purple:#10b981;--accent:#a78bfa;
+      --text:#f1f5f9;--text2:#94a3b8;--text3:#475569;
+      --border:rgba(255,255,255,0.08);
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;min-height:100vh;}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--purple);border-radius:3px}
+    
+    /* === TOP BAR === */
+    .topbar{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 32px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+    .back-btn{display:flex;align-items:center;gap:7px;color:var(--accent);text-decoration:none;font-size:14px;font-weight:700;padding:7px 16px;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.2);border-radius:100px;transition:all 0.3s;white-space:nowrap}
+    .back-btn:hover{background:rgba(124,58,237,0.22);transform:translateX(-2px)}
+    .breadcrumb{font-size:13px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+    .breadcrumb span{color:#10b981}
+    .src-btn{display:flex;align-items:center;gap:7px;color:var(--text3);text-decoration:none;font-size:12px;padding:6px 14px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:100px;transition:all 0.3s;margin-left:auto;white-space:nowrap}
+    .src-btn:hover{color:var(--text2);border-color:rgba(255,255,255,0.18)}
+    
+    /* === PAGE HEADER === */
+    .page-header{background:linear-gradient(135deg,rgba(10,10,15,0.8),rgba(30,10,60,0.6));border-bottom:1px solid var(--border);padding:40px 80px 32px;position:relative;overflow:hidden}
+    .page-header::before{content:'';position:absolute;top:-60%;right:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(124,58,237,0.12),transparent 60%);pointer-events:none}
+    .ph-icon{font-size:36px;margin-bottom:12px}
+    .ph-cat{font-size:11px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+    .ph-title{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:800;line-height:1.25;background:linear-gradient(135deg,#fff 20%,#10b981 80%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    
+    /* === CONTENT AREA === */
+    .content-wrap{max-width:900px;margin:0 auto;padding:48px 40px 80px}
+    
+    /* === LESSON BODY (original content styles overridden) === */
+    .lesson-body{color:var(--text2);font-size:16px;line-height:1.9}
+    .lesson-body h1,.lesson-body h2,.lesson-body h3,.lesson-body h4{
+      color:var(--text);font-weight:700;margin:2rem 0 0.8rem;
+      padding-left:14px;border-left:3px solid #10b981;
+    }
+    .lesson-body h1{font-size:1.8rem;border-left-width:4px}
+    .lesson-body h2{font-size:1.4rem}
+    .lesson-body h3{font-size:1.2rem}
+    .lesson-body p{margin-bottom:1rem;color:var(--text2)}
+    .lesson-body strong,.lesson-body b{color:var(--text);font-weight:700}
+    .lesson-body em,.lesson-body i{color:#10b981;font-style:normal;font-weight:600}
+    
+    .lesson-body a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(167,139,250,0.3);transition:border-color 0.2s}
+    .lesson-body a:hover{border-color:var(--accent)}
+    
+    .lesson-body ul,.lesson-body ol{padding-left:24px;margin-bottom:1rem;}
+    .lesson-body li{margin-bottom:0.4rem;color:var(--text2)}
+    .lesson-body li::marker{color:#10b981}
+    
+    .lesson-body table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:14px;background:var(--glass);border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+    .lesson-body th{background:rgba(124,58,237,0.15);color:var(--text);font-weight:700;padding:12px 16px;text-align:left;border-bottom:1px solid var(--border)}
+    .lesson-body td{padding:10px 16px;color:var(--text2);border-bottom:1px solid rgba(255,255,255,0.04)}
+    .lesson-body tr:last-child td{border-bottom:none}
+    .lesson-body tr:hover td{background:rgba(255,255,255,0.03)}
+    
+    .lesson-body img{max-width:100%;border-radius:12px;margin:1rem 0;border:1px solid var(--border);box-shadow:0 4px 20px rgba(0,0,0,0.4);display:block}
+    .lesson-body center{text-align:center;margin:1rem 0}
+    .lesson-body center img{margin:0 auto;display:inline-block}
+    
+    /* Code blocks */
+    .lesson-body pre,.lesson-body code{
+      font-family:'JetBrains Mono',monospace;
+      background:rgba(0,0,0,0.4);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:8px;
+      font-size:13px;color:#e2e8f0;
+    }
+    .lesson-body code{padding:2px 8px;border-radius:4px}
+    .lesson-body pre{padding:16px 20px;overflow-x:auto;margin:1rem 0;line-height:1.6}
+    .lesson-body pre code{background:none;border:none;padding:0;font-size:inherit}
+    
+    /* Box styles from original */
+    .lesson-body .box,.lesson-body .note,.lesson-body blockquote{
+      background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.2);
+      border-left:3px solid #10b981;border-radius:8px;
+      padding:16px 20px;margin:1.2rem 0;color:var(--text2)
+    }
+    
+    /* Font color overrides from original site */
+    .lesson-body [color],[style*="color:red"],[style*="color:blue"],[style*="color:green"]{
+      /* Keep original colors but slightly adjusted for dark bg */
+    }
+    .lesson-body font[color="red"]{color:#f87171!important}
+    .lesson-body font[color="blue"]{color:#60a5fa!important}
+    .lesson-body font[color="green"]{color:#34d399!important}
+    .lesson-body font[color="#FF0000"]{color:#f87171!important}
+    .lesson-body font[color="#0000FF"]{color:#60a5fa!important}
+    .lesson-body font[color="#006600"],.lesson-body font[color="#009900"]{color:#34d399!important}
+    .lesson-body font{color:inherit}
+    
+    /* No content */
+    .no-content{text-align:center;padding:80px 40px;color:var(--text3)}
+    .nc-icon{font-size:64px;margin-bottom:20px;opacity:0.5}
+    .nc-link{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3);border-radius:100px;color:var(--accent);text-decoration:none;font-weight:600;margin-top:16px;transition:all 0.3s}
+    .nc-link:hover{background:rgba(124,58,237,0.25)}
+    
+    /* Footer */
+    .page-footer{text-align:center;padding:24px 40px;border-top:1px solid var(--border);color:var(--text3);font-size:13px;margin-top:40px}
+    .page-footer a{color:var(--accent);text-decoration:none}
+    
+    /* Responsive */
+    @media(max-width:768px){
+      .topbar,.content-wrap{padding-left:20px;padding-right:20px}
+      .page-header{padding:32px 20px 24px}
+      .src-btn{display:none}
+    }
+  
+    /* === MODERN PREVENTATIVE GALLERY OVERRIDES === */
+    .sigFreeContainer {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)) !important;
+      gap: 16px !important;
+      list-style: none !important;
+      padding: 0 !important;
+      margin: 2rem 0 !important;
+    }
+    .sigFreeThumb {
+      margin: 0 !important;
+      background: var(--glass) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      aspect-ratio: 4/3 !important;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .sigFreeThumb:hover {
+      transform: translateY(-4px) scale(1.02) !important;
+      border-color: var(--purple) !important;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25) !important;
+    }
+    .sigFreeLinkOuterWrapper, .sigFreeLinkWrapper, .sigFreeLink {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .sigFreeImg {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      background-size: cover !important;
+      background-position: center !important;
+      background-repeat: no-repeat !important;
+      opacity: 0.85 !important;
+      transition: all 0.3s ease !important;
+      border: none !important;
+      box-shadow: none !important;
+      margin: 0 !important;
+    }
+    .sigFreeThumb:hover .sigFreeImg {
+      opacity: 1 !important;
+    }
+    /* Hide transparent placeholder gif and show background image */
+    .sigFreeImg[src*="transparent.gif"] {
+      object-position: -9999px -9999px !important;
+    }
+
+  </style>
+</head>
+<body>
+  
+  <!-- Top Bar -->
+  <div class="topbar">
+    <a class="back-btn" href="../../index.html">&#8592; กลับหน้าหลัก</a>
+    <div class="breadcrumb">ภาษา C/C++ &rsaquo; <span>บทที่ 1 Algorithm และการเขียนโปรแกรม</span></div>
+    <a class="src-btn" href="ch1-algorithm.html" target="_blank">&#128279; ต้นฉบับ 2562</a>
+  </div>
+  
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="ph-icon">💻</div>
+    <div class="ph-cat">ภาษา C/C++</div>
+    <h1 class="ph-title">บทที่ 1 Algorithm และการเขียนโปรแกรม</h1>
+  </div>
+  
+  <!-- Content -->
+  <div class="content-wrap">
+    <div class="lesson-body"><p style="text-align: left;"><a href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/test\repair.html" target="_blank">R....</a></p>
+<p style="text-align: left;"><a href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/algorithm\pre-algorithm.html" target="_blank"><span class="caption"><span class="caption"><span style="0ff;">แบบทดสอบก่อนเรียน (Pre Test)</span></span></span></a></p>
+<p style="TEXT-ALIGN: center"><strong><span style="color: #ff0000;">การนำคอมพิวเตอร์มาใช้ในการแก้ปัญหา</span></strong></p>
+<p>ในชีวิตประจำวันทุกคนต้องเคยพบกับปัญหาต่างๆ ไม่ว่าจะเป็นปัญหาด้านการเรียน การงาน การเงิน หรือแม้แต่การเล่นเกม เมื่อพบกับปัญหา แต่ละคนมีวิธีที่จะจัดการหรือแก้ปัญหาเหล่านั้นแตกต่างกันไป  ซึ่งแต่ละวิธีการอาจให้ผลลัพธ์ที่เหมือนหรือแตกต่างกันบ้าง  ทั้งนี้ขึ้นอยู่กับความรู้  ความสามารถ และประสบการณ์ของบุคคลผู้นั้น</p>
+<p>หากวิเคราะห์วิธีการแก้ปัญหา จะพบว่าสามารถสรุปเป็นทฤษฎีซึ่งมีรูปแบบที่แน่นอนได้  และบางครั้งต้องอาศัยการเรียนรู้ในระดับสูง เพื่อแก้ปัญหาบางอย่างให้สมบูรณ์แบบ</p>
+<p>การนำคอมพิวเตอร์มาช่วยในการแก้ปัญหา เพื่อตอบสนองความต้องการของมนุษย์  เช่น การคำนวณ  การพูด  การจำ โดยอาศัยความรู้และประสบการณ์ของบุคคล และการเขียนโปรแกรมสั่งการให้คอมพิวเตอร์สามารถทำงานตามที่เราต้องการ โดยมีฮาร์ดแวร์และซอฟต์แวร์ รองรับ</p>
+<p style="TEXT-ALIGN: center"><span style="color: #ff0000;"><strong>การแก้ปัญหาด้วย Algorithm</strong></span></p>
+<p style="TEXT-ALIGN: left"><span style="color: #ff0000;">ความหมายของ Algorithm </span>ก่อนที่จะลงมือเขียนโปรแกรม  ต้องออกแบบขั้นตอนการทำงาน  หรืออัลกอริทึม  (Algorithm)  ก่อน  ซึ่งเป็นเครื่องมือในการแสดงขั้นตอนการทำงาน ของระบบงานใด ๆ  เพื่อให้การเขียนโปรแกรมเป็นไปได้อย่างรวดเร็วและง่ายขึ้น</p>
+<p><span style="color: #ff0000;">ที่มาของคำว่าอัลกอริทึม</span> (Algorithm) คือ คำที่ตั้งให้เป็นเกียรติแก่ อแลน เดอะ กอริทึม ทิวริง (Alan The Gorithm Turing) ผู้ค้นพบว่าการพิสูจน์ทางคณิตศาสตร์หรือปัญหาทางตรรกะ สามารถหาคำตอบได้ด้วยชุดของขั้นตอนวิธีที่ถูกต้อง</p>
+<p><span style="color: #ff0000;">ประโยชน์ของอัลกอริทึม</span> (Algorithm) คือ ทำให้ไม่สับสนกับวิธีดำเนินงาน  เพราะทุกอย่างจะถูกจัดเรียงเป็นขั้นตอนมีวิธีการและทางเลือกไว้  เมื่อนำมาใช้จะทำให้การทำงานสำเร็จอย่างรวดเร็ว ทำให้ปัญหาลดลงหรือสามารถค้นหาต้นเหตุของปัญหาได้อย่างรวดเร็ว  เนื่องจากกระบวนการถูกแยกแยะกิจกรรม  ขั้นตอน และความสัมพันธ์ ออกมาให้เห็นอย่างชัดเจน</p>
+<p style="TEXT-ALIGN: left"><span style="color: #ff0000;">รูปแบบการเขียนอัลกอริทึม</span><br/><span style="0ff;"> 1.ลักษณะการบรรยาย (Narrative Description) <br/></span><span style="text-decoration: underline;">ตัวอย่างโจทย์</span> ให้เขียนอัลกอริธึมเพื่อหาคะแนนเฉลี่ยของการสอบทั้งหมด 5 วิชา โดยวัดผลจากคะแนน ถ้าคะแนนต่ำกว่า 50 สอบไม่ผ่าน  แต่ถ้าคะแนนมากกว่า 50 ขึ้นไป สอบผ่าน<br/><span style="text-decoration: underline;">อัลกอริทึ่มแบบบรรยาย</span> ใส่คะแนนสอบทั้ง 5 วิชา คอมพิวเตอร์คำนวนค่าเฉลี่ยโดยการบวกคะแนนทั้ง 5 วิชา แล้วหาร 5 ถ้าค่าเฉลี่ยต่ำกว่า 50 แสดงข้อความสอบไม่ผ่าน  แต่ถ้าค่าเฉลี่ยสูงกว่า 50 แสดงข้อความสอบผ่าน</p>
+<p style="TEXT-ALIGN: left"><span style="0ff;"> 2.การเขียนผังงาน (Flowchart) </span>คือ การใช้รูปภาพสัญลักษณ์ แทนขั้นตอนการเขียนโปรแกรม<br/><span style=""><span style="text-decoration: underline;">ประโยชน์ของผังงาน</span> <br/></span>1. ช่วยลำดับขั้นตอนการทำงานของโปรแกรม และสามารถนำไปเขียนโปรแกรมได้อย่างถูกต้อง <br/>2. ช่วยในการตรวจสอบ และแก้ไขโปรแกรมได้ง่าย เมื่อเกิดข้อผิดพลาด<br/>3. ช่วยให้การดัดแปลง แก้ไข ทำได้อย่างสะดวกและรวดเร็ว <br/>4. ช่วยให้ผู้อื่นสามารถศึกษาการทำงานของโปรแกรมได้อย่างง่าย และรวดเร็ว มากขึ้น</p>
+<p style="text-align: left;"><span style="text-decoration: underline;"><span style="color: #ff0000;"><span style="">การเขียนผังงาน (Flowchart) มี 3 แบบ</span> </span><br/></span>1. ผังงานแบบเรียงลำดับ  (Sequemce Flowchart) <br/>เป็นการเขียนผังงานแบบง่ายที่สุด ทำงานจากบนลงล่าง ตามลูกศร</p>
+<p style="text-align: center;"><a style="" class="thumbnail" href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/images/stories/f1.jpg" rel="lightbox[95]" title="" target="_blank"><img src="../../images/lessons/f1-374x462.jpg" border="0" width="374" height="462"/></a></p>
+<p style="text-align: left;">2. ผังงานแบบมีทางเลือกหรือแบบมีเงื่อนไข   (Selectiom or Condition Flowchart)  <br/>คือตรวจสอบเงื่อนไขถ้าเป็นจริง ก็ทำงานตามเงื่อนไขที่เป็นจริง ถ้าเป็นเท็จก็ทำตามเงื่อนไขที่เป็นเท็จ<br/>กรณี 1 ทางเลือก</p>
+<p style="text-align: center;"><a style="" class="thumbnail" href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/images/stories/1way.jpg" rel="lightbox[95]" title="1way.jpg" target="_blank"><img src="../../images/lessons/1way-362x462.jpg" border="0" title="1way.jpg" width="362" height="462"/></a></p>
+<p style="text-align: left;">กรณีที่ 2 แบบ 2 ทางเลือก แล้วแต่ผู้ใช้ว่าถ้าเป็นจริงทำตามเงื่อนไข ถ้าเป็นเท็จจะทำงานหรือไม่</p>
+<p style="text-align: left;"><br/>3. ผังงานแบบการทำงานแบบวนซ้ำ  (Repetiton or Loop Flowchart)</p>
+<p style="text-align: center;"><a style="" class="thumbnail" href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/images/stories/2way.jpg" rel="lightbox[95]" title="" target="_blank"><img src="../../images/lessons/2way-361x371.jpg" border="0" width="361" height="371"/></a></p>
+
+<p><span style="0ff;">3.รหัสจำลองที่เรียกว่า การเขียนซูโดโค้ด (Pseudo Code)</span>คือการเขียนคำอธิบายขั้นตอนการทำงานของโปรแกรม  โดยใช้ถ้อยคำผสมระหว่างภาษาอังกฤษและภาษาการเขียนโปรแกรมแบบโครงสร้าง  ซึ่งจะช่วยให้ผู้เขียนโปรแกรมสามารถพัฒนาขั้นตอนต่าง ๆ  ให้เป็นโปรแกรมได้ง่ายขึ้น  ส่วนใหญ่มักใช้คำเฉพาะ  (Reserve Word)  ที่มีในภาษาการเขียนโปรแกรมและมักเขียนด้วยตัวอักษรตัวใหญ่  ซูโดโค้ดที่ดี  จะต้องมีความชัดเจน  สั้น  และได้ใจความ  ข้อมูลต่าง ๆ  ที่ใช้จะถูกเขียนอยู่ในรูปของตัวแปร</p>
+<p><span style="color: #ff0000;">รูป</span><span style="color: #ff0000;">แบบ </span><span style="color: #ff0000;">Algorithm  <br/></span>&lt;ชื่อของอัลกอริทึม&gt;<br/>START<br/>1……………………………….<br/>2……………………………….<br/>3…………………………………<br/>END</p>
+<p><span style="color: #ff0000;">ตัวอย่างโจทย์ </span><br/>จงเขียนโปรแกรมคำนวณหาพื้นที่ สามเหลี่ยมทั่วไป โดยให้โปรแกรมมีการรับค่า ฐาน และ สูงจากทาง Keyboard จากนั้นแสดงผลลัพธ์ของพื้นที่ออกทางจอภาพ</p>
+<p><span style="color: #ff0000;">วิเคราะห์</span><span style="color: #ff0000;">โจทย์</span><br/>แบ่งออกเป็นสองส่วนคือ ส่วนในการรับค่า คือรับค่า ฐาน และ สูงจากผู้ใช้มาเก็บไว้ในตัวแปร และส่วนในการคำนวณ สูตรในการหาพื้นที่สามเหลี่ยมคือ (1/2) * ฐาน * สูง</p>
+<p><span style="color: #ff0000;">ตัวอย่าง  การเขียนอัลกอริทึม  คำนวณหาพื้นที่สามเหลี่ยม<br/></span>อัลกอริทึม (Algorithm) การหาพื้นที่สามเหลี่ยม<br/>เริ่มต้น<br/>รับค่าความยาวของฐานมาเก็บในตัวแปร <strong>BASE<br/></strong>รับค่าความยาวของสูงมาเก็บในตัวแปร <strong>HEIGHT<br/></strong>คำนวณหาพื้นที่  AREA = 0.5 * <strong>BASE</strong>*<strong>HEIGHT</strong><br/>แสดงผลพื้นที่<br/>จบ</p>
+<p><span style="color: #ff0000;">ซูโดโค้ด  (Pseudo codes) Algorithm  Triangle<br/></span>START<br/>READ  <strong>BASE<br/></strong>READ  <strong>HEIGHT<br/></strong>AREA = 0.5 * <strong>BASE</strong> *<strong> HEIGHT<br/></strong>PRINT  AREA<br/>END</p>
+<p><span style="color: #ff0000;">Flow Chart  การหาพื้นที่สามเหลี่ยม</span></p>
+
+<p><span style="color: #ff0000;">Source Code<br/></span><strong>#include &lt;iostream&gt;<br/></strong><strong>using namespace std;<br/></strong><strong>int main()<br/></strong><strong>{<br/></strong><strong>float base , height , area;<br/></strong><strong>cout &lt;&lt; "Enter Base : ";<br/></strong><strong>cin &gt;&gt; base;<br/></strong><strong>cout &lt;&lt; "Enter Height : ";<br/></strong><strong>cin &gt;&gt; height;<br/></strong><strong>area = 0.5 * base * height;<br/></strong><strong>cout &lt;&lt; "Triangle Area Is " &lt;&lt; area &lt;&lt; endl;<br/></strong><strong>cout &lt;&lt; endl;<br/></strong><strong>return 0;<br/></strong><strong>}</strong></p>
+<p><span style="color: #ff0000;">Output</span></p>
+<p><a style="" class="thumbnail" href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/images/stories/area.jpg" rel="lightbox[95]" title="" target="_blank"><img src="../../images/lessons/area-492x172.jpg" border="0" width="492" height="172"/></a></p>
+<p><span style="color: #ff0000;"> ใบงานเรื่อง </span><span style=""><span style="color: #ff0000;">Algorithm </span></span></p>
+<p><span style="">1.จงเขียนผังงานเพื่อแสดงขั้นตอนการต้มบะหมี่กึ่งสำเร็จรูป</span></p>
+<p><span style="">2.จงเขียนผังงานเพื่อรับนักเรียนเข้าเรียน โดยพิจารณาว่านักเรียนคนนั้นจะต้องเรียนปรับพื้นฐานหรือไม่ โดยถ้าคะแนนของเขาน้อยกว่า 50 คะแนน ต้องเรียนปรับพื้นฐาน</span></p>
+<p><span style="">3.<span style=" font-size: 12.16px; line-height: 15.808px;">จงเขียนผังงานเพื่อตรวจสอบเพศของผู้ใช้ โดยให้รับตัวอักขระจากผู้ใช้ ถ้าผู้ใช้ป้อน G แสดงข้อความ You are girl. ถ้าผู้ใช้ป้อน B ให้แสดงข้อความ You are boy.</span></span></p>
+<p><span style="">4.<span style=" font-size: 12.16px; line-height: 15.808px;">จงเขียนผังงานเพื่อแสดงชื่อตัวเองจำนวน 10 บรรทัด</span></span></p>
+<p><span style="">5.<span style=" font-size: 12.16px; line-height: 15.808px;">จงเขียนผังงานเพื่อแสดงการผ่อนชำระค่าโทรศัพท์ ราคา 20,000 บาท ต้องผ่อนชำระเดือนละ 2,000 บาท จนกว่าจะครบ </span></span></p>
+<p><span style="">6.<span style=" font-size: 12.16px; line-height: 15.808px;">จงเขียนผังงานเพื่อหาพื้นที่สี่เหลี่ยมผืนผ้า</span></span></p>
+<p><span style="">7.<span style=" font-size: 12.16px; line-height: 15.808px;">จงเขียนผังงานเพื่อหาพื้นที่สามเหลี่ยม</span></span></p>
+<p><span style="">8.<span style=" font-size: 12.16px; line-height: 15.808px;">จงเขียนผังงานเพื่อรับคะแนนสอบกลางภาค และปลายภาคเข้ามาเพื่อหาผลรวม แล้วนำไปเปรียบเทียบเพื่อตัดสินเกรด โดยมีเงื่อนไขดังนี้</span></span></p>
+<p><span style=""> 0-49    ให้แสดงข้อความว่า  "Fail"</span></p>
+<p><span style=""> 50-59    <span style=" font-size: 12.16px; line-height: 15.808px;">ให้แสดงข้อความว่า   "<span style=" font-size: 12.16px; line-height: 15.808px;">grade 1</span>"</span></span></p>
+<p><span style=""> 60-69<span style=" font-size: 12.16px; line-height: 15.808px;">ให้แสดงข้อความว่า   "<span style=" font-size: 12.16px; line-height: 15.808px;">grade 2</span>"</span></span></p>
+<p><span style=""> 70-79<span style=" font-size: 12.16px; line-height: 15.808px;">ให้แสดงข้อความว่า   "<span style=" font-size: 12.16px; line-height: 15.808px;">grade 3</span>"</span></span></p>
+<p><span style=""> 80-100<span style=" font-size: 12.16px; line-height: 15.808px;">ให้แสดงข้อความว่า   "grade 4"</span></span></p>
+
+<p><span style="color: #ff0000;"><a href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/images\stories\algorithm\group 1.pdf">1 อัลกอริทึม</a></span></p>
+<p><span style="color: #ff0000;"><a href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/images\stories\algorithm\group 2.pdf">2 ผังงานแบบลำดับ</a></span></p>
+<p><span style="color: #ff0000;"><a href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/images\stories\algorithm\group 3.pdf">3 <span style="font-size: 12.16px; line-height: 1.3em;">Flowchart</span></a></span></p>
+
+<p><span style="color: #ff0000;"><a href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/images\stories\algorithm\group 4.pdf">4 <span style="font-size: 12.16px; line-height: 1.3em;">Loop Flowchart</span></a></span></p>
+<p><span style="color: #ff0000;"><a href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/images\stories\algorithm\group 5.jpg">5 pseudocode</a></span></p>
+
+
+
+
+<p><a href="https://web.archive.org/web/20190106195251/http://jsbg.joseph.ac.th/6150/algorithm/post-algorithm.html" target="_blank"><span style="0ff;">แบบทดสอบหลังเรียน (Post Test)</span></a></p></div>
+  </div>
+  
+  <!-- Footer -->
+  <div class="page-footer">
+    เนื้อหาจาก <a href="ch1-algorithm.html" target="_blank">jsbg.joseph.ac.th/6150</a> — ครูวรายุภัสร์ ปานอำพันธ์ &nbsp;·&nbsp; โรงเรียนยอแซฟอุปถัมภ์ สามพราน
+  </div>
+
+</body>
+</html>

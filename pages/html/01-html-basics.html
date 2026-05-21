@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ภาษา HTML พื้นฐาน — ครูปู · Kru Pu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #0a0a0f;
+            color: #e2e8f0;
+            font-family: 'Sarabun', 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ---- floating orbs ---- */
+        .orb {
+            position: fixed; border-radius: 50%; filter: blur(80px);
+            pointer-events: none; z-index: 0;
+        }
+        .orb-1 { width: 400px; height: 400px; background: rgba(124,58,237,0.15); top: -100px; right: -100px; }
+        .orb-2 { width: 300px; height: 300px; background: rgba(37,99,235,0.12); bottom: 100px; left: -80px; }
+
+        /* ---- top bar ---- */
+        .topbar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(10,10,15,0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding: 0 24px;
+            display: flex; align-items: center; gap: 16px; height: 60px;
+        }
+        .topbar-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .topbar-logo {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 800; color: #fff;
+        }
+        .topbar-name { font-size: 14px; font-weight: 600; color: #f1f5f9; }
+        .topbar-sep { color: rgba(255,255,255,0.2); font-size: 18px; }
+        .topbar-lesson { font-size: 14px; color: #a78bfa; font-weight: 500;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 400px; }
+        .back-btn {
+            margin-left: auto;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 16px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 100px;
+            color: #94a3b8; font-size: 13px; text-decoration: none;
+            transition: all 0.2s ease; white-space: nowrap;
+        }
+        .back-btn:hover { background: rgba(124,58,237,0.2); border-color: rgba(124,58,237,0.4); color: #a78bfa; }
+
+        /* ---- page layout ---- */
+        .page-wrap {
+            position: relative; z-index: 1;
+            max-width: 860px; margin: 48px auto;
+            padding: 0 20px 80px;
+        }
+
+        /* ---- lesson title card ---- */
+        .lesson-header {
+            background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(37,99,235,0.1));
+            border: 1px solid rgba(124,58,237,0.25);
+            border-radius: 20px;
+            padding: 36px 40px;
+            margin-bottom: 32px;
+        }
+        .lesson-tag {
+            display: inline-block;
+            font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+            text-transform: uppercase; color: #a78bfa;
+            background: rgba(124,58,237,0.15);
+            border: 1px solid rgba(124,58,237,0.3);
+            padding: 4px 12px; border-radius: 100px;
+            margin-bottom: 14px;
+        }
+        .lesson-title {
+            font-size: 28px; font-weight: 700; color: #f1f5f9;
+            line-height: 1.3;
+        }
+
+        /* ---- content card ---- */
+        .content-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        /* ---- typography overrides for Joomla content ---- */
+        .content-card p { margin-bottom: 1.1em; color: #cbd5e1; }
+        .content-card h1, .content-card h2, .content-card h3,
+        .content-card h4, .content-card h5 {
+            color: #a78bfa; font-weight: 700;
+            margin: 1.4em 0 0.5em;
+            line-height: 1.4;
+        }
+        .content-card h1 { font-size: 22px; }
+        .content-card h2 { font-size: 20px; }
+        .content-card h3 { font-size: 18px; }
+        .content-card a { color: #60a5fa; }
+        .content-card a:hover { color: #a78bfa; }
+        .content-card img {
+            max-width: 100%; height: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin: 12px 0;
+        }
+        .content-card table {
+            width: 100%; border-collapse: collapse; margin: 16px 0;
+        }
+        .content-card td, .content-card th {
+            padding: 10px 14px;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+            background: transparent !important;
+            color: #cbd5e1 !important;
+            font-family: 'Sarabun', sans-serif !important;
+        }
+        .content-card strong { color: #f1f5f9; }
+        /* kill all Joomla inline colour / font */
+        .content-card font { color: inherit !important; font-family: inherit !important; font-size: inherit !important; }
+        .content-card span { color: inherit !important; }
+        /* hide Joomla PDF/Print/Email buttons row */
+        .content-card .buttonheading { display: none; }
+        .content-card .createdate,
+        .content-card .modifydate,
+        .content-card .small { font-size: 12px; color: #475569 !important; }
+
+        /* ---- footer ---- */
+        .lesson-footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            display: flex; justify-content: center;
+        }
+        .footer-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border-radius: 100px;
+            color: #fff; font-weight: 600; font-size: 14px; text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .footer-back:hover { opacity: 0.85; }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Top navigation bar -->
+    <header class="topbar">
+        <a class="topbar-brand" href="../../index.html">
+            <div class="topbar-logo">KP</div>
+            <span class="topbar-name">ครูปู</span>
+        </a>
+        <span class="topbar-sep">/</span>
+        <span class="topbar-lesson">ภาษา HTML พื้นฐาน</span>
+        <a class="back-btn" href="../../index.html">← หน้าหลัก</a>
+    </header>
+
+    <div class="page-wrap">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <div class="lesson-tag">📖 บทเรียน</div>
+            <h1 class="lesson-title">ภาษา HTML พื้นฐาน</h1>
+        </div>
+
+        <!-- Lesson Content -->
+        <div class="content-card">
+            <table class="contentpaneopen">
+<tr>
+<td class="contentheading" width="100%">
+					01 ภาษา HTML			</td>
+
+
+
+</tr>
+</table><table class="contentpaneopen">
+<tr>
+<td valign="top">
+<span class="small">
+			Written by Administrator		</span>
+		  
+	</td>
+</tr>
+<tr>
+<td class="createdate" valign="top">
+		Thursday, 03 May 2018 04:58	</td>
+</tr>
+<tr>
+<td valign="top">
+<p><strong>HTML (Hyper Text Markup Language)</strong> เป็นภาษาหลักที่ใช้ในการพัฒนา web page โดยใช้ Tag ในการกำหนดการแสดงผล (Hypertext หมายถึง ข้อความที่เชื่อมต่อกันผ่านลิ้ง) เพื่อให้โปรแกรม web browser (Internet Explorer, Netscape, Opera) สามารถแปลงคำสั่ง และแสดงผลในลักษณะของรูปภาพ ตัวอักษร เสียง ภาพเคลื่อนไหว โดยไฟล์ที่สร้างจะมีนามสกุล .html หรือ .htm การสร้าง และแก้ไขสามารถใช้โปรแกรม NotePad, WordPad ในวินโดวส์ หรือ Edit plus ลักษณะของไฟล์จะเป็นไฟล์ Text</p>
+<p>HTML คือภาษาหลักที่ Web browser ใช้แสดงผลหรือแสดงข้อมูลในหน้า web page ส่วนภาษาอื่นๆ นั้นคือภาษาเสริม ที่ทำให้คนเขียนเว็บจัดการข้อมูลและการแสดงผลต่างๆได้ดี และสะดวกยิ่งขึ้น ซึ่งในการใช้ภาษาเสริมอื่นๆ นั้น ต้องติดตั้งซอฟต์แวร์หรือโปรแกรมเพิ่มด้วย เพื่อทำหน้าที่ประมวลผลแล้วแปลผลที่ได้ให้เป็นภาษาหลัก (HTML) ส่งให้ Web browser นำไปแสดงในหน้า web page ต่อไป ดังนั้น ในการเขียนเว็บไม่ว่าจะใช้ภาษาเสริมอะไรก็ตาม จะต้องใช้ร่วมกับภาษาหลัก (HTML) เสมอ และข้อมูลที่เราเห็นในหน้า web page ของทุกเว็บไซต์ก็จะถูกแสดงผลด้วยภาษาหลัก หรือ HTML เสมอ</p>
+<p> </p>
+<p>Tag เป็นลักษณะเฉพาะของภาษา HTML ใช้ในการระบุรูปแบบคำสั่ง หรือการลงรหัสคำสั่ง HTML ภายในเครื่องหมาย less-than bracket (&lt;) และ greater-than bracket (&gt;)<br/> 1. Tag เดี่ยว เป็น Tag ที่ไม่ต้องมีการปิดรหัส เช่น &lt;hr&gt;(Tag กำหนดเส้นคั่น), &lt;br&gt; (Tag กำหนดขึ้นบันทัดใหม่) เป็นต้น <br/> 2. Tag เปิด/ปิด เป็น Tag ที่ประกอบด้วย Tag เปิด และ Tag ปิด โดย Tag ปิด จะมีเครื่องหมาย slash ( / ) นำหน้าคำสั่งใน Tag นั้น ๆ เช่น &lt;B&gt;……&lt;/B&gt; (Tag กำหนดตัวหนา), &lt;a href=URL&gt;…จุด link..&lt;/a&gt; (Tag กำหนดการเชื่อมโยงข้อมูล)   เป็นต้น <br/> 3. Tag เปิด/ปิด บาง tag ละ tag ปิดได้ เช่น &lt;tr&gt; (Tag กำหนดแถวตาราง), &lt;th&gt; (Tag กำหนดคอลัมภ์ตาราง) <br/> 4. คำสั่งใน Tag เขียนด้วยอักษรตัวใหญ่หรือเล็กก็ได้ เช่น &lt;Body&gt; หรือ &lt;BODY&gt; หรือ &lt;body&gt;</p>
+<p><strong>ความหมาย Web browser</strong></p>
+<p>“โปรแกรม ที่ใช้สำหรับท่องอินเทอร์เน็ต (sufring the Internet) คือใช้ในการเปิด web page และอย่างอื่นอีกมาก” ที่มา - http://www.vcharkarn.com/vblog/36733</p>
+<p> </p>
+<p>“โปรแกรมที่ใช้สำหรับเป็นประตูเปิดเข้าสู่โลก WWW (World Wide Web) หรือพูดกันอย่างง่ายก็คือโปรแกรมที่ใช้สำหรับเล่นอินเทอร์เน็ตที่เรานิยมใช้กันอยู่ทุกวันนี้ โดยเว็บเบราว์เซอร ์ (Web Browser) จะเข้าใจในภาษาHTML นี้คือเหตุผลว่าทำไมต้องใช้ภาษา HTML ในการสร้างเว็บเพจ เพราะโปรแกรมเว็บเบราว์เซอร์นั่นสามารถเข้าใจ และสามารถทำงานตามคำสั่งของภาษา HTMLได้”</p>
+<p>ที่มา – <a href="https://web.archive.org/web/20190208003008/http://school.obec.go.th/pp_school/html/browser.html">http://school.obec.go.th/pp_school/html/browser.html</a></p>
+<p> </p>
+<p>“โปรแกรม คอมพิวเตอร์ ที่ผู้ใช้สามารถดูข้อมูลและโต้ตอบกับข้อมูลสารสนเทศที่จัดเก็บในหน้าเว็บที่ สร้างด้วยภาษาเฉพาะ เช่น ภาษาเอชทีเอ็มแอล (html) ที่จัดเก็บไว้ที่ระบบบริการเว็บหรือเว็บเซิร์ฟเวอร์ หรือระบบคลังข้อมูลอื่นๆ โดยโปรแกรมค้นดูเว็บเปรียบเสมือนเครื่องมือในการติดต่อกับเครือข่าย คอมพิวเตอร์ขนาดใหญ่ที่เรียกว่าเวิลด์ไวด์เว็บ” ที่มา - http://www.mindphp.com + http://th.wikipedia.org</p>
+<p><strong>สรุปได้ว่า Web browser คือ</strong> ซอฟต์แวร์หรือโปรแกรมคอมพิวเตอร์ที่ใช้ในการท่องเว็บหรือใช้ดูข้อมูลที่อยู่ในหน้าเว็บเพจ  ที่มา - https://sites.google.com/site/chanoksuda12539/useful-links</p>
+<p>การใช้ “สำหรับเล่นอินเทอร์เน็ต” ก็คือ WWW (World Wide Web) ยังรวมเอาการใช้งานอื่นๆด้วย เช่น อีเมล์ (e-mail) แชท (Chat) IRC และ FTP เป็นต้น</p>
+<p><strong>โครงสร้างภาษา </strong><strong>HTML</strong></p>
+<p>&lt;HTML&gt; <br/> &lt;HEAD&gt;</p>
+<p>&lt;TITLE&gt; ข้อความแสดงที่ส่วนของ Title bar ของหน้าต่างนั้น ๆ&lt;/TITLE&gt;</p>
+<p>&lt;/HEAD&gt; <br/> &lt;BODY&gt;</p>
+<p>&lt;!—สำหรับใส่ข้อความคำอธิบายคำสั่งนั้น ๆ //--&gt; <br/> <br/> รายละเอียดเนื้อหาที่แสดงบนเว็บ</p>
+<p>.</p>
+<p>.</p>
+<p>.</p>
+<p>&lt;/BODY&gt; <br/> &lt;/HTML&gt; <br/> <br/> <strong>หมายเหตุ :- </strong>ข้อความที่อยู่ในเครื่องหมาย &lt;  &gt; หมายถึงคำสั่งในภาษา HTML สามารถดูรายละเอียดเพิ่มเติมได้ที่เว็บไซต์ http://www.w3schools.com</p>
+<p> </p>
+<p><strong>ตัวอย่างการคอมเมนต์ </strong><strong>Code</strong></p>
+<p><strong>&lt;!--</strong> ใส่คอมเมนต์ไว้ภายในนี้นะคะ <strong>--</strong><strong>&gt;</strong></p>
+<p><strong><br/></strong></p>
+<p><span style="text-decoration: underline;"><strong>ตัวอย่าง code</strong></span></p>
+<p>&lt;html&gt;<br/> &lt;body&gt;<br/> <br/> &lt;h1&gt; This is my web site &lt;/h1&gt;<br/> <br/> &lt;p&gt; My name is PU. &lt;/p&gt;<br/> <br/> &lt;/body&gt;<br/> &lt;/html&gt;</p>
+<p><br/><strong>output : -</strong></p>
+<p><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></p>
+<p><strong>วิธีการ run ดูผลลัพธ์ของ html ที่เราเขียน บนหน้า web browser</strong></p>
+<p>1. พิมพ์ code บนโปรแกรม notepad</p>
+<p>2. save นามสกุล html</p>
+<p>3. กำหนด Unicode เพื่อรองรับภาษาไทย</p>
+<p>4. เปิด ie -&gt; file -&gt; open ไฟล์ที่เราบันทึกไว้</p>
+<p> </p>
+<h1><a href="https://web.archive.org/web/20190208003008/https://th.wikihow.com/%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B9%80%E0%B8%A7%E0%B9%87%E0%B8%9A%E0%B9%80%E0%B8%9E%E0%B8%88%E0%B8%87%E0%B9%88%E0%B8%B2%E0%B8%A2%E0%B9%86-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-HTML">วิธีการ เขียนเว็บเพจง่ายๆ ด้วย HTML</a></h1>
+<p> </p>
+<p>ทดลองคำสั่งต่างๆ</p>
+<p><strong>1. คำสั่งที่ใช้ในการจัดย่อหน้า</strong><br/>คำสั่ง P นี้จะเพิ่มบรรทัดว่างก่อนและหลังตัวอักษรที่เราพิมพ์ไปโดยอัตโนมัติ ตามที่แสดงในตัวอย่าง<br/><br/><strong>รูปแบบ p tag</strong></p>
+<p align="center">Source Code</p>
+<p>&lt;p&gt; ย่อหน้าที่ 1 &lt;/p&gt;</p>
+<p>&lt;p&gt; ย่อหน้าที่ 2 &lt;/p&gt;</p>
+<p>&lt;p&gt; ย่อหน้าที่ 3 &lt;/p&gt;</p>
+<p> </p>
+<p><strong>2. คำสั่งที่ใช้ในการขึ้นบรรทัดใหม่</strong><br/>การตัดบรรทัดใหม่นั้นปรกติ web browser จะทำการตัดให้อยู่แล้ว แต่การตัดคำของ web browser จะตัดเมื่อแสดงผลไม่ได้ แต่ถ้าเราใส่คำสั้ง &lt;br&gt; เข้าไป web browser จะตัดให้ทันที ซึ่งคุณอาจจำเป็นที่จะต้องตัดคำเป็นบรรทัดสั้นๆเช่น การเขียนกลอนดังตัวอย่าง<br/><br/><strong>รูปแบบ br tag</strong></p>
+<p align="center">Source Code</p>
+<p>บรรทัดที่ 1 &lt;br&gt;</p>
+<p>บรรทัดที่ 2 &lt;br&gt;</p>
+<p>บรรทัดที่ 3 &lt;br&gt;</p>
+<p> </p>
+<p><strong>3. คำสั่งที่ใช้กับข้อความที่เป็นหัวเรื่อง</strong><br/>คำสั่ง h จะมีทั้งหมด 6 ลำดับด้วยกัน ไล่ตั้งแต่ h1, h2, h3 ,h4, h5, h6 ซึ่งขนาดของ h1 จะใหญ่ที่สุดดังตัวอย่างที่แสดง โดยเราจะใช้กับตัวอักษรที่ต้องการให้เป็นหัวเรื่องเพื่อให้อักษรนั้นโดดเด่นขึ้นมา จะสังเกตุได้ว่าเมื่อใช้ h tag จะตัดตัวอักษรที่ต่อจาก h tag เป็นบรรทัดใหม่อัตโนมัติ<br/><br/><strong>รูปแบบ h tag</strong></p>
+<p align="center">Source Code</p>
+<p>&lt;h1&gt;head 1&lt;/h1&gt;</p>
+<p>&lt;h2&gt;head 2&lt;/h2&gt;</p>
+<p>&lt;h3&gt;head 3&lt;/h3&gt;</p>
+<p>&lt;h4&gt;head 4&lt;/h4&gt;</p>
+<p>&lt;h5&gt;head 5&lt;/h5&gt;</p>
+<p>&lt;h6&gt;head 6&lt;/h6&gt;</p>
+<p> </p>
+<p><strong>4. คำสั่งที่ใช้ในการขึดเส้นคั่น</strong><br/>คำสั่งที่ใช้ในการขีดเส้นคั่น</p>
+<p><strong>รูปแบบ </strong><strong>hr</strong></p>
+<p align="center">Source Code</p>
+<p>&lt;p&gt;เนื้อหาบทที่ 1&lt;/p&gt;</p>
+<p>&lt;hr&gt;</p>
+<p>&lt;p&gt;เนื้อหาบทที่ 2&lt;/p&gt;</p>
+<p>&lt;hr&gt;</p>
+<p> </p>
+<p><strong>5. คำสั่งที่ใช้ในการจัดตัวอักษรชิดซ้าย ชิดขวา หรือกึ่งกลาง</strong><br/>การจัดให้ตัวอักษรให้ชิดซ้าย ขวา หรือกึ่งกลาง เราจะใช้ Attributes ให้รายละเอียดของ tag โดยเราจะใช้ aling เพื่อบอกว่าให้ชิดซ้าย (align = 'left') ชิดขวา (align = 'right') และ จัดกึ่งกลาง (align = 'center')<br/><br/><strong>รูปแบบ align</strong></p>
+<p align="center">Source Code</p>
+<p>&lt;h3 align = 'left'&gt;ชิดซ้าย&lt;/h3&gt;</p>
+<p>&lt;h3 align = 'right'&gt;ชิดขวา&lt;/h3&gt;</p>
+<p>&lt;h3 align = 'center'&gt;จัดเข้ากลาง&lt;/h3&gt;</p>
+<p> </p>
+<p><strong>6. คำสั่งที่ใช้ในการเปลี่ยนสีพื้นหลัง</strong><br/>bgcolor เป็น Attributes อย่างหนึงเหมือนกันที่ใช้กำหนดสี คุณอาจเปลี่ยนจาก สีเขียว(green) เป็น เหลือง(yellow) หรือสีอื่นๆก็ได้<br/><br/><strong>รูปแบบ bgcolor</strong></p>
+<p align="center">Source Code</p>
+<p>&lt;body bgcolor ='green'&gt;</p>
+<p>&lt;h1&gt; ดูสีพื้นหลัง &lt;/h1&gt;</p>
+<p>&lt;/body&gt;</p>
+<p> </p>
+<p><strong>7. การเขียนคำบรรยาย soure code</strong><br/>ในส่วนของคำบรรยาย soure code นั้นจะไม่แสดงที่ web browser เราเขียนเพื่อบรรยายว่า sorce code ส่วนนี้ใช้ทำอะไร เพื่อความสะดวกเมื่อกลับมาแก้ไข sorce code ในภายหลังเพราะเราอาจจำไม่ได้ว่าเราเขียนส่วนนี้ไว้เพื่ออะไร เพราะว่าจริงๆแล้ว soure code ที่เราใช้งานจริงนั้นจะมีมากมายหลายร้อยบรรทัด ถ้าเราไม่เขียนบรรยายไว้ก็ทำให้เสียเวลาในการหาส่วนที่เราต้องการจะแก้ไข</p>
+<p>ที่มา : https://www.hellomyweb.com/course/html/paragraph_and_heading_in_html/</p>
+<p> </p>
+<p><a href="https://web.archive.org/web/20190208003008/https://www.hellomyweb.com/course/html/paragraph_and_heading_in_html/" target="_blank"><strong>ทดลองเขียนโปรแกรมออนไลน์</strong></a></p>
+<p> </p>
+<p><strong><a href="https://web.archive.org/web/20190208003008/http://jsbg.joseph.ac.th/6150/test\pic1.html">แบบทดสอบหลังเรียน (เติมคำ10ข้อ)</a></strong></p>
+</td>
+</tr>
+<tr>
+<td class="modifydate">
+		Last Updated on Friday, 29 June 2018 06:35	</td>
+</tr>
+</table>
+        </div>
+
+        <!-- Footer back button -->
+        <div class="lesson-footer">
+            <a class="footer-back" href="../../index.html">← กลับไปหน้าหลัก</a>
+        </div>
+    </div>
+</body>
+</html>

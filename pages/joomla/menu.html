@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>การสร้าง Menu - Kru Pu</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 40px 20px;
+            font-family: 'Inter', 'Prompt', sans-serif;
+            line-height: 1.6;
+        }
+        .lesson-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-card);
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 30px;
+            font-size: 14px;
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 100px;
+            transition: var(--transition);
+        }
+        .back-link:hover {
+            background: rgba(255,255,255,0.15);
+            color: var(--text-primary);
+        }
+        .contentpaneopen {
+            width: 100%;
+        }
+        .contentpaneopen td {
+            padding: 10px 0;
+        }
+        .contentheading {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #a78bfa;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        /* Override inline styles from old Joomla */
+        font, span, div, td, p {
+            color: inherit !important;
+            font-family: inherit !important;
+        }
+        td { background: transparent !important; border-color: rgba(255,255,255,0.1) !important; }
+    </style>
+</head>
+<body>
+    <div class="lesson-container">
+        <a href="../../index.html" class="back-link">← กลับไปหน้าหลัก (Home)</a>
+        <table class="contentpaneopen">
+<tr>
+<td class="contentheading" width="100%">
+					การสร้าง menu			</td>
+
+
+
+</tr>
+</table><table class="contentpaneopen">
+<tr>
+<td valign="top">
+<span class="small">
+			Written by Administrator		</span>
+		  
+	</td>
+</tr>
+<tr>
+<td class="createdate" valign="top">
+		Monday, 29 July 2013 03:26	</td>
+</tr>
+<tr>
+<td valign="top">
+<p style="text-align: left;"><span style="font-size: medium;"><span style="color: #339966;"> ขั้นตอนการสร้างเมนูใหญ่ และเมนูย่อย ใน joomla</span></span></p>
+<p><span style="font-size: medium;"><span style="color: #339966;"><a class="thumbnail" href="https://web.archive.org/web/20181226231114/http://jsbg.joseph.ac.th/6150/images/stories/menu/01.jpg" rel="lightbox[107]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></span></span></p>
+<p><span style="font-size: medium;"><span style="color: #339966;"><a class="thumbnail" href="https://web.archive.org/web/20181226231114/http://jsbg.joseph.ac.th/6150/images/stories/menu/02.jpg" rel="lightbox[107]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></span></span></p>
+<p><span style="font-size: medium;"><span style="color: #339966;"><a class="thumbnail" href="https://web.archive.org/web/20181226231114/http://jsbg.joseph.ac.th/6150/images/stories/menu/03.jpg" rel="lightbox[107]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></span></span></p>
+<p><span style="font-size: medium;"><span style="color: #339966;"><a class="thumbnail" href="https://web.archive.org/web/20181226231114/http://jsbg.joseph.ac.th/6150/images/stories/menu/04.jpg" rel="lightbox[107]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></span></span></p>
+<p style="text-align: center;"> </p>
+<p style="text-align: center;"> </p>
+<p style="text-align: center;"> </p>
+<p style="text-align: center;"> </p>
+<p style="text-align: center;"> </p>
+<p style="text-align: center;"> </p>
+<p style="text-align: center;"> </p>
+<p style="text-align: center;"> </p>
+<p style="text-align: center;"> </p>
+<p style="text-align: center;"> </p>
+<p style="text-align: center;"> </p>
+<p style="text-align: center;"> </p>
+<p style="text-align: center;"><span style="font-size: medium;"><span style="color: #339966;"><br/></span></span></p>
+<p><span style="font-size: medium;"><span style="color: #339966;"><a class="thumbnail" href="https://web.archive.org/web/20181226231114/http://jsbg.joseph.ac.th/6150/images/stories/menu/05.jpg" rel="lightbox[107]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></span></span></p>
+<p><span style="font-size: medium;"><span style="color: #339966;"><a class="thumbnail" href="https://web.archive.org/web/20181226231114/http://jsbg.joseph.ac.th/6150/images/stories/menu/06.jpg" rel="lightbox[107]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></span></span></p>
+<p><span style="font-size: medium;"><span style="color: #339966;"><a class="thumbnail" href="https://web.archive.org/web/20181226231114/http://jsbg.joseph.ac.th/6150/images/stories/menu/07.jpg" rel="lightbox[107]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></span></span></p>
+<p><span style="font-size: medium;"><span style="color: #339966;"><a class="thumbnail" href="https://web.archive.org/web/20181226231114/http://jsbg.joseph.ac.th/6150/images/stories/menu/08.jpg" rel="lightbox[107]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></span></span></p>
+<p><span style="font-size: medium;"><span style="color: #339966;"><a class="thumbnail" href="https://web.archive.org/web/20181226231114/http://jsbg.joseph.ac.th/6150/images/stories/menu/09.jpg" rel="lightbox[107]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></span></span></p>
+<p><span style="font-size: medium;"><span style="color: #339966;"><a class="thumbnail" href="https://web.archive.org/web/20181226231114/http://jsbg.joseph.ac.th/6150/images/stories/menu/10.jpg" rel="lightbox[107]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></span></span></p>
+</td>
+</tr>
+<tr>
+<td class="modifydate">
+		Last Updated on Monday, 29 July 2013 06:39	</td>
+</tr>
+</table>
+    </div>
+</body>
+</html>

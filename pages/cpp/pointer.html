@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pointer — ครูปู · Kru Pu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #0a0a0f;
+            color: #e2e8f0;
+            font-family: 'Sarabun', 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ---- floating orbs ---- */
+        .orb {
+            position: fixed; border-radius: 50%; filter: blur(80px);
+            pointer-events: none; z-index: 0;
+        }
+        .orb-1 { width: 400px; height: 400px; background: rgba(124,58,237,0.15); top: -100px; right: -100px; }
+        .orb-2 { width: 300px; height: 300px; background: rgba(37,99,235,0.12); bottom: 100px; left: -80px; }
+
+        /* ---- top bar ---- */
+        .topbar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(10,10,15,0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding: 0 24px;
+            display: flex; align-items: center; gap: 16px; height: 60px;
+        }
+        .topbar-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .topbar-logo {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 800; color: #fff;
+        }
+        .topbar-name { font-size: 14px; font-weight: 600; color: #f1f5f9; }
+        .topbar-sep { color: rgba(255,255,255,0.2); font-size: 18px; }
+        .topbar-lesson { font-size: 14px; color: #a78bfa; font-weight: 500;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 400px; }
+        .back-btn {
+            margin-left: auto;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 16px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 100px;
+            color: #94a3b8; font-size: 13px; text-decoration: none;
+            transition: all 0.2s ease; white-space: nowrap;
+        }
+        .back-btn:hover { background: rgba(124,58,237,0.2); border-color: rgba(124,58,237,0.4); color: #a78bfa; }
+
+        /* ---- page layout ---- */
+        .page-wrap {
+            position: relative; z-index: 1;
+            max-width: 860px; margin: 48px auto;
+            padding: 0 20px 80px;
+        }
+
+        /* ---- lesson title card ---- */
+        .lesson-header {
+            background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(37,99,235,0.1));
+            border: 1px solid rgba(124,58,237,0.25);
+            border-radius: 20px;
+            padding: 36px 40px;
+            margin-bottom: 32px;
+        }
+        .lesson-tag {
+            display: inline-block;
+            font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+            text-transform: uppercase; color: #a78bfa;
+            background: rgba(124,58,237,0.15);
+            border: 1px solid rgba(124,58,237,0.3);
+            padding: 4px 12px; border-radius: 100px;
+            margin-bottom: 14px;
+        }
+        .lesson-title {
+            font-size: 28px; font-weight: 700; color: #f1f5f9;
+            line-height: 1.3;
+        }
+
+        /* ---- content card ---- */
+        .content-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        /* ---- typography overrides for Joomla content ---- */
+        .content-card p { margin-bottom: 1.1em; color: #cbd5e1; }
+        .content-card h1, .content-card h2, .content-card h3,
+        .content-card h4, .content-card h5 {
+            color: #a78bfa; font-weight: 700;
+            margin: 1.4em 0 0.5em;
+            line-height: 1.4;
+        }
+        .content-card h1 { font-size: 22px; }
+        .content-card h2 { font-size: 20px; }
+        .content-card h3 { font-size: 18px; }
+        .content-card a { color: #60a5fa; }
+        .content-card a:hover { color: #a78bfa; }
+        .content-card img {
+            max-width: 100%; height: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin: 12px 0;
+        }
+        .content-card table {
+            width: 100%; border-collapse: collapse; margin: 16px 0;
+        }
+        .content-card td, .content-card th {
+            padding: 10px 14px;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+            background: transparent !important;
+            color: #cbd5e1 !important;
+            font-family: 'Sarabun', sans-serif !important;
+        }
+        .content-card strong { color: #f1f5f9; }
+        /* kill all Joomla inline colour / font */
+        .content-card font { color: inherit !important; font-family: inherit !important; font-size: inherit !important; }
+        .content-card span { color: inherit !important; }
+        /* hide Joomla PDF/Print/Email buttons row */
+        .content-card .buttonheading { display: none; }
+        .content-card .createdate,
+        .content-card .modifydate,
+        .content-card .small { font-size: 12px; color: #475569 !important; }
+
+        /* ---- footer ---- */
+        .lesson-footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            display: flex; justify-content: center;
+        }
+        .footer-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border-radius: 100px;
+            color: #fff; font-weight: 600; font-size: 14px; text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .footer-back:hover { opacity: 0.85; }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Top navigation bar -->
+    <header class="topbar">
+        <a class="topbar-brand" href="../../index.html">
+            <div class="topbar-logo">KP</div>
+            <span class="topbar-name">ครูปู</span>
+        </a>
+        <span class="topbar-sep">/</span>
+        <span class="topbar-lesson">Pointer</span>
+        <a class="back-btn" href="../../index.html">← หน้าหลัก</a>
+    </header>
+
+    <div class="page-wrap">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <div class="lesson-tag">📖 บทเรียน</div>
+            <h1 class="lesson-title">Pointer</h1>
+        </div>
+
+        <!-- Lesson Content -->
+        <div class="content-card">
+            <table class="contentpaneopen">
+<tr>
+<td class="contentheading" width="100%">
+					pointer			</td>
+
+
+
+</tr>
+</table><table class="contentpaneopen">
+<tr>
+<td valign="top">
+<span class="small">
+			Written by Administrator		</span>
+		  
+	</td>
+</tr>
+<tr>
+<td class="createdate" valign="top">
+		Monday, 29 October 2012 03:40	</td>
+</tr>
+<tr>
+<td valign="top">
+<p><a class="thumbnail" href="https://web.archive.org/web/20181226230942/http://jsbg.joseph.ac.th/6150/images/stories/pointer/1.JPG" rel="lightbox[70]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></p>
+<p><a class="thumbnail" href="https://web.archive.org/web/20181226230942/http://jsbg.joseph.ac.th/6150/images/stories/pointer/2.JPG" rel="lightbox[70]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></p>
+<p><a class="thumbnail" href="https://web.archive.org/web/20181226230942/http://jsbg.joseph.ac.th/6150/images/stories/pointer/3.JPG" rel="lightbox[70]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></p>
+<p><a class="thumbnail" href="https://web.archive.org/web/20181226230942/http://jsbg.joseph.ac.th/6150/images/stories/pointer/4.JPG" rel="lightbox[70]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></p>
+<p><a class="thumbnail" href="https://web.archive.org/web/20181226230942/http://jsbg.joseph.ac.th/6150/images/stories/pointer/5.JPG" rel="lightbox[70]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></p>
+<p><a class="thumbnail" href="https://web.archive.org/web/20181226230942/http://jsbg.joseph.ac.th/6150/images/stories/pointer/6.JPG" rel="lightbox[70]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></p>
+<p><span style="color: #800000;"><strong>Pointer คือ อะไร</strong></span></p>
+<p>Pointer คือตัวแปรที่จะทำหน้าที่ชี้ที่อยู่ในหน่วยความจำของตัวแปรอื่นๆ เราสามารถใช้<br/>ตัวแปร Pointer เพื่อการเข้าถึงข้อมูลที่รวดเร็ว และเพื่อความยืดหยุ่นได้ Pointer จะทำ<br/>งานกับ  ที่อยู่ของตัวแปรที่อยู่ในหน่วยความจำ เพราะฉะนั้นเราจึงควร ศึกษาเรื่องที่อยู่<br/>ของหน่วยความจำใน C++ ก่อน</p>
+<p><span style="color: #800000;">รูปแบบการประกาศตัวแปร pointer</span></p>
+<p>type *variable-name;</p>
+<p>ชนิดของข้อมูล  *ชื่อของตัวแปร;</p>
+<p><span style="color: #800000;">พอยน์เตอร์ มี 2 ประเภท</span> คือ</p>
+<p>1. direct pointer  เป็นตัวแปรที่เก็บตำแหน่ง(address) ในหน่วยความจำ ของข้อมูล ตัวอย่าง เช่น ตัวแปรชื่อ x มีข้อมูลเป็น 120 ซึ่งถูกเก็บไว้ในหน่วยความจำที่ตำแหน่ง 5000 พอยน์เตอร์ ชื่อ ptr มีค่าที่เก็บไว้เป็น 5000 ดังรูป</p>
+<p><a class="thumbnail" href="https://web.archive.org/web/20181226230942/http://jsbg.joseph.ac.th/6150/images/stories/p1.jpg" rel="lightbox[70]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></p>
+<p>2. indirect pointer  เป็นตัวแปรที่เก็บตำแหน่ง (address) ของพอยน์เตอร์ซึ่งเก็บตำแหน่งของข้อมูลของตัวแปร เช่น ตัวแปรชื่อ x มีข้อมูลเป็น 120 ซึ่งถูกเก็บไว้ในหน่วยความจำที่ตำแหน่ง 5000 พอยน์เตอร์ ชื่อ ptr มีค่าที่เก็บไว้เป็น 5000 และ พอยน์เตอร์ ชื่อ pptr เก็บตำแหน่งหน่วยความจำของ ptr ซึ่งมีค่า 3000 พอยน์เตอร์ pptr นี้อาจเรียกว่า pointer to pointer  ดังรูป</p>
+<p><a class="thumbnail" href="https://web.archive.org/web/20181226230942/http://jsbg.joseph.ac.th/6150/images/stories/p22.jpg" rel="lightbox[70]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></p>
+<h1>การนำที่อยู่ของหน่วยความจำมาใช้</h1>
+<p>เราได้ทราบมาแล้วว่า ในC++ ตัวแปรทุกตัวแปร  จะมีการจองหน่วยความจำเพื่อใช้<br/>ในการเก็บข้อมูล   และตัวแปรแต่ละตัวนั้น   จะมีที่อยู่ในหน่วยความจำ   โดยจะเป็น<br/>หมายเลขที่คอมพิวเตอร์จัดเตรียมให้     โดยปกติถ้าหากจะยกตัวอย่าง   หมายเลข<br/>ของหน่วยความจำ  คนเรามักจะยกตัวอย่างบ้านเลขที่    ซึ่งทุกบ้านจะต้องมีเพื่อให้<br/>ไปรษณีย์สามารถส่งจดหมายได้ถูก</p>
+<p>เมื่อเราประกาศตัวแปร Compiler จะเตรียมพื้นที่ในหน่วยความจำ ให้  พร้อมทั้งหมายเลข<br/>ของหน่วยความจำ เราอาจจะเรียกที่อยู่ของหน่วยความจำที่ตัวแปรใช้ว่า “ที่อยู่ของตัวแปร”<br/>ใน C++ เราสามารถใช้ โอเปอเรเตอร์ &amp; (address of ) มาใช้ได้ โดยการใช้ให้เราวาง<br/>โอเปอเรเตอร์ &amp; อยู่ข้างหน้าตัวแปร</p>
+<p>เช่น ถ้าเราต้องการแสดงผลโดยใช้ cout</p>
+<p>int A;<br/>cout &lt;&lt; &amp;A;<br/>โปรแกรมจะแสดงที่อยู่ของหน่วยความจำของตัวแปร A</p>
+<p>โอเปอเรเตอร์ &amp; ไม่สามารถใช้กับค่าคงที่ได้เช่น<br/>cout &lt;&lt; &amp;5;<br/>แบบนี้โปรแกรมจะ Compile ไม่ผ่านเพราะว่าไม่มีที่อยู่ของ ค่า 5<br/>ตัวอย่างการใช้ โอเปอเรเตอร์ &amp;</p>
+<p>Source code</p>
+<p>1:#include &lt;iostream&gt;<br/>using namespace std;<br/>2:int main()<br/>3:{<br/>4:<br/>5: int A;<br/>6: int B[3];<br/>7: int i;<br/>8: float J;<br/>9: cout &lt;&lt; "Address of A = ";<br/>10: cout &lt;&lt; &amp;A;<br/>11: cout &lt;&lt; endl;<br/>12: for(i=0;i&lt;=2;i++)<br/>13: {<br/>14: cout &lt;&lt; "Address of B[" &lt;&lt; i &lt;&lt; "] =";<br/>15: cout &lt;&lt; &amp;B[i] &lt;&lt; endl;<br/>16: }<br/>17:<br/>18: cout &lt;&lt; "Address of i = ";<br/>19: cout &lt;&lt; &amp;i;<br/>20:<br/>21: return 0;<br/>22:}</p>
+<h1>Output ของแต่ละเครื่อง  อาจจะได้ไม่เหมือนตัวอย่างนี้</h1>
+<p>Address of A = 0x5f9f241a<br/>Address of B[0] = 0x5f9f2414<br/>Address of B[1] = 0x5f9f2416<br/>Address of B[2] = 0x5f9f2418<br/>Address of i = 0x5f9f2412</p>
+<p>อธิบาย Source code<br/>บรรทัดที่ 10:เป็นการแสดงที่อยู่ของหน่วยความจำของตัวแปร A<br/>บรรทัดที่ 12 ถึง บรรทัดที่ 16:เป็นการวนloopแสดงที่อยู่ของหน่วยความจำของตัวแปร B ที่เป็น array<br/>บรรทัดที่ 19:เป็นการแสดงที่อยู่ของหน่วยความจำของตัวแปร i<br/>เครื่องของผู้อ่านอาจจะแสดงผลไม่ตรงตามนี้ แต่จะมีข้อสังเกตุได้ว่า ตัวแปร A และ Bที่เป็น array และตัวแปร i ที่อยู่ของตัวแปร แต่ละตัวอาจจะไม่มีความเกี่ยวข้องกันเลยก็ได้ แต่ที่อยู่ของตัวแปรที่เป็น array ในที่นี้คือ B[0],B[1],B[2] จะเรียงลำดับกันไป รวมถึงตัวแปรarray ประเภท อื่นด้วย</p>
+<p><strong>การประกาศตัวแปร Pointer<br/></strong>เราสามารถประกาศตัวแปร Pointer ได้โดยที่ตัวแปร Pointer ก็จะมีประเภทของตัวแปรตามแบบตัวแปร ปกติเช่น int,float การประกาศตัวแปร Pointer จะแตกต่างจากการประกาศตัวแปรแบบปกติ ตรงที่เวลาเราประกาศต้องมีเครื่องหมาย * นำหน้าชื่อตัวแปรด้วย เช่น</p>
+<p>int *A;<br/>มีความหมายว่าตัวแปร A เป็นตัวแปร Pointer ที่สามารถชี้ไปที่ ที่อยู่ของตัวแปรที่เป็น int ได้<br/>โดยปกติถ้าเราจะใช้ตัวแปร Pointer เราจะนิยมตั้งชื่อเพื่อสื่อความหมาย เช่น<br/>int *Poi;<br/>การประกาศตัวแปร Pointer ในต่างประเทศจะนิยมให้เครื่องหมาย * อยู่ข้างหน้าประเภทของตัวแปร เช่น<br/>int* Poi;<br/>แต่การประกาศแบบนี้อาจทำให้ดูสับสน และเข้าใจยากก็ได้ เพราะมีโปรแกรมเมอร์ C++ หลายคนคิดว่าถ้าเขียน Source code แบบนี้<br/>int* A,B,C;<br/>จะเป็นตัวแปร Pointer ทั้ง 3 ตัว ซึ่งความจริงแล้ว จะเป็นตัวแปร Pointer ตัวเดียวเท่านั้นคือตัวแปร A ส่วน B และ C จะเป็นตัวแปร int  ธรรมดา<br/><strong>การนำตัวแปร Pointer มาใช้<br/></strong>ตัวแปร ใน C++ มีไว้สำหรับเก็บข้อมูล โดยที่แต่ละตัวแปรก็จะมีประเภทตัวแปรเช่น<br/>int A;<br/>มีความหมายว่าตัวแปร A เป็นตัวแปรประเภท int<br/>และถ้าเราประกาศตัวแปร Pointer เช่น<br/>int *Poi;<br/>มีความหมายว่า ตัวแปร Poi เป็นตัวแปรประเภท Pointer ที่สามารถชี้ไปที่ที่อยู่ของตัวแปรประเภท int ได้<br/><strong>วิธีการกำหนดให้ตัวแปร Pointer ชี้ไปที่อยู่ของตัวแปรอื่น<br/></strong>สามารถทำได้โดยการกำหนดที่อยู่ของตัวแปรนั้นให้กับ Pointer เช่น<br/>ตัวแปร A มีที่อยู่คือ 0x5f9f241a ก็ให้เราเขียน Source code แบบนี้<br/>int *Poi;<br/>Poi = 0x5f9f241a;<br/>แบบนี้จะเป็นการกำหนดที่อยู่ของตัวแปร A ให้ Poi เท่านี้ Poi ก็จะชี้ไปที่ที่อยู่ของตัวแปร A  <br/>แต่ในความเป็นจริงแล้ว เราจะรู้ที่อยู่ของตัวแปร A ได้เราก็ต้องใช้ โอเปอเรอเตอร์ &amp; เพราะฉะนั้นเวลากำหนดให้ตัวแปร Pointer ชี้ไปที่ที่อยู่ของตัวแปรอื่น เราจึงต้องเขียน Source code แบบนี้<br/>Poi = &amp;A;<br/>แบบนี้จะมีความหมายว่าให้ตัวแปร Poi ชี้ไปที่ที่อยู่ของตัวแปร A  เหมือนแบบก่อนหน้านี้</p>
+<p><strong>การเข้าถึงค่าของตัวแปรที่ Pointer ชี้อยู่<br/></strong>เมื่อเรากำหนดให้ Pointer ชี้ไปที่ที่อยู่ของตัวแปรแล้วเราสามารถนำค่าของตัวแปรนั้นมาใช้ได้โดยให้เราใช้ตัวแปร Pointer แทน และต้องมีเครื่องหมาย * นำหน้าด้วย เช่น</p>
+<p>Poi = &amp;A;<br/>cout &lt;&lt; *Poi;<br/>จะมีความหมายเหมือนกับ<br/>cout &lt;&lt; A;<br/>นอกจากการแสดงผล แล้วเราสามารถนำค่าที่ Pointer ชี้อยู่มาใช้กับ โอเปอเรเตอร์เลขคณิตได้เหมือนที่ตัวแปร ทั่วไปใช้กัน</p>
+<p><strong>สรุปรูปแบบการใช้ Pointer <br/></strong>1.ตอนประกาศเหมือนตัวแปรปกติ แต่ต้องมีเครื่องหมาย * นำหน้าชื่อตัวแปร เช่น<br/>int *Poi;</p>
+<p>2.ตอนกำหนดให้ชี้ที่ตัวแปรอื่นไม่ต้องมีเครื่องหมาย * นำหน้า แต่ตัวแปรที่จะให้ Pointer ชี้ต้องมี โอเปอเรอเตอร์ &amp; นำหน้า เช่น<br/>Poi = &amp;A;</p>
+<p>3.ตอนนำค่าของตัวแปรที่ Pointer ชี้อยู่ ต้องมีเครื่องหมาย * นำหน้าเช่น<br/>cout &lt;&lt; *Poi;</p>
+<p>ตัวอย่างการใช้ Pointer</p>
+<p>1:#include"iostream.h"<br/>2:int main()<br/>3:{<br/>4: int Num1,Num2,Result;<br/>5: int *Poi1,*Poi2,*PoiResult;<br/>6: cout &lt;&lt; "Please enter Num1:";<br/>7: cin &gt;&gt; Num1;<br/>8: cout &lt;&lt; "Please enter Num2:";<br/>9: cin &gt;&gt; Num2;<br/>10:<br/>11: Poi1 = &amp;Num1;<br/>12: Poi2 = &amp;Num2;<br/>13: PoiResult = &amp;Result;<br/>14:<br/>15: *PoiResult = *Poi1 + *Poi2;<br/>16: cout &lt;&lt; "Num1 + Num2 = " &lt;&lt; *PoiResult;<br/>17:<br/>18: return 0;<br/>19:}</p>
+<h1>Output</h1>
+<p>Please enter Num1:<strong>50<br/></strong>Please enter Num2:<strong>30<br/></strong>Num1 + Num2 = <strong>80</strong></p>
+<p>อธิบาย Source code<br/>โปรแกรมนี้เป็นโปรแกรมที่จะทำการรับตัวเลข 2 ตัวและหลังจากนั้นจะนำตัวเลขทั้ง 2 ตัวนั้นบวกกันและเก็บไว้ในตัวแปรตัว หนึ่งและก็แสดงผลออกมา โดยโปรแกรมนี้เราจะใช้ Pointer เพื่อที่จะใช้ในการกำหนดค่า<br/>บรรทัดที่ 4:เราได้ประกาศตัวแปร 3 ตัวที่จะใช้ในโปรแกรมของเราคือ Num1,Num2,Result โดยที่ 2 ตัวแรกนั้นเอาไว้ใช้ เก็บจำนวน 2 จำนวน และตัวที่ 3 จะเอาไว้ใช้เก็บผลรวมของ 2 จำนวนนั้น<br/>บรรทัดที่ 5:เราได้ประกาศตัวแปร Pointer 3 ตัวโดยทั้ง 3 ตัวนั้นเราจะเอาไว้ใช้ชี้ไปยังที่อยู่ของตัวแปร ในบรรทัดที่ 4 ตามลำดับ<br/>บรรทัดที่ 11 ถึง บรรทัดที่ 13:เป็นการกำหนดให้ Pointer ทั้ง 3 ตัวชี้ไปที่ที่อยู่ของตัวแปร ทั้ง 3 ตัว<br/>บรรทัดที่ 15: *PoiResult = *Poi1 + *Poi2;<br/>จะมีการทำงานเหมือนกับ</p>
+<p>Result = Num1 + Num2;<br/>เพราะว่า *PoiResult ชี้ไปที่ตัวแปร Result<br/>*Poi1 ชี้ไปที่ตัวแปร Num1<br/>*Poi2 ชี้ไปที่ตัวแปร Num2<br/>บรรทัดที่ 16:เป็นการแสดงค่าของตัวแปร ที่ PoiResult ชี้อยู่ซึ่งก็คือการแสดงค่าของตัวแปร Result</p>
+<p><strong>Pointer กับ array<br/></strong>เมื่อเราประกาศตัวแปร array สมาชิกแต่ละตัวของตัวแปร array จะมีที่อยู่ที่เรียงลำดับกัน และถ้าเราใช้ โอเปอเรอเตอร์ ++ หรือ – กับ Pointer ที่ชี้ไปที่ array จะเป็นการเปลี่ยนการชี้ของ Pointer ให้ชี้เพิ่มหรือลด ไปอีก 1 index</p>
+<p>ตัวอย่างการใช้ Pointer กับ array</p>
+<p>Source code<br/>1:#include &lt;iostream&gt;<br/>2:int main()<br/>3:{<br/>4:  int *Poi;<br/>5:  int Arrayint[5];<br/>6:  int i;<br/>7:  for(i=0;i&lt;=4;i++)<br/>8:  {<br/>9:  cout &lt;&lt; "Please enter Number " &lt;&lt; i+1 &lt;&lt; ":";<br/>10:  cin &gt;&gt; Arrayint[i];<br/>11:<br/>12:  }<br/>13:  Poi = &amp;Arrayint[0];<br/>14: cout &lt;&lt; endl;<br/>15:  for(i=0;i&lt;=4;i++)<br/>16:  {<br/>17:  cout &lt;&lt; *Poi;<br/>18:  Poi++;<br/>19:  }<br/>20:<br/>21:  return 0;<br/>22:}</p>
+<h1>Output</h1>
+<p>Please enter Number 1:<strong>1<br/></strong>Please enter Number 2:<strong>2<br/></strong>Please enter Number 3:<strong>3<br/></strong>Please enter Number 4:<strong>4<br/></strong>Please enter Number 5:<strong>5</strong></p>
+<p><strong> </strong><strong>12345</strong></p>
+<p>อธิบาย Source code</p>
+<p>บรรทัดที่ 4:เป็นการประกาศตัวแปร ชื่อ Poi เป็นตัวแปร Pointer ที่สามารถชี้ไปที่ตัวแปรประเภท int โดยตัวแปรนี้เราจะใช้กับ array ที่ประกาศในบรรทัดที่ 5</p>
+<p>บรรทัดที่ 7 ถึง บรรทัดที่ 12:เป็นการวน loop เพื่อรับข้อมูลจากผู้ใช้ ใส่ในตัวแปร array</p>
+<p>บรรทัดที่ 13:เป็นการกำหนดให้ Pointer Poi ชี้ไปที่ที่อยู่ของตัวแปร Arrayint[0]</p>
+<p>บรรทัดที่ 15 ถึง บรรทัดที่ 19:เป็นการวน loop โดยใช้ตัวแปร i ในการวน loop ซึ่งจะมีการวน loop 5 รอบ โดยที่ Statement ที่อยู่ใน loop เราไม่ได้เอาตัวแปร i มาใช้เลย Statement ที่อยู่ใน loop จะมีการทำงานคือ ในบรรทัดที่ 17 ให้มีการแสดงค่าที่ตัวแปร Poi ชี้อยู่ ถ้าหากตัวแปร Poi ชี้ที่ Arrayint[0] ก็จะเป็นการแสดงค่าของตัวแปร Arrayint[0] และในบรรทัดที่ 18 เราได้มีการสั่งให้ตัวแปร Poi เลื่อนตำแหน่งที่ชี้ไปอีก 1 ตำแหน่ง เนื่องจากว่าตัวแปร array จะมีการจองเนื้อที่ในหน่วยความจำเรียงกัน ก็เท่ากับว่าเราสั่งให้ตัวแปร Poi ชี้ไปที่ตัวแปร Arrayint index ต่อไป ต่อจากที่ชี้อยู่ ถ้าชี้ที่ index ที่ 0 ก็จะเลื่อนไปชี้ที่ index ที่หนึ่ง และก็ทำต่อไปเรื่อยๆ จนถึงอินเด็กซ์ที่ 4</p>
+<p><span style="color: #ff0000;">ใบงานที่ 1 เรื่อง pointer</span></p>
+<p><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></p>
+<p><span style="color: #ff0000;">บอกผลลัพท์ที่จะได้บนจอภาพ</span></p>
+<p>1. บรรทัดที่ 9 ค่าของ a ..............................</p>
+<p>2. บรรทัดที่ 11 ค่าของ pu ..............................</p>
+<p>3. บรรทัดที่ 13 ค่าของ pu ..............................</p>
+<p>4. บรรทัดที่ 14 ค่าของ a ..............................</p>
+<p>5. บรรทัดใดเป็นการประกาศตัวแปร pointer.....................</p>
+<p> </p>
+<p><span style="color: #ff0000; font-size: 12.1599998474121px; line-height: 15.8079996109009px;">ใบงานที่ 2 เรื่อง pointer</span></p>
+<p><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></p>
+<p> </p>
+<p style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;"><span style="color: #ff0000;">บอกผลลัพท์ที่จะได้บนจอภาพ</span></p>
+<p style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">1. <span style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">บรรทัดใดเป็นการประกาศตัวแปร pointer.....................</span></p>
+<p style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">2. บรรทัดที่ 6 ค่าของ js ..............................</p>
+<p style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">3. บรรทัดที่ 8 ค่าของ num ..............................</p>
+<p style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">4. บรรทัดที่ 10 ค่าของ <span style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">js </span>..............................</p>
+<p style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;"><span style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">5. บรรทัดที่ 11 ค่าของ <span style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">num </span> ..............................</span></p>
+<p style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;"><span style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;"><span style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">6. บรรทัดที่ 13 ค่าของ <span style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">js </span> ..............................</span></span></p>
+<p style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">7. <span style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">บรรทัดที่ 14 ค่าของ <span style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">num </span> ..............................</span></p>
+<p style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;"><span style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">8. บรรทัดใดทำหน้าที่ชี้ที่อยู่ของตัวแปรอื่น<span style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">.............................</span></span></p>
+<p style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;"><span style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">9. บรรทัดใดทำหน้าที่เปลี่ยนค่าตัวแปรที่ชี้<span style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">.............................</span></span></p>
+<p style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;"><span style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">10. ที่อยู่ของตัวแปรแสดงเป็นข้อมูลชนิดใด<span style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;">.............................</span></span></p>
+<p style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;"><span style="font-size: 12.1599998474121px; line-height: 15.8079996109009px;"><br/></span></p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p>work on smart phone...</p>
+<p>http://1drv.ms/1wAYLZa</p>
+<p>&lt;img src='http://chart.apis.google.com/chart?chs=200x200&amp;cht=qr&amp;chld=L|0&amp;chl=http%253A%252F%252F1drv.ms%252F1wAYLZa' <span style="">border='0'/&gt;</span></p>
+<p><span style=""><br/></span></p>
+<p><span style="">Example</span></p>
+<p><span style="">int *b;</span></p>
+<p><span style="">int a=5;</span></p>
+<p><span style="">cout&lt;&lt;"a = "&lt;&lt;a&lt;&lt;endl;</span></p>
+<p><span style=""><span style=" font-size: 12.16px; line-height: 15.808px;">cout&lt;&lt;"b = "&lt;&lt;b&lt;&lt;endl &lt;&lt;endl;</span></span></p>
+<p><span style=""><span style=" font-size: 12.16px; line-height: 15.808px;">b=&amp;a;</span></span></p>
+<p style="font-size: 12.16px; line-height: 15.808px;"><span style="">cout&lt;&lt;"a = "&lt;&lt;a&lt;&lt;endl;</span></p>
+<p style="font-size: 12.16px; line-height: 15.808px;"><span style="">cout&lt;&lt;"b = "&lt;&lt;b&lt;&lt;endl &lt;&lt;endl;</span></p>
+<p><span style="">*b=0;</span></p>
+<p style="font-size: 12.16px; line-height: 15.808px;"><span style="">cout&lt;&lt;"a = "&lt;&lt;a&lt;&lt;endl;</span></p>
+<p style="font-size: 12.16px; line-height: 15.808px;"><span style="">cout&lt;&lt;"b = "&lt;&lt;b&lt;&lt;endl &lt;&lt;endl;</span></p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p><span style="font-size: 12.16px; line-height: 15.808px;"><span style="color: #888888;"><br/></span></span></p>
+<p><span style="color: #888888;"><br/></span></p>
+<p><span style="font-size: 12.16px; line-height: 15.808px;"><br/></span></p>
+</td>
+</tr>
+<tr>
+<td class="modifydate">
+		Last Updated on Tuesday, 17 January 2017 02:14	</td>
+</tr>
+</table>
+        </div>
+
+        <!-- Footer back button -->
+        <div class="lesson-footer">
+            <a class="footer-back" href="../../index.html">← กลับไปหน้าหลัก</a>
+        </div>
+    </div>
+</body>
+</html>

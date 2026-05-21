@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตัวดำเนินการ Operator — ครูปู · Kru Pu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #0a0a0f;
+            color: #e2e8f0;
+            font-family: 'Sarabun', 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ---- floating orbs ---- */
+        .orb {
+            position: fixed; border-radius: 50%; filter: blur(80px);
+            pointer-events: none; z-index: 0;
+        }
+        .orb-1 { width: 400px; height: 400px; background: rgba(124,58,237,0.15); top: -100px; right: -100px; }
+        .orb-2 { width: 300px; height: 300px; background: rgba(37,99,235,0.12); bottom: 100px; left: -80px; }
+
+        /* ---- top bar ---- */
+        .topbar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(10,10,15,0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding: 0 24px;
+            display: flex; align-items: center; gap: 16px; height: 60px;
+        }
+        .topbar-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .topbar-logo {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 800; color: #fff;
+        }
+        .topbar-name { font-size: 14px; font-weight: 600; color: #f1f5f9; }
+        .topbar-sep { color: rgba(255,255,255,0.2); font-size: 18px; }
+        .topbar-lesson { font-size: 14px; color: #a78bfa; font-weight: 500;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 400px; }
+        .back-btn {
+            margin-left: auto;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 16px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 100px;
+            color: #94a3b8; font-size: 13px; text-decoration: none;
+            transition: all 0.2s ease; white-space: nowrap;
+        }
+        .back-btn:hover { background: rgba(124,58,237,0.2); border-color: rgba(124,58,237,0.4); color: #a78bfa; }
+
+        /* ---- page layout ---- */
+        .page-wrap {
+            position: relative; z-index: 1;
+            max-width: 860px; margin: 48px auto;
+            padding: 0 20px 80px;
+        }
+
+        /* ---- lesson title card ---- */
+        .lesson-header {
+            background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(37,99,235,0.1));
+            border: 1px solid rgba(124,58,237,0.25);
+            border-radius: 20px;
+            padding: 36px 40px;
+            margin-bottom: 32px;
+        }
+        .lesson-tag {
+            display: inline-block;
+            font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+            text-transform: uppercase; color: #a78bfa;
+            background: rgba(124,58,237,0.15);
+            border: 1px solid rgba(124,58,237,0.3);
+            padding: 4px 12px; border-radius: 100px;
+            margin-bottom: 14px;
+        }
+        .lesson-title {
+            font-size: 28px; font-weight: 700; color: #f1f5f9;
+            line-height: 1.3;
+        }
+
+        /* ---- content card ---- */
+        .content-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        /* ---- typography overrides for Joomla content ---- */
+        .content-card p { margin-bottom: 1.1em; color: #cbd5e1; }
+        .content-card h1, .content-card h2, .content-card h3,
+        .content-card h4, .content-card h5 {
+            color: #a78bfa; font-weight: 700;
+            margin: 1.4em 0 0.5em;
+            line-height: 1.4;
+        }
+        .content-card h1 { font-size: 22px; }
+        .content-card h2 { font-size: 20px; }
+        .content-card h3 { font-size: 18px; }
+        .content-card a { color: #60a5fa; }
+        .content-card a:hover { color: #a78bfa; }
+        .content-card img {
+            max-width: 100%; height: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin: 12px 0;
+        }
+        .content-card table {
+            width: 100%; border-collapse: collapse; margin: 16px 0;
+        }
+        .content-card td, .content-card th {
+            padding: 10px 14px;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+            background: transparent !important;
+            color: #cbd5e1 !important;
+            font-family: 'Sarabun', sans-serif !important;
+        }
+        .content-card strong { color: #f1f5f9; }
+        /* kill all Joomla inline colour / font */
+        .content-card font { color: inherit !important; font-family: inherit !important; font-size: inherit !important; }
+        .content-card span { color: inherit !important; }
+        /* hide Joomla PDF/Print/Email buttons row */
+        .content-card .buttonheading { display: none; }
+        .content-card .createdate,
+        .content-card .modifydate,
+        .content-card .small { font-size: 12px; color: #475569 !important; }
+
+        /* ---- footer ---- */
+        .lesson-footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            display: flex; justify-content: center;
+        }
+        .footer-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border-radius: 100px;
+            color: #fff; font-weight: 600; font-size: 14px; text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .footer-back:hover { opacity: 0.85; }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Top navigation bar -->
+    <header class="topbar">
+        <a class="topbar-brand" href="../../index.html">
+            <div class="topbar-logo">KP</div>
+            <span class="topbar-name">ครูปู</span>
+        </a>
+        <span class="topbar-sep">/</span>
+        <span class="topbar-lesson">ตัวดำเนินการ Operator</span>
+        <a class="back-btn" href="../../index.html">← หน้าหลัก</a>
+    </header>
+
+    <div class="page-wrap">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <div class="lesson-tag">📖 บทเรียน</div>
+            <h1 class="lesson-title">ตัวดำเนินการ Operator</h1>
+        </div>
+
+        <!-- Lesson Content -->
+        <div class="content-card">
+            <table class="contentpaneopen">
+<tr>
+<td class="contentheading" width="100%">
+					ตัวดำเนินการ			</td>
+
+
+
+</tr>
+</table><table class="contentpaneopen">
+<tr>
+<td valign="top">
+<span class="small">
+			Written by Administrator		</span>
+		  
+	</td>
+</tr>
+<tr>
+<td class="createdate" valign="top">
+		Wednesday, 14 May 2014 00:58	</td>
+</tr>
+<tr>
+<td valign="top">
+<p><span style="color: #993300;">Operator </span>คือตัวดำเนินการ ซึ่งในภาษาซีแบ่งเป็น 3 ประเภทคือ</p>
+<p>1 ตัวดำเนินการทางคณิตศาสตร์</p>
+<p>2 ตัวดำเนินการทางตรรกศาสตร์</p>
+<p>3 ตัวดำเนินการเปรียบเทียบ</p>
+<p><span style="color: #993300;">ตัวดำเนินการทางคณิตศาสตร์</span></p>
+<p>สัญญลักษณ์ตัวดำเนินการทางคณิตศาสตร์ได้แก่</p>
+<p>+     (เครื่องหมาย + ) แทนการบวก</p>
+<p>-      (เครื่องหมาย - )  แทนการลบ</p>
+<p>*      (เครื่องหมาย * ) แทนการคูณ</p>
+<p>/       (เครื่องหมาย / ) แทนการหาร</p>
+<p>%    (เครื่องหมาย  % ) แทนการหารเอาเศษ (modulus operator)</p>
+<p><span style="color: #993300;">พิจารณาคำสั่งต่อไปนี้</span></p>
+<p>a = b + c;</p>
+<p>ความหมายของคำสั่งนี้คือ นำค่าของตัวแปร b บวกกับค่าของตัวแปร c แล้วเก็บผลลัพธ์ลงในตัวแปร a</p>
+<p>ดังนั้น การเขียนสมการในภาษาซีคือ</p>
+<p>"การนำผลลัพธ์ของการคำนวณในด้านขวาของเครื่องหมายเท่ากับ (=) ไปใส่ในตัวแปรทางด้านซ้าย"</p>
+<p><span style="color: #993300;">มาลองแทนค่าจากสมการด้านบน</span></p>
+<p>int a;</p>
+<p>int b=5;</p>
+<p>int c=4;</p>
+<p>a = b + c;</p>
+<p>ผลลัพท์ที่ได้ คือเท่าไร ......... เฉลย 9</p>
+<p><span style="color: #993300;">ทีนี้ลองมาเขียนโปรแกรม ใน Code Block เพื่อทดสอบการทำงาน</span></p>
+<p><span style="color: #993300;"><span style="">#include &lt;iostream&gt;</span></span></p>
+<p><span style="color: #993300;"><span style="">using namespace std;<br/></span></span></p>
+<p><span style="color: #993300;"><span style="">int main()</span></span></p>
+<p><span style="color: #993300;"><span style="">{</span></span></p>
+<p>int a;</p>
+<p>int b=5;</p>
+<p>int c=4;</p>
+<p>a = b + c;</p>
+<p>cout &lt;&lt; a ;</p>
+<p>return 0;</p>
+<p><span style="color: #993300;"><span style="">}<br/></span></span></p>
+<p>ผลลัพท์ เท่ากับเฉลยไหม   คุณได้ผลลัพท์เท่าไร ?</p>
+<p>ทีนี้หากในโจทย์ที่ ทั้ง + - * / % คุณจะเลือกทำเครื่องหมายใดก่อน</p>
+<p><span style="color: #ff0000;">ลำดับความสำคัญของตัวดำเนินการทางคณิตศาสตร์</span></p>
+<table border="1" cellpadding="0" cellspacing="0" style="width: 349px; height: 140px;">
+<tbody>
+<tr>
+<td valign="top" width="59">
+<p align="center"><strong>ลำดับที่</strong></p>
+</td>
+<td valign="top" width="236">
+<p align="center"><strong>เครื่องหมาย</strong><strong> </strong></p>
+</td>
+<td valign="top" width="168">
+<p align="center"><strong>ลำดับการทำงาน</strong><strong> </strong></p>
+</td>
+</tr>
+<tr style="text-align: center;">
+<td valign="top" width="59">
+<p>1</p>
+</td>
+<td valign="top" width="236">
+<p>( )</p>
+</td>
+<td valign="top" width="168">
+<p> </p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="59">
+<p style="text-align: center;">2</p>
+</td>
+<td valign="top" width="236">
+<p>++ ,  --</p>
+</td>
+<td valign="top" width="168">
+<p style="text-align: center;">ซ้ายไปขวา</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="59">
+<p style="text-align: center;">3</p>
+</td>
+<td valign="top" width="236">
+<p>* ,  / ,    %</p>
+</td>
+<td valign="top" width="168">
+<p style="text-align: center;">ซ้ายไปขวา</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="59">
+<p style="text-align: center;">4</p>
+</td>
+<td valign="top" width="236">
+<p>+ ,  -</p>
+</td>
+<td valign="top" width="168">
+<p style="text-align: center;">ซ้ายไปขวา</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="59">
+<p style="text-align: center;">5</p>
+</td>
+<td valign="top" width="236">
+<p>&lt; ,  &lt;= ,    &gt; ,  &gt;=</p>
+</td>
+<td valign="top" width="168">
+<p style="text-align: center;">ซ้ายไปขวา</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="59">
+<p style="text-align: center;">6</p>
+</td>
+<td valign="top" width="236">
+<p>== ,  !=</p>
+</td>
+<td valign="top" width="168">
+<p style="text-align: center;">ซ้ายไปขวา</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="59">
+<p style="text-align: center;">7</p>
+</td>
+<td valign="top" width="236">
+<p>&amp;&amp;</p>
+</td>
+<td valign="top" width="168">
+<p style="text-align: center;">ซ้ายไปขวา</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="59">
+<p style="text-align: center;">8</p>
+</td>
+<td valign="top" width="236">
+<p>||</p>
+</td>
+<td valign="top" width="168">
+<p style="text-align: center;">ซ้ายไปขวา</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="59">
+<p style="text-align: center;">9</p>
+</td>
+<td valign="top" width="236">
+<p>= ,  += ,    -= ,  *= ,  /= ,    %=</p>
+</td>
+<td valign="top" width="168">
+<p style="text-align: center;">ซ้ายไปขวา</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>ลำดับที่ 1 คือสำคัญมากที่สุดต้องทำก่อน  ลำดับที่ 9 สำคัญน้อยที่สุด ทำสุดท้ายเลย เช่น</p>
+<p>3+2*5=?</p>
+<p>เครื่องหมาย * คูณ อยูลำดับที่ 3 สำคัญกว่า + บวก ซึ่งอยู่ลำดับที่ 4 ดังนั้น ต้องทำคูณก่อน</p>
+<p><strong>คำตอบที่ถูกต้องคือ 13</strong></p>
+<p><span style="0ff;">ในการทำงานของตัวดำเนินการทางคณิตศาสตร์ คอมพิวเตอร์จะมีลำดับการทำงานดังนี้</span></p>
+<p>1.      ( )           คอมพิวเตอร์จะทำการคำนวณในวงเล็บก่อนเสมอ</p>
+<p>2.      *  /  %    จากนั้นจะทำการคูณ หาร มอดูลัส  เรียงจากซ้ายไปขวา เจอเครื่องหมายใดก่อน ทำก่อน</p>
+<p>3.      + -          และทำการบวก ลบ เรียงจากซ้ายไปขวา</p>
+<p><span style="color: #ff0000;">โจทย์ทดสอบความเข้าใจ ลองตอบคำถามต่อไปนี้ดูนะคะ</span></p>
+<p>1. a = 9 + 8 * 3                        ตอบ a = ……………….</p>
+<p>2. b = 7 + 8 / 2 + 25                 ตอบ b = ……………….</p>
+<p>3. c = 15 % 2                           ตอบ c = ……………….</p>
+<p>4. d = (5 % 3) + (15 + 4) * 5     ตอบ d = ………………</p>
+<p>5. e = 20 / 5 +8 * 3 – 6 /2 / 3    ตอบ e = ……………….</p>
+<p><span style="color: #ff0000;">ลองมาทำโจทย์ทดสอบฝีมือกัน  ทำในสมุดนะ</span></p>
+<p><span style="color: #ff0000;">แบบฝึกหัดมี 7 ข้อ ให้นักเรียนเลือกทำเพียง 5 ข้อ อีก 2 ข้อ ครูจะทำเป็นตัวอย่างให้ดู แสดงวิธีทำด้วยนะคะ<br/></span></p>
+<p><span style="color: #993300;"><span style="color: #ff0000;">ถ้าพร้อมแล้วให้ปิดหน้าจอ computer แล้วทำในสมุดนะคะ</span><br/></span></p>
+<p>1. f = 3+2*5%2-6</p>
+<p>2. g = 6*5+8-2+10/5</p>
+<p>3. h = 5*3+6%2-6*3+2</p>
+<p>4. i = (15*3)/5+(3+2)</p>
+<p>5. j = (7*5%15) - (2*3)</p>
+<p>6. k = (10*6%10) + (7+2-3)-3</p>
+<p>7. m = 4+(2*5) + (5*3%10)</p>
+<p> </p>
+<p><span style="color: #993300;">เมื่อคิดว่าทำได้ดีแล้วเรามาทำแบบฝึกหัด online กัน </span></p>
+<p><span style="0ff;"><a href="https://web.archive.org/web/20190208003003/http://jsbg.joseph.ac.th/6150/operator\operator.html" target="_blank">... operator ... </a>ไม่ยากอย่างที่คิด</span></p>
+</td>
+</tr>
+<tr>
+<td class="modifydate">
+		Last Updated on Wednesday, 04 June 2014 17:05	</td>
+</tr>
+</table>
+        </div>
+
+        <!-- Footer back button -->
+        <div class="lesson-footer">
+            <a class="footer-back" href="../../index.html">← กลับไปหน้าหลัก</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ขั้นตอนพัฒนาโปรแกรม C++ — ครูปู · Kru Pu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #0a0a0f;
+            color: #e2e8f0;
+            font-family: 'Sarabun', 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ---- floating orbs ---- */
+        .orb {
+            position: fixed; border-radius: 50%; filter: blur(80px);
+            pointer-events: none; z-index: 0;
+        }
+        .orb-1 { width: 400px; height: 400px; background: rgba(124,58,237,0.15); top: -100px; right: -100px; }
+        .orb-2 { width: 300px; height: 300px; background: rgba(37,99,235,0.12); bottom: 100px; left: -80px; }
+
+        /* ---- top bar ---- */
+        .topbar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(10,10,15,0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding: 0 24px;
+            display: flex; align-items: center; gap: 16px; height: 60px;
+        }
+        .topbar-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .topbar-logo {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 800; color: #fff;
+        }
+        .topbar-name { font-size: 14px; font-weight: 600; color: #f1f5f9; }
+        .topbar-sep { color: rgba(255,255,255,0.2); font-size: 18px; }
+        .topbar-lesson { font-size: 14px; color: #a78bfa; font-weight: 500;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 400px; }
+        .back-btn {
+            margin-left: auto;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 16px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 100px;
+            color: #94a3b8; font-size: 13px; text-decoration: none;
+            transition: all 0.2s ease; white-space: nowrap;
+        }
+        .back-btn:hover { background: rgba(124,58,237,0.2); border-color: rgba(124,58,237,0.4); color: #a78bfa; }
+
+        /* ---- page layout ---- */
+        .page-wrap {
+            position: relative; z-index: 1;
+            max-width: 860px; margin: 48px auto;
+            padding: 0 20px 80px;
+        }
+
+        /* ---- lesson title card ---- */
+        .lesson-header {
+            background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(37,99,235,0.1));
+            border: 1px solid rgba(124,58,237,0.25);
+            border-radius: 20px;
+            padding: 36px 40px;
+            margin-bottom: 32px;
+        }
+        .lesson-tag {
+            display: inline-block;
+            font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+            text-transform: uppercase; color: #a78bfa;
+            background: rgba(124,58,237,0.15);
+            border: 1px solid rgba(124,58,237,0.3);
+            padding: 4px 12px; border-radius: 100px;
+            margin-bottom: 14px;
+        }
+        .lesson-title {
+            font-size: 28px; font-weight: 700; color: #f1f5f9;
+            line-height: 1.3;
+        }
+
+        /* ---- content card ---- */
+        .content-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        /* ---- typography overrides for Joomla content ---- */
+        .content-card p { margin-bottom: 1.1em; color: #cbd5e1; }
+        .content-card h1, .content-card h2, .content-card h3,
+        .content-card h4, .content-card h5 {
+            color: #a78bfa; font-weight: 700;
+            margin: 1.4em 0 0.5em;
+            line-height: 1.4;
+        }
+        .content-card h1 { font-size: 22px; }
+        .content-card h2 { font-size: 20px; }
+        .content-card h3 { font-size: 18px; }
+        .content-card a { color: #60a5fa; }
+        .content-card a:hover { color: #a78bfa; }
+        .content-card img {
+            max-width: 100%; height: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin: 12px 0;
+        }
+        .content-card table {
+            width: 100%; border-collapse: collapse; margin: 16px 0;
+        }
+        .content-card td, .content-card th {
+            padding: 10px 14px;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+            background: transparent !important;
+            color: #cbd5e1 !important;
+            font-family: 'Sarabun', sans-serif !important;
+        }
+        .content-card strong { color: #f1f5f9; }
+        /* kill all Joomla inline colour / font */
+        .content-card font { color: inherit !important; font-family: inherit !important; font-size: inherit !important; }
+        .content-card span { color: inherit !important; }
+        /* hide Joomla PDF/Print/Email buttons row */
+        .content-card .buttonheading { display: none; }
+        .content-card .createdate,
+        .content-card .modifydate,
+        .content-card .small { font-size: 12px; color: #475569 !important; }
+
+        /* ---- footer ---- */
+        .lesson-footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            display: flex; justify-content: center;
+        }
+        .footer-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border-radius: 100px;
+            color: #fff; font-weight: 600; font-size: 14px; text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .footer-back:hover { opacity: 0.85; }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Top navigation bar -->
+    <header class="topbar">
+        <a class="topbar-brand" href="../../index.html">
+            <div class="topbar-logo">KP</div>
+            <span class="topbar-name">ครูปู</span>
+        </a>
+        <span class="topbar-sep">/</span>
+        <span class="topbar-lesson">ขั้นตอนพัฒนาโปรแกรม C++</span>
+        <a class="back-btn" href="../../index.html">← หน้าหลัก</a>
+    </header>
+
+    <div class="page-wrap">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <div class="lesson-tag">📖 บทเรียน</div>
+            <h1 class="lesson-title">ขั้นตอนพัฒนาโปรแกรม C++</h1>
+        </div>
+
+        <!-- Lesson Content -->
+        <div class="content-card">
+            <table class="contentpaneopen">
+<tr>
+<td class="contentheading" width="100%">
+					ขั้นตอนพัฒนาโปรแกรม C++			</td>
+
+
+
+</tr>
+</table><table class="contentpaneopen">
+<tr>
+<td valign="top">
+<span class="small">
+			Written by Administrator		</span>
+		  
+	</td>
+</tr>
+<tr>
+<td class="createdate" valign="top">
+		Thursday, 04 October 2012 08:01	</td>
+</tr>
+<tr>
+<td valign="top">
+<p>ขั้นตอนการพัฒนาโปรแกรมด้วย C++<a name="StepofDevelop"></a><br/> การพัฒนาโปรแกรมด้วยภาษา C++ มีขั้นตอนในการสร้างคล้ายกับภาษาระดับสูงทั่วไป แต่ภาษา<br/>C++ ได้จัดเตรียมเครื่องมือในการพัฒนาโปรแกรมในสภาพแวดล้อมที่รวมไว้ด้วยกันแบบเบ็ดเสร็จ ที่เรียก<br/>ว่า IDE (Integrated Development Environment) คือ ได้นำเครื่องมือที่จำเป็นทั้งหมดในการพัฒนา<br/>โปรแกรมมารวมไว้ ด้วยกัน ทั้ง Editor, Compiler, Link Library และ Help เพื่อความสะดวกของผู้ใช้ใน<br/>ขณะทำการพัฒนาโปรแกรม<br/> การพัฒนาโปรแกรมด้วยภาษา C++ มีขั้นตอนตามลำดับ ดังนี้<br/> 1. ขั้นตอนการสร้าง Source File หรือแฟ้มต้นฉบับเป็น Text File โดยการใช้ส่วน Editor ของ<br/>IDE (หรือสร้างจาก Editor ของโปรแกรมอื่น ๆ ก็ได้) เมื่อสร้างเสร็จ แล้วจึงบันทึก Source File ไว้ โดย<br/>กำหนดส่วนขยายเป็น CPP เช่น TEST.CPP (C Plus Plus) โดย Source File นี้จะต้องสร้างให้ถูกต้องตาม<br/>โครงสร้างและไวยากรณ์ของภาษา C++ ทั้งหมดก่อน<br/> 2. การคอมไพล์ (Compile) คือการใช้ตัวโปรแกรมหรือ Compiler ของ C++ ในการแปล Source<br/>File ให้เป็นไฟล์ภาษาเครื่องที่เรียกว่า Object File หรือ Object Code จะได้ไฟล์ที่มีส่วนขยายเป็น OBJ<br/>เพิ่มขึ้นมาอีกหนึ่งไฟล์ เช่น TEST.OBJ<br/> 3. การเชื่อมโยง (Linking) เป็นขั้นตอนการเชื่อมโยงไฟล์ประเภท OBJ เข้ากับแฟ้มจากคลัง<br/>(Library) ของภาษา C++ จำนวน 1 แฟ้มหรือมากกว่า ซึ่งไฟล์ใน Library นี้จัดเตรียมไว้โดยผู้สร้างภาษา<br/>C++ ผลก็คือจะได้ผลลัพธ์เป็นไฟล์ที่สามารถนำไปทำงาน หรือ Run ได้โดยอิสระ หรือที่เรียกว่า<br/>Executable File มีส่วนขยายเป็น EXE เช่น TEST.EXE เป็นต้น<br/>ขั้นตอนของการสร้าง Source File , การ Compile และการ Link ทั้งหมดจะดำเนินการได้ใน<br/>IDE ของ C++ ที่จัดเตรียมไว้ให้แล้วอย่างอัตโนมัติ ทำให้ผู้เขียนโปรแกรมสามารถทำสร้างโปรแกรมด้วย<br/>ภาษา C++ สะดวกยิ่งขึ้น</p>
+<p>ตัวอย่างวิธีการเขียนโปรแกรมและ Compile ด้วย C++<br/>/*Program : First.CPP<br/>Written by: Mrs.Warayuphat<br/>Date : 23/05/2014 */<br/>#include &lt;iostream&gt;</p>
+<p>using namespace std;<br/>int main()<br/>{<br/>cout &lt;&lt; "My name is Mrs.Warayuphat Panumphan \n";</p>
+<p>cout &lt;&lt; "I teach at Joseph Upatham School Sampran Nakornprathom \n";<br/>return 0;<br/>}<br/><br/> ขั้นที่ 1 สร้าง Source File ใน Editor โดยการ Click Mouse ในหน้าต่าง Editor แล้วพิมพ์ รหัส<br/>คำสั่งของภาษา C++ ตามตัวอย่างให้ถูกต้อง</p>
+<p>ขั้นที่ 2 บันทึก Source File โดยใช้คำสั่งเมนู File -&gt; Save เลือกไดรฟ์เก็บ File จากนั้นพิมพ์ชื่อไฟล์ First.CPP แล้ว Click ปุ่ม OK (ถ้าต้องการเขียนเป็นภาษา C ให้บันทึกไฟล์เป็นนามสกุล C เช่น First.C)</p>
+<p>ขั้นที่ 3 เปิดโปรแกรม Code Block เลือกใช้คำสั่งเปิดไฟล์ที่ save เข้ามาในโปรแกรม Code Block</p>
+<p>ขั้นที่ 4 ใช้คำสั่ง Run, Run หรือ Ctrl+F9 เพื่อทำการ Compile และทดลอง Run โปรแกรมที่สร้างขึ้นเพื่อทำงาน จากนั้นกดแป้น Alt+F5 เพื่อดูผลการทำงานของโปรแกรมในหน้าต่างผลลัพธ์ (User Screen) ผลการทำงานจากโปรแกรม หรือผลการ RUN ได้ดังนี้<br/><br/>My name is Mrs.Warayuphat Panumphan<br/>I teach at Joseph Upatham School Sampran Nakornprathom<br/><br/> ขั้นที่ 5 กรณีมีข้อผิดพลาด IDE ของ C++ จะไม่สามารถทำการ Compile ได้ จะแจ้งข่าวสารข้อผิด<br/>พลาดไว้ในกรอบหน้าต่าง Message จะต้องแก้ไขให้ถูกต้องก่อน แล้วจึงดำเนินการในขั้นที่ 4 ใหม่</p>
+</td>
+</tr>
+<tr>
+<td class="modifydate">
+		Last Updated on Friday, 23 May 2014 18:30	</td>
+</tr>
+</table>
+        </div>
+
+        <!-- Footer back button -->
+        <div class="lesson-footer">
+            <a class="footer-back" href="../../index.html">← กลับไปหน้าหลัก</a>
+        </div>
+    </div>
+</body>
+</html>

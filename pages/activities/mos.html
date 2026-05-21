@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOS รอบ 2 — ครูปู · Kru Pu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #0a0a0f;
+            color: #e2e8f0;
+            font-family: 'Sarabun', 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ---- floating orbs ---- */
+        .orb {
+            position: fixed; border-radius: 50%; filter: blur(80px);
+            pointer-events: none; z-index: 0;
+        }
+        .orb-1 { width: 400px; height: 400px; background: rgba(124,58,237,0.15); top: -100px; right: -100px; }
+        .orb-2 { width: 300px; height: 300px; background: rgba(37,99,235,0.12); bottom: 100px; left: -80px; }
+
+        /* ---- top bar ---- */
+        .topbar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(10,10,15,0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding: 0 24px;
+            display: flex; align-items: center; gap: 16px; height: 60px;
+        }
+        .topbar-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .topbar-logo {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 800; color: #fff;
+        }
+        .topbar-name { font-size: 14px; font-weight: 600; color: #f1f5f9; }
+        .topbar-sep { color: rgba(255,255,255,0.2); font-size: 18px; }
+        .topbar-lesson { font-size: 14px; color: #a78bfa; font-weight: 500;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 400px; }
+        .back-btn {
+            margin-left: auto;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 16px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 100px;
+            color: #94a3b8; font-size: 13px; text-decoration: none;
+            transition: all 0.2s ease; white-space: nowrap;
+        }
+        .back-btn:hover { background: rgba(124,58,237,0.2); border-color: rgba(124,58,237,0.4); color: #a78bfa; }
+
+        /* ---- page layout ---- */
+        .page-wrap {
+            position: relative; z-index: 1;
+            max-width: 860px; margin: 48px auto;
+            padding: 0 20px 80px;
+        }
+
+        /* ---- lesson title card ---- */
+        .lesson-header {
+            background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(37,99,235,0.1));
+            border: 1px solid rgba(124,58,237,0.25);
+            border-radius: 20px;
+            padding: 36px 40px;
+            margin-bottom: 32px;
+        }
+        .lesson-tag {
+            display: inline-block;
+            font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+            text-transform: uppercase; color: #a78bfa;
+            background: rgba(124,58,237,0.15);
+            border: 1px solid rgba(124,58,237,0.3);
+            padding: 4px 12px; border-radius: 100px;
+            margin-bottom: 14px;
+        }
+        .lesson-title {
+            font-size: 28px; font-weight: 700; color: #f1f5f9;
+            line-height: 1.3;
+        }
+
+        /* ---- content card ---- */
+        .content-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        /* ---- typography overrides for Joomla content ---- */
+        .content-card p { margin-bottom: 1.1em; color: #cbd5e1; }
+        .content-card h1, .content-card h2, .content-card h3,
+        .content-card h4, .content-card h5 {
+            color: #a78bfa; font-weight: 700;
+            margin: 1.4em 0 0.5em;
+            line-height: 1.4;
+        }
+        .content-card h1 { font-size: 22px; }
+        .content-card h2 { font-size: 20px; }
+        .content-card h3 { font-size: 18px; }
+        .content-card a { color: #60a5fa; }
+        .content-card a:hover { color: #a78bfa; }
+        .content-card img {
+            max-width: 100%; height: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin: 12px 0;
+        }
+        .content-card table {
+            width: 100%; border-collapse: collapse; margin: 16px 0;
+        }
+        .content-card td, .content-card th {
+            padding: 10px 14px;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+            background: transparent !important;
+            color: #cbd5e1 !important;
+            font-family: 'Sarabun', sans-serif !important;
+        }
+        .content-card strong { color: #f1f5f9; }
+        /* kill all Joomla inline colour / font */
+        .content-card font { color: inherit !important; font-family: inherit !important; font-size: inherit !important; }
+        .content-card span { color: inherit !important; }
+        /* hide Joomla PDF/Print/Email buttons row */
+        .content-card .buttonheading { display: none; }
+        .content-card .createdate,
+        .content-card .modifydate,
+        .content-card .small { font-size: 12px; color: #475569 !important; }
+
+        /* ---- footer ---- */
+        .lesson-footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            display: flex; justify-content: center;
+        }
+        .footer-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border-radius: 100px;
+            color: #fff; font-weight: 600; font-size: 14px; text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .footer-back:hover { opacity: 0.85; }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Top navigation bar -->
+    <header class="topbar">
+        <a class="topbar-brand" href="../../index.html">
+            <div class="topbar-logo">KP</div>
+            <span class="topbar-name">ครูปู</span>
+        </a>
+        <span class="topbar-sep">/</span>
+        <span class="topbar-lesson">MOS รอบ 2</span>
+        <a class="back-btn" href="../../index.html">← หน้าหลัก</a>
+    </header>
+
+    <div class="page-wrap">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <div class="lesson-tag">📖 บทเรียน</div>
+            <h1 class="lesson-title">MOS รอบ 2</h1>
+        </div>
+
+        <!-- Lesson Content -->
+        <div class="content-card">
+            <table class="contentpaneopen">
+<tr>
+<td class="contentheading" width="100%">
+					MOS รอบ 2 			</td>
+
+
+
+</tr>
+</table><table class="contentpaneopen">
+<tr>
+<td valign="top">
+<span class="small">
+			Written by Administrator		</span>
+		  
+	</td>
+</tr>
+<tr>
+<td class="createdate" valign="top">
+		Friday, 21 March 2014 21:02	</td>
+</tr>
+<tr>
+<td valign="top">
+<p align="center"><a class="thumbnail" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/like com.jpg" rel="lightbox[129]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></p>
+<p align="center">บรรยากาศ<strong> <span style="0ff;">การแข่งขัน MOS รอบ 2 โครงการ NETGEN </span></strong><span style="color: #800000;">ระดับมัธยมศึกษา</span></p>
+<p align="center">วันพฤหัสบดี ที่ 20 มีนาคม 2557<br/> ครูผู้ฝึกซ้อม คุณครูวรายุภัสร์  ปานอำพันธ์</p>
+<p align="center">
+<!-- JoomlaWorks "Simple Image Gallery" Plugin (v3.0.0) starts here -->
+<ul class="sigFreeContainer sigFreeClassic" id="sigFreeId96d3be7a23">
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0001.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0001.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0004.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0004.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0005.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0005.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0007.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0007.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0008.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0008.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0009.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0009.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0012.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0012.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0013.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0013.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0015.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0015.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0016.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0016.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0017.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0017.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0018.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0018.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0019~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0019~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0020~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0020~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0021~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0021~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0022.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0022.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0023.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0023.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0024.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0024.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0025.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0025.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0027.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0027.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0028.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0028.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0029.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0029.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0031~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0031~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0047~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0047~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0048~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0048~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0049~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0049~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0050~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0050~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0051~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0051~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0052~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0052~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0053~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0053~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0054~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0054~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0055~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0055~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0056~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0056~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0057~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0057~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0058~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0058~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0059~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0059~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0060~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0060~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0061~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0061~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0062~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0062~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0063~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0063~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0064~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0064~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0065~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0065~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0066~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0066~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0067~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0067~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0068~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0068~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0069~1.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0069~1.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0070.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0070.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0071.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0071.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0072.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0072.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0073.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0073.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0074.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0074.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0075.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0075.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0076.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0076.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0077.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0077.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0078.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0078.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0079.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0079.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0080.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0080.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0081.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0081.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0082.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0082.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0083.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0083.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0084.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0084.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0085.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0085.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0086.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0086.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0088.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0088.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0089.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0089.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0090.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0090.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0091.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0091.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0092.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0092.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0093.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0093.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0094.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0094.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0095.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0095.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0096.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0096.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0097.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0097.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0099.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0099.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0100.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0100.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0101.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0101.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0102.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0102.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0103.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0103.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0104.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0104.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0105.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0105.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0106.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0106.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0107.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0107.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0108.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0108.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0109.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0109.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0110.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0110.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0111.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0111.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0112.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0112.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0113.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0113.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0114.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0114.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0115.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0115.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0117.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0117.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0118.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0118.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0119.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0119.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0120.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0120.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0121.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0121.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0122.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0122.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0123.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0123.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0124.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0124.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0125.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0125.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0126.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0126.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0127.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0127.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0128.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0128.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0129.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0129.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0130.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0130.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0131.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0131.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0132.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0132.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0133.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0133.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0134.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0134.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0135.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0135.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0136.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0136.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0137.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0137.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0138.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0138.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0139.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0139.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0140.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0140.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0141.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0141.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0142.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0142.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0143.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0143.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0144.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0144.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0145.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0145.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0146.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0146.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0147.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0147.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0148.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0148.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0149.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0149.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0150.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0150.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0151.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0151.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0152.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0152.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0153.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0153.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0154.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0154.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0155.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0155.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0156.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0156.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0157.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0157.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeThumb">
+<span class="sigFreeLinkOuterWrapper">
+<span class="sigFreeLinkWrapper">
+<a class="sigFreeLink fancybox-button" href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/images/stories/netgen2/_DSC0158.jpg" rel="fancybox-button[gallery96d3be7a23]" style="width:100px;height:80px;" target="_blank" title="You are viewing the image with filename _DSC0158.jpg">
+<span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span>
+</a>
+</span>
+</span>
+</li>
+<li class="sigFreeClear"> </li>
+</ul>
+<div class="sigFreePrintMessage">
+	View the embedded image gallery online at:
+	<br/>
+<a href="https://web.archive.org/web/20181226231452/http://jsbg.joseph.ac.th/6150/index.php?option=com_content&amp;view=article&amp;id=129&amp;Itemid=132#sigFreeId96d3be7a23" title="MOS รอบ 2 ">http://jsbg.joseph.ac.th/6150/index.php?option=com_content&amp;view=article&amp;id=129&amp;Itemid=132#sigFreeId96d3be7a23</a>
+</div>
+<!-- JoomlaWorks "Simple Image Gallery" Plugin (v3.0.0) ends here -->
+</p>
+</td>
+</tr>
+<tr>
+<td class="modifydate">
+		Last Updated on Friday, 21 March 2014 22:56	</td>
+</tr>
+</table>
+        </div>
+
+        <!-- Footer back button -->
+        <div class="lesson-footer">
+            <a class="footer-back" href="../../index.html">← กลับไปหน้าหลัก</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array 1 มิติ — ครูปู · Kru Pu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #0a0a0f;
+            color: #e2e8f0;
+            font-family: 'Sarabun', 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ---- floating orbs ---- */
+        .orb {
+            position: fixed; border-radius: 50%; filter: blur(80px);
+            pointer-events: none; z-index: 0;
+        }
+        .orb-1 { width: 400px; height: 400px; background: rgba(124,58,237,0.15); top: -100px; right: -100px; }
+        .orb-2 { width: 300px; height: 300px; background: rgba(37,99,235,0.12); bottom: 100px; left: -80px; }
+
+        /* ---- top bar ---- */
+        .topbar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(10,10,15,0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding: 0 24px;
+            display: flex; align-items: center; gap: 16px; height: 60px;
+        }
+        .topbar-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .topbar-logo {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 800; color: #fff;
+        }
+        .topbar-name { font-size: 14px; font-weight: 600; color: #f1f5f9; }
+        .topbar-sep { color: rgba(255,255,255,0.2); font-size: 18px; }
+        .topbar-lesson { font-size: 14px; color: #a78bfa; font-weight: 500;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 400px; }
+        .back-btn {
+            margin-left: auto;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 16px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 100px;
+            color: #94a3b8; font-size: 13px; text-decoration: none;
+            transition: all 0.2s ease; white-space: nowrap;
+        }
+        .back-btn:hover { background: rgba(124,58,237,0.2); border-color: rgba(124,58,237,0.4); color: #a78bfa; }
+
+        /* ---- page layout ---- */
+        .page-wrap {
+            position: relative; z-index: 1;
+            max-width: 860px; margin: 48px auto;
+            padding: 0 20px 80px;
+        }
+
+        /* ---- lesson title card ---- */
+        .lesson-header {
+            background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(37,99,235,0.1));
+            border: 1px solid rgba(124,58,237,0.25);
+            border-radius: 20px;
+            padding: 36px 40px;
+            margin-bottom: 32px;
+        }
+        .lesson-tag {
+            display: inline-block;
+            font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+            text-transform: uppercase; color: #a78bfa;
+            background: rgba(124,58,237,0.15);
+            border: 1px solid rgba(124,58,237,0.3);
+            padding: 4px 12px; border-radius: 100px;
+            margin-bottom: 14px;
+        }
+        .lesson-title {
+            font-size: 28px; font-weight: 700; color: #f1f5f9;
+            line-height: 1.3;
+        }
+
+        /* ---- content card ---- */
+        .content-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        /* ---- typography overrides for Joomla content ---- */
+        .content-card p { margin-bottom: 1.1em; color: #cbd5e1; }
+        .content-card h1, .content-card h2, .content-card h3,
+        .content-card h4, .content-card h5 {
+            color: #a78bfa; font-weight: 700;
+            margin: 1.4em 0 0.5em;
+            line-height: 1.4;
+        }
+        .content-card h1 { font-size: 22px; }
+        .content-card h2 { font-size: 20px; }
+        .content-card h3 { font-size: 18px; }
+        .content-card a { color: #60a5fa; }
+        .content-card a:hover { color: #a78bfa; }
+        .content-card img {
+            max-width: 100%; height: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin: 12px 0;
+        }
+        .content-card table {
+            width: 100%; border-collapse: collapse; margin: 16px 0;
+        }
+        .content-card td, .content-card th {
+            padding: 10px 14px;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+            background: transparent !important;
+            color: #cbd5e1 !important;
+            font-family: 'Sarabun', sans-serif !important;
+        }
+        .content-card strong { color: #f1f5f9; }
+        /* kill all Joomla inline colour / font */
+        .content-card font { color: inherit !important; font-family: inherit !important; font-size: inherit !important; }
+        .content-card span { color: inherit !important; }
+        /* hide Joomla PDF/Print/Email buttons row */
+        .content-card .buttonheading { display: none; }
+        .content-card .createdate,
+        .content-card .modifydate,
+        .content-card .small { font-size: 12px; color: #475569 !important; }
+
+        /* ---- footer ---- */
+        .lesson-footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            display: flex; justify-content: center;
+        }
+        .footer-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border-radius: 100px;
+            color: #fff; font-weight: 600; font-size: 14px; text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .footer-back:hover { opacity: 0.85; }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Top navigation bar -->
+    <header class="topbar">
+        <a class="topbar-brand" href="../../index.html">
+            <div class="topbar-logo">KP</div>
+            <span class="topbar-name">ครูปู</span>
+        </a>
+        <span class="topbar-sep">/</span>
+        <span class="topbar-lesson">Array 1 มิติ</span>
+        <a class="back-btn" href="../../index.html">← หน้าหลัก</a>
+    </header>
+
+    <div class="page-wrap">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <div class="lesson-tag">📖 บทเรียน</div>
+            <h1 class="lesson-title">Array 1 มิติ</h1>
+        </div>
+
+        <!-- Lesson Content -->
+        <div class="content-card">
+            <table class="contentpaneopen">
+<tr>
+<td class="contentheading" width="100%">
+					Array			</td>
+
+
+
+</tr>
+</table><table class="contentpaneopen">
+<tr>
+<td valign="top">
+<span class="small">
+			Written by Administrator		</span>
+		  
+	</td>
+</tr>
+<tr>
+<td class="createdate" valign="top">
+		Thursday, 09 August 2012 01:49	</td>
+</tr>
+<tr>
+<td valign="top">
+<p><strong><span style="text-decoration: underline;"><span style="font-size: medium;">Array (แถวลำดับ)<br/></span></span></strong></p>
+<p><br/> <span style=""> ถ้าเราจำเป็นต้องรับข้อมูลเป็นเลขจำนวนเต็ม 100 จำนวน หากใช้ความรู้เก่าเราจะต้องสร้างตัวแปรถึง 100 ตัว ขึ้นมาเพื่อเก็บค่า ดังนี้</span></p>
+<p><span style="font-family: courier new,courier;"><span style="color: #008080;">int n1,n2,n3,n4,n5,n6,n7,...,n99,n100;</span></span></p>
+<p><span style=""> ซึ่งการประกาศตัวแปรแบบนี้จะทำให้สิ้นเปลืองเวลา และยากต่อการจัดการข้อมูล ในภาษา C++ จึงได้กำหนดโครงสร้างใหม่ขึ้นมาเพื่อให้ง่ายต่อการจัดการข้อมูลที่มีหลายๆ จำนวน ดังที่กล่าวมาข้างต้น ซึ่งโครงสร้างใหม่ที่ว่านี้ เรียกว่า "Array" หรือเรียกเป็นภาษาไทยว่า "แถวลำดับ"</span></p>
+<p><strong>เราจะประกาศใช้ Array ได้อย่างไร ?</strong></p>
+<p><strong> <span style="color: #ff6600;">ชนิดข้อมูล   ชื่อตัวแปร[ขนาดของอาร์เรย์];</span></strong></p>
+<p>เช่น    ต้องการสร้างอาร์เรย์เก็บข้อมูลจำนวนเต็ม 25 จำนวน สามารถประกาศได้ดังนี้            <br/> <strong><span style="font-family: courier new,courier;"><span style="color: #008080;">int num[25];<br/></span></span></strong> ต้องการสร้างอาร์เรย์เก็บข้อมูลเลขจำนวนจริง 100 จำนวน สามารถประกาศได้ดังนี้     <br/> <strong><span style="font-family: courier new,courier;"><span style="color: #008080;">float real[100];<br/></span></span></strong> ต้องการสร้างอาร์เรย์เก็บข้อมูลตัวอักษร 10 ตัว สามารถประกาศได้ดังนี้                    <br/> <strong><span style="color: #008080;"><span style="font-family: courier new,courier;">char alpha[11];<br/></span></span></strong><span style="color: #ff0000;"> ที่ใส่ขนาดอาร์เรย์เกินมา จาก 10 เป็น 11 เพราะในการเก็บข้อมูลอาร์เรย์ ชนิด char จำเป็นจะต้องมีค่า NULL เก็บไว้ที่ช่องสุดท้าย เพื่อเป็นการบอก Complier ว่าเป็นการจบข้อความน้ันๆ ไม่มีข้อมูลต่อจากนี้แล้ว</span></p>
+<p><span style="color: #ff0000;"><strong><span style="color: #333333;">การเข้าถึงข้อมูลในอาร์เรย์</span></strong></span></p>
+<p><span style="color: #ff0000;"><span style="color: #333333;"> เมื่อเราประกาศอาร์เรย์ เช่น int num[5]; จะเป็นการจองพื้นที่เก็บข้อมูลใน RAM ไว้จำนวน 5 ช่องดังภาพ</span></span><span style="color: #ff0000;"><span style="color: #333333;"> </span></span></p>
+<p style="TEXT-ALIGN: center"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></p>
+<p style="TEXT-ALIGN: left">เราสามารถเข้าถึงข้อมูลแต่ละช่องได้โดยการใช้ index <strong>โดยข้อมูลช่องแรกจะเป็น index 0 เสมอ</strong>แล้วไล่ไปเรื่อยๆ เช่น ถ้าประกาศอาร์เรย์ไว้ 10 ช่อง index จะมีได้ตั้งแต่ 0-9</p>
+<p style="TEXT-ALIGN: left">จากรูปหากเราต้องการเก็บเลข 1 ไว้ในช่องแรก และเลข 2 ไว้ในช่องที่ 2 จะสามารถทำได้ดังนี้</p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style="color: #008080;">num[0]=1;<br/> num[1]=2;</span></span></p>
+<p style="TEXT-ALIGN: center"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></p>
+<p style="TEXT-ALIGN: left"><strong> การจัดการข้อมูลในอาร์เรย์ให้มีประสิทธิภาพ</strong></p>
+<p style="TEXT-ALIGN: left">หากจำเป็นต้องรับค่าข้อมูลมาเก็บไว้ในอาร์เรย์ 100 ช่อง เราคงไม่อยากนั่งพิมพ์คำสั่ง cin&gt;&gt; เป็นจำนวน 100 บรรทัด</p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style="color: #008080;">cin&gt;&gt;num[0];<br/> cin&gt;&gt;num[1];<br/> cin&gt;&gt;num[2];<br/> ...<br/> cin&gt;&gt;num[98];<br/> cin&gt;&gt;num[99];</span></span></p>
+<p style="TEXT-ALIGN: left">ถ้าเรามานั่งพิมพ์ cin&gt;&gt; รับค่าทีละค่า ก็คงไม่ต่างกับการประกาศตัวแปรแบบธรรมดา 100 ตัว แล้วเราจะมีวิธีในการเก็บข้อมูลอาร์เรย์ที่ดีกว่านี้หรือไม่ ? คำตอบคือ มี โดยการใช้ การวน Loop เข้าช่วย จะสังเกตเห็นว่า index จะเรียงลำดับตั้งแต่ 0,1,2,3,4,... ไปเรื่อยๆ เราจึงใช้ Loop เพื่อวนเลข index ในการเก็บข้อมูล</p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style="color: #008080;">for(int i=0;i&lt;5;i++)<br/> </span></span><span style="font-family: courier new,courier;"><span style="color: #008080;">{<br/> cin&gt;&gt;num[i];<br/> }</span></span></p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style="color: #333333;"><span style="font-family: arial,helvetica,sans-serif;"><strong>ตัวอย่าง </strong>โปรแกรมรับเกรดเฉลี่ยจากผู้ใช้มา 5 ค่า และรับเกรดเฉลี่ยมาตรฐานมา 1 ค่า หลังจากนั้นให้แสดงค่าเกรดเฉลี่ยที่มีค่ามากกว่าหรือเท่ากับเกรดเฉลี่ยมาตรฐาน หากไม่มีเกรดเฉลี่ยใดที่มีค่ามากกว่าหรือเท่ากับเกรดเฉลี่ยมาตรฐาน ให้พิมพ์ none ออกทางจอภาพ<br/><br/><br/></span></span></span></p>
+<p style="TEXT-ALIGN: center"><a class="thumbnail" href="https://web.archive.org/web/20181226231507/http://jsbg.joseph.ac.th/6150/images/stories/array/ex1.png" rel="lightbox[33]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></p>
+<p style="text-align: left;"><span style="font-family: courier new,courier;"> </span></p>
+<p style="text-align: left;"><span style="font-family: courier new,courier;"><br/> </span><span style="font-family: courier new,courier;"><span style="color: #ff0000;"><span style="font-family: arial,helvetica,sans-serif;"><strong><span style="color: #800000;">Array 2 มิติ คืออะไร?</span></strong></span></span></span></p>
+<p style="text-align: left;"><span style="font-family: courier new,courier;"><span style="color: #ff0000;"><span style="font-family: arial,helvetica,sans-serif;"><span style=""> ถ้าอาร์เรย์ 1 มิติ เปรียบเสมือนแถวลำดับ อาร์เรย์ 2 มิติก็คงเปรียบเทียบได้กับตาราง ดังภาพ</span></span></span></span></p>
+<p><span style="color: #800000;">รูปแบบการประกาศ อาเรย์ 2 มิติ</span></p>
+<p>ชนิดตัวแปร ชื่อตัวแปร [แถว][คอลัมภ์];</p>
+<p><span style="color: #800000;">หมายเหตุ </span></p>
+<p>แถว -&gt; แนวนอน</p>
+<p>คอลัมภ์ -&gt; แนวตั้ง</p>
+<p><strong>เราจะประกาศใช้ Array 2 มิติ ได้อย่างไร ?</strong></p>
+<p> </p>
+<p>ประกาศใช้คล้ายกับอาร์เรย์ 1 มิติ แต่ต้องระบุขนาดเพิ่มเข้าไปอีกมิติหนึ่ง ดังนี้</p>
+<p><span style="font-family: courier new,courier;"><span style="color: #008080;"> int num[5][5];<br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></span></p>
+<p><span style="font-family: courier new,courier;"><span style="color: #008080;"> <span style="font-family: arial,helvetica,sans-serif;"><span style="">เราสามารถเข้าถึงข้อมูลแต่ละช่องได้โดยการใช้ index <strong>โดยข้อมูลช่องแรกจะเป็น index 0 เสมอ</strong>แล้วไล่ไปเรื่อยๆ เช่น ถ้าประกาศอาร์เรย์ไว้ 10 ช่อง index จะมีได้ตั้งแต่ 0-9</span></span></span></span></p>
+<p style="TEXT-ALIGN: left; FONT-FAMILY: "><span style="font-family: arial,helvetica,sans-serif;"><span style=""> จากรูปหากเราต้องการเก็บเลข 1 ไว้ในช่องแรก และเลข 2 ไว้ในช่องสุดท้าย จะสามารถทำได้ดังนี้</span></span></p>
+<p style="TEXT-ALIGN: left"><span style="font-family: arial,helvetica,sans-serif;"><span style=""> </span></span><span style="font-family: courier new,courier;"><span style="color: #008080;"><span style="font-family: arial,helvetica,sans-serif;"><span style=""><span style="font-family: courier new,courier;"><span style="color: #008080;">num[0][0]=1;<br/> num[4][4]=2;</span></span></span></span></span></span></p>
+<p style="TEXT-ALIGN: left"><strong><span style=""><span style="font-family: arial,helvetica,sans-serif;">การจัดการข้อมูลในอาร์เรย์ 2 มิติ ให้มีประสิทธิภาพ</span></span></strong></p>
+<p style="text-align: left;"><span style="font-family: arial,helvetica,sans-serif;"><strong> </strong><span style="">ในการจัดการข้อมูลในอาร์เรย์ 1 มิติ เราจะใช้</span></span><span style="font-family: arial,helvetica,sans-serif;"><span style=""> Loop For 1 Loop ในการวนค่า index แต่อาร์เรย์ 2 มิติ มี index 2 ตัว จึงต้องใช้ Loop For 2 Loops ในการวนค่า index ดังนี้</span></span></p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style="color: #008080;">for(int i=0;i&lt;5;i++){<br/></span></span><span style="font-family: courier new,courier;"><span style="color: #008080;"> for(int j=0;j&lt;5;j++)<br/> cin&gt;&gt;num[i][j];<br/> }</span></span></p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style=""><strong><span style="font-family: arial,helvetica,sans-serif;">แบบฝึกหัด</span></strong></span></span></p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style=""><strong><span style="font-family: arial,helvetica,sans-serif;">1. ประกาศอาเรย์ 2 มิติ ชื่อตัวแปรเป็นชื่อเล่นตัวเอง 3แถว 2คอลัมภ์</span></strong></span></span></p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style=""><strong><span style="font-family: arial,helvetica,sans-serif;">เพือเก็บคะแนนสอบ แล้วตั้งคำถามไปถามคะแนนจากผู้ใช้ </span></strong></span></span></p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style=""><strong><span style="font-family: arial,helvetica,sans-serif;">หลังจากนั้นแสดงผลคะแนนของทุกคนออกทางจอภาพ (จัดหน้าจอให้สวยงาม ดูง่าย)</span></strong></span></span></p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style=""><strong><span style="font-family: arial,helvetica,sans-serif;"><span style="text-decoration: underline;">หมายเหตุ</span> การวนซำ้ให้นักเรียนใช้ คำสั่งในการวนรอบ </span></strong></span></span></p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style=""><span style="font-family: arial,helvetica,sans-serif;">2. จงเขียนโปรแกรมบวกอาร์เรย์ 2 อาร์เรย์ที่มีขนาด อาร์เรย์ละ 5 ช่อง เช่น</span></span></span></p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style=""><span style="font-family: arial,helvetica,sans-serif;"><br/></span></span></span><span style="font-family: courier new,courier;"><span style=""><span style="font-family: arial,helvetica,sans-serif;">อาร์เรย์ที่ 1 :<br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></span></span></p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style=""> </span></span><span style="font-family: courier new,courier;"><span style=""><span style="font-family: arial,helvetica,sans-serif;">อาร์เรย์ที่ 2 :<br/></span></span></span><span style="font-family: courier new,courier;"><span style=""><span style="font-family: arial,helvetica,sans-serif;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></span></span></p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style=""><span style="font-family: arial,helvetica,sans-serif;">ผลบวกของอาร์เรย์ทั้ง 2 มีค่า 6 6 6 6 6 เป็นต้น</span></span></span></p>
+<p><span style="font-family: courier new,courier;"><span style=""> </span></span></p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style=""><span style="font-family: arial,helvetica,sans-serif;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></span></span></p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style=""> </span></span><span style="font-family: courier new,courier;"><span style=""><span style="font-family: arial,helvetica,sans-serif;"><br/><br/>3. จงเขียนโปรแกรมรับค่าตัวเลขจำนวนเต็ม 16 จำนวน (แถวละ 4 จำนวน ทั้งหมด 4 แถว) จากนั้นให้หาค่าทแยงมุมของข้อมูลที่รับเข้าไป <br/>โดยกำหนดให้ค่าทแยงคือ ผลต่างของผลบวกข้อมูลในแนวทแยงมุมทั้ง 2 ยกตัวอย่างเช่น</span></span></span></p>
+<p style="TEXT-ALIGN: left"> </p>
+<p><span style="font-family: courier new,courier;"><span style=""><span style="font-family: arial,helvetica,sans-serif;"> </span></span></span></p>
+<p style="TEXT-ALIGN: left"><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></p>
+<p><span style="font-family: courier new,courier;"><span style=""><span style="font-family: arial,helvetica,sans-serif;"><br/>ผลบวกแนวทแยงมุมที่ 1 มีค่า 1+6+11+16 = 34<br/>ผลบวกแนวทแยงมุมที่ 2 มีค่า 4+7+10+13 = 34<br/>ดังนั้น ค่าทแยงมุมของข้อมูลชุดนี้มีค่า = ผลบวกแนวทแยงมุมที่ 1 - ผลบวกแนวทแยงมุมที่ 2 = 0</span></span></span></p>
+<p><span style="font-family: courier new,courier;"><span style=""><span style="font-family: arial,helvetica,sans-serif;"><br/></span></span></span></p>
+<p> </p>
+<p> </p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style=""><span style="font-family: arial,helvetica,sans-serif;"> </span></span></span></p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style=""><span style="font-family: arial,helvetica,sans-serif;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></span></span></p>
+<p style="TEXT-ALIGN: left">4. จงประกาศตัวแปรอาเรย์ 2 มิติ 4 แถว 3 คอลัมภ์ ไว้เก็บเกรดเฉลี่ย</p>
+<p style="TEXT-ALIGN: left">-ให้นักเรียนกำหนดค่าคงที่ลงไปเลย กำหนดเอง</p>
+<p style="TEXT-ALIGN: left"><span style="font-size: 12.16px; line-height: 1.3em;">-ตั้งชื่อตัวแปรเป็นชื่อเล่นตัวเอง</span></p>
+<p style="TEXT-ALIGN: left">-วาดตารางการเข้าถึงข้อมูล โดยในตาราง ใส่ค่า และเขียนการเข้าถึงข้อมูลลงไปด้วย เช่น</p>
+<p style="TEXT-ALIGN: left">a[0][1]</p>
+<p style="TEXT-ALIGN: left">3.5</p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style=""><span style="font-family: arial,helvetica,sans-serif;"><a href="https://web.archive.org/web/20181226231507/http://jsbg.joseph.ac.th/6150/algorithm\array2.html">QUIZ</a></span></span></span></p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="text-align: left;"><span style="color: #ffffff;">int a[3][2];</span></p>
+<p style="text-align: left;"><span style="color: #ffffff;">for(int b=0;b&lt;3;b++)</span></p>
+<p style="text-align: left;"><span style="color: #ffffff;">{for(int c=0;c&lt;2;c++)</span></p>
+<p style="text-align: left;"><span style="color: #ffffff;">{cout&lt;&lt;"Enter your code : ";</span></p>
+<p style="text-align: left;"><span style="color: #ffffff;">cin&gt;&gt;a[b][c];}}</span></p>
+<p style="text-align: left;"><span style="color: #ffffff;">cout&lt;&lt;"\n";</span></p>
+<p style="text-align: left;"><span style="color: #ffffff;">for(int d=0;d&lt;3;d++)</span></p>
+<p style="text-align: left;"><span style="color: #ffffff;">{for(int e=0;e&lt;2;e++)</span></p>
+<p style="text-align: left;"><span style="color: #ffffff;">{cout&lt;&lt;"Your code : ";</span></p>
+<p style="text-align: left;"><span style="color: #ffffff;">cout&lt;&lt;a[d][e]; cout&lt;&lt;"\n";}}</span></p>
+<p style="text-align: left;"><span style="color: #ffffff;">return 0;</span></p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"> </p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style=""><span style="font-family: arial,helvetica,sans-serif;"><br/></span></span></span></p>
+<p style="TEXT-ALIGN: left"><span style="font-family: courier new,courier;"><span style=""><span style="font-family: arial,helvetica,sans-serif;"><br/></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td class="modifydate">
+		Last Updated on Monday, 15 January 2018 03:00	</td>
+</tr>
+</table>
+        </div>
+
+        <!-- Footer back button -->
+        <div class="lesson-footer">
+            <a class="footer-back" href="../../index.html">← กลับไปหน้าหลัก</a>
+        </div>
+    </div>
+</body>
+</html>

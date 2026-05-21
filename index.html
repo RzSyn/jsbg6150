@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ครูวรายุภัสร์ ปานอำพันธ์ | Kru Pu — STEM Education</title>
+  <meta name="description" content="เว็บไซต์การเรียนการสอนของครูวรายุภัสร์ ปานอำพันธ์ (ครูปู) โรงเรียนยอแซฟอุปถัมภ์ สามพราน — HTML, C/C++, Flash, Joomla, STEM Education" />
+  <meta name="keywords" content="ครูวรายุภัสร์, STEM Education, HTML, C++, Flash, Joomla, โรงเรียนยอแซฟอุปถัมภ์, สอนคอมพิวเตอร์" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Animated Background Orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="เมนูหลัก">
+    <a class="nav-brand" href="#home" aria-label="กลับหน้าหลัก">
+      <div class="nav-logo" aria-hidden="true">KP</div>
+      <div>
+        <div class="nav-title">ครูวรายุภัสร์ ปานอำพันธ์</div>
+        <div class="nav-subtitle">โรงเรียนยอแซฟอุปถัมภ์ สามพราน</div>
+      </div>
+    </a>
+
+    <ul class="nav-menu" role="menubar">
+      <li class="nav-item" role="none">
+        <a class="nav-link" href="#courses" role="menuitem">📚 หลักสูตร</a>
+      </li>
+      <li class="nav-item" role="none">
+        <a class="nav-link" href="#" role="menuitem">🌐 HTML <span class="nav-arrow">▾</span></a>
+        <div class="nav-dropdown" role="menu" aria-label="เมนู HTML">
+          <a href="#html-detail" role="menuitem">Pretest</a>
+          <a href="#html-detail" role="menuitem">01 ภาษา HTML</a>
+          <a href="#html-detail" role="menuitem">02 การเติมสีสัน</a>
+          <a href="#html-detail" role="menuitem">03 รูปแบบตัวอักษร</a>
+          <a href="#html-detail" role="menuitem">04 การจัดรูปแบบโฮมเพจ</a>
+          <a href="#html-detail" role="menuitem">05 การใส่รูปภาพ</a>
+          <a href="#html-detail" role="menuitem">06 การเชื่อมโยง Link</a>
+          <a href="#html-detail" role="menuitem">07 Multimedia</a>
+          <a href="#html-detail" role="menuitem">08 การสร้างตาราง</a>
+          <a href="#html-detail" role="menuitem">09 การใช้ List</a>
+          <a href="#html-detail" role="menuitem">10 Div</a>
+          <a href="#html-detail" role="menuitem">11 CSS</a>
+        </div>
+      </li>
+      <li class="nav-item" role="none">
+        <a class="nav-link" href="#" role="menuitem">💻 C/C++ <span class="nav-arrow">▾</span></a>
+        <div class="nav-dropdown" role="menu" aria-label="เมนู C++">
+          <a href="#cpp-detail" role="menuitem">บทที่ 1 Algorithm</a>
+          <a href="#cpp-detail" role="menuitem">บทที่ 2 การเขียนโปรแกรม</a>
+          <a href="#cpp-detail" role="menuitem">บทที่ 3 โครงสร้างการตัดสินใจ</a>
+          <a href="#cpp-detail" role="menuitem">Function</a>
+          <a href="#cpp-detail" role="menuitem">Array</a>
+        </div>
+      </li>
+      <li class="nav-item" role="none">
+        <a class="nav-link" href="#stem" role="menuitem">🔬 STEM</a>
+      </li>
+      <li class="nav-item" role="none">
+        <a class="nav-link" href="#teacher" role="menuitem">👩‍🏫 ครูปู</a>
+      </li>
+      <li class="nav-item" role="none">
+        <a class="nav-link" href="#km" role="menuitem">📋 KM / Saengtham</a>
+      </li>
+    </ul>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="เปิดเมนู" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="เมนูมือถือ" aria-hidden="true">
+    <a href="#home" class="mobile-close-trigger">🏠 หน้าหลัก</a>
+    <a href="#courses" class="mobile-close-trigger">📚 หลักสูตร</a>
+    <a href="#stem" class="mobile-close-trigger">🔬 STEM Education</a>
+    <a href="#teacher" class="mobile-close-trigger">👩‍🏫 ครูปู</a>
+    <a href="#km" class="mobile-close-trigger">📋 KM / Saengtham</a>
+    <a href="#quiz" class="mobile-close-trigger">📝 แบบทดสอบ</a>
+  </div>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+          
+          <div class="hero-inline-banner">
+             <img src="images/kru-pu.jpg" alt="ครูวรายุภัสร์ ปานอำพันธ์">
+          </div>
+          <div class="hero-badge" aria-label="สถานะเว็บไซต์">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            เว็บไซต์การเรียนการสอน — รีโนเวทใหม่
+          </div>
+          <p class="hero-school">🏫 โรงเรียนยอแซฟอุปถัมภ์ สามพราน · Joseph Upatham School, Samphran</p>
+          <h1 class="hero-title" id="hero-title">ครูวรายุภัสร์<br>ปานอำพันธ์</h1>
+          <p class="hero-subtitle">
+            Warayuphat Panumphan <span style="color: var(--text-accent)">· Kru Pu ·</span><br>
+            แหล่งเรียนรู้ด้านเทคโนโลยีสารสนเทศและ STEM Education
+          </p>
+
+          <div class="hero-stem-pills" role="list" aria-label="วิชาที่สอน">
+            <div class="stem-pill pill-s" role="listitem">🔭 Science</div>
+            <div class="stem-pill pill-t" role="listitem">💻 Technology</div>
+            <div class="stem-pill pill-e" role="listitem">⚙️ Engineering</div>
+            <div class="stem-pill pill-m" role="listitem">📐 Mathematics</div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#courses" id="btn-explore-courses">📚 ดูหลักสูตรทั้งหมด</a>
+            <a class="btn-secondary" href="#stem" id="btn-learn-stem">🔬 STEM Education คืออะไร</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">
+        <span>เลื่อนลง</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ===================== COURSES ===================== -->
+    <section id="courses" aria-labelledby="courses-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">หลักสูตร</span>
+          <h2 class="section-title" id="courses-title">วิชาที่เปิดสอน</h2>
+          <p class="section-desc">คลิกที่ลูกศรมุมขวาบนเพื่อเปิด/ปิดดูหัวข้อย่อยในแต่ละหลักสูตร</p>
+        </div>
+
+        <div class="courses-grid">
+
+          <!-- 1. แบบเรียน ม.3 -->
+          <div class="course-card card-html reveal" role="article" aria-labelledby="card-m3-title">
+            <div class="card-arrow" tabindex="0" onclick="toggleDetail('detail-m3')">›</div>
+            <div class="card-icon icon-html">🌐</div>
+            <h3 class="card-title" id="card-m3-title">แบบเรียน ม.3</h3>
+            <p class="card-desc">Pretest, HTML, CSS, ใส่รูปภาพ, สร้างตาราง, และ Link</p>
+            <div class="card-topics">
+              <span class="topic-tag">HTML</span><span class="topic-tag">CSS</span>
+            </div>
+            <div class="course-detail" id="detail-m3">
+              <div class="detail-grid">
+                <a class="detail-item" href="pages/html/pretest.html"><span class="detail-num">Pre</span> Pretest</a>
+                <a class="detail-item" href="pages/html/01-html-basics.html"><span class="detail-num">01</span> ภาษา HTML</a>
+                <a class="detail-item" href="pages/html/02-colors.html"><span class="detail-num">02</span> การเติมสีสันให้เอกสาร</a>
+                <a class="detail-item" href="pages/html/03-fonts.html"><span class="detail-num">03</span> รูปแบบของตัวอักษร</a>
+                <a class="detail-item" href="pages/html/04-layout.html"><span class="detail-num">04</span> การจัดรูปแบบโฮมเพจ</a>
+                <a class="detail-item" href="pages/html/05-images.html"><span class="detail-num">05</span> การใส่รูปภาพลงในเว็บเพจ</a>
+                <a class="detail-item" href="pages/html/06-links.html"><span class="detail-num">06</span> การเชื่อมโยงข้อมูล Link</a>
+                <a class="detail-item" href="pages/html/07-multimedia.html"><span class="detail-num">07</span> multimedia</a>
+                <a class="detail-item" href="pages/html/08-table.html"><span class="detail-num">08</span> การสร้างตาราง </a>
+                <a class="detail-item" href="pages/html/09-list.html"><span class="detail-num">09</span> การใช้ List</a>
+                <a class="detail-item" href="pages/html/10-div.html"><span class="detail-num">10</span> div </a>
+                <a class="detail-item" href="pages/html/11-css.html"><span class="detail-num">11</span> css</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. แบบเรียน ม.5 เทอม1 -->
+          <div class="course-card card-cpp reveal reveal-delay-1" role="article" aria-labelledby="card-m5t1-title">
+            <div class="card-arrow" tabindex="0" onclick="toggleDetail('detail-m5t1')">›</div>
+            <div class="card-icon icon-cpp">💻</div>
+            <h3 class="card-title" id="card-m5t1-title">แบบเรียน ม.5 เทอม1</h3>
+            <p class="card-desc">Algorithm, การเขียนโปรแกรม, โครงสร้าง C/C++, และคำสั่งเงื่อนไขต่างๆ</p>
+            <div class="card-topics">
+              <span class="topic-tag">C++</span><span class="topic-tag">Algorithm</span><span class="topic-tag">Condition</span>
+            </div>
+            <div class="course-detail" id="detail-m5t1">
+              <div class="detail-grid">
+                <a class="detail-item" href="pages/cpp/ch1-algorithm.html"><span class="detail-num" style="font-size:9px">บ1</span> Algorithm และการเขียนโปรแกรม </a>
+                <a class="detail-item" href="pages/cpp/history.html"><span class="detail-num" style="font-size:9px">ปร</span> ประวัติภาษา C , C++ </a>
+                <a class="detail-item" href="pages/cpp/advantages.html"><span class="detail-num" style="font-size:9px">ข้อ</span> ข้อดีของภาษา C และ C++</a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">hs</span> history </a>
+                <a class="detail-item" href="pages/cpp/datatypes.html"><span class="detail-num" style="font-size:9px">ชน</span> ชนิดข้อมูล &amp; ตัวแปร</a>
+                <a class="detail-item" href="pages/cpp/operators.html"><span class="detail-num" style="font-size:9px">Op</span> ตัวดำเนินการ Operator</a>
+                <a class="detail-item" href="pages/cpp/increment.html"><span class="detail-num" style="font-size:9px">++</span> ตัวดำเนินการเพิ่ม/ลด</a>
+                <a class="detail-item" href="pages/cpp/comparison.html"><span class="detail-num" style="font-size:9px">==</span> เครื่องหมายเปรียบเทียบ/ตรรกะ</a>
+                <a class="detail-item" href="pages/cpp/ch2-programming.html"><span class="detail-num" style="font-size:9px">บ2</span> การเขียนโปรแกรมภาษา C </a>
+                <a class="detail-item" href="pages/cpp/dev-steps.html"><span class="detail-num" style="font-size:9px">ขต</span> ขั้นตอนพัฒนาโปรแกรม C++</a>
+                <a class="detail-item" href="pages/cpp/structure.html"><span class="detail-num" style="font-size:9px">คส</span> โครงสร้างของโปรแกรม C++</a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">ฝก</span> แบบฝึกหัด โครงสร้างภาษาซี </a>
+                <a class="detail-item" href="pages/cpp/datatypes.html"><span class="detail-num" style="font-size:9px">ชด</span> ชนิดของข้อมูลและตัวแปร</a>
+                <a class="detail-item" href="pages/cpp/identifier.html"><span class="detail-num" style="font-size:9px">id</span> identifier ใน C++</a>
+                <a class="detail-item" href="pages/cpp/variables.html"><span class="detail-num" style="font-size:9px">ปค</span> การประกาศตัวแปร</a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">ค่</span> วิธีการกำหนดค่าให้แก่ตัวแปร </a>
+                <a class="detail-item" href="pages/cpp/io.html"><span class="detail-num" style="font-size:9px">io</span> การแสดงผลและการรับข้อมูล </a>
+                <a class="detail-item" href="pages/cpp/ch3-decision.html"><span class="detail-num" style="font-size:9px">บ3</span> โครงสร้างการตัดสินใจ</a>
+                <a class="detail-item" href="pages/cpp/if-else.html"><span class="detail-num" style="font-size:9px">if</span> คำสั่ง if , if else </a>
+                <a class="detail-item" href="pages/cpp/nested-if.html"><span class="detail-num" style="font-size:9px">nf</span> คำสั่ง nested if </a>
+                <a class="detail-item" href="pages/cpp/switch.html"><span class="detail-num" style="font-size:9px">sw</span> คำสั่ง swich case</a>
+                <a class="detail-item" href="pages/cpp/for.html"><span class="detail-num" style="font-size:9px">fo</span> คำสั่ง for</a>
+                <a class="detail-item" href="pages/cpp/while.html"><span class="detail-num" style="font-size:9px">wh</span> คำสั่ง while</a>
+                <a class="detail-item" href="pages/cpp/do-while.html"><span class="detail-num" style="font-size:9px">dw</span> คำสั่ง do while</a>
+                <a class="detail-item" href="pages/cpp/break-continue.html"><span class="detail-num" style="font-size:9px">br</span> คำสั่ง berak continue</a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">จท</span> การแก้โจทย์ปัญหา </a>
+                <a class="detail-item" href="pages/cpp/function.html"><span class="detail-num" style="font-size:9px">fn</span> Function</a>
+                <a class="detail-item" href="pages/cpp/array.html"><span class="detail-num" style="font-size:9px">ar</span> array 1 มิติ</a>
+                <a class="detail-item" href="pages/about.html"><span class="detail-num" style="font-size:9px">ab</span> about us</a>
+                <a class="detail-item" href="#"  ><span class="detail-num" style="font-size:9px">ig</span> infographic </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. แบบเรียน ม.5 เทอม2 -->
+          <div class="course-card card-cpp reveal reveal-delay-2" role="article" aria-labelledby="card-m5t2-title">
+            <div class="card-arrow" tabindex="0" onclick="toggleDetail('detail-m5t2')">›</div>
+            <div class="card-icon icon-cpp">⌨️</div>
+            <h3 class="card-title" id="card-m5t2-title">แบบเรียน ม.5 เทอม2</h3>
+            <p class="card-desc">Loop ทำซ้ำ, Array, Bubble Sort, และ Pointer</p>
+            <div class="card-topics">
+              <span class="topic-tag">Loop</span><span class="topic-tag">Array</span><span class="topic-tag">Pointer</span>
+            </div>
+            <div class="course-detail" id="detail-m5t2">
+              <div class="detail-grid">
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">หก</span> หลักการเขียนโปรแกรม </a>
+                <a class="detail-item" href="pages/cpp/io.html"><span class="detail-num" style="font-size:9px">ผl</span> รูปแบบการแสดงผลใน C++ </a>
+                <a class="detail-item" href="pages/cpp/io.html"><span class="detail-num" style="font-size:9px">io</span> การแสดงผลและการรับข้อมูล </a>
+                <a class="detail-item" href="pages/cpp/pointer.html"><span class="detail-num" style="font-size:9px">pt</span> pointer</a>
+                <a class="detail-item" href="pages/cpp/for.html"><span class="detail-num" style="font-size:9px">lp</span> loop ทำซ้ำ</a>
+                <a class="detail-item" href="pages/cpp/array.html"><span class="detail-num" style="font-size:9px">ar</span> Array</a>
+                <a class="detail-item" href="pages/cpp/bubble-sort.html"><span class="detail-num" style="font-size:9px">bs</span> Bubble Sort</a>
+                <a class="detail-item" href="pages/cpp/do-while.html"><span class="detail-num" style="font-size:9px">dw</span> do while</a>
+                <a class="detail-item" href="pages/cpp/function.html"><span class="detail-num" style="font-size:9px">fn</span> function ย่อย</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. แบบเรียน ม.6 joomla -->
+          <div class="course-card card-joomla reveal" role="article" aria-labelledby="card-m6joomla-title">
+            <div class="card-arrow" tabindex="0" onclick="toggleDetail('detail-m6joomla')">›</div>
+            <div class="card-icon icon-joomla">🔧</div>
+            <h3 class="card-title" id="card-m6joomla-title">แบบเรียน ม.6 joomla</h3>
+            <p class="card-desc">การใช้ Extension ใน Joomla, สร้าง Menu, Search และ Favicon</p>
+            <div class="card-topics">
+              <span class="topic-tag">Joomla</span><span class="topic-tag">CMS</span>
+            </div>
+            <div class="course-detail" id="detail-m6joomla">
+              <div class="detail-grid">
+                <a class="detail-item" href="pages/joomla/worksheet1.html"><span class="detail-num" style="font-size:9px">ใบ</span> ใบงานที่ 1</a>
+                <a class="detail-item" href="pages/joomla/youtube.html"><span class="detail-num" style="font-size:9px">yt</span> การใส่ไฟล์วิดีโอ youtube</a>
+                <a class="detail-item" href="pages/joomla/extension.html"><span class="detail-num" style="font-size:9px">ex</span> Extension ใน joomla</a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">sh</span> show เส้นทางเดินของเวป <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#" style="pointer-events: none; opacity: 0.6;" ><span class="detail-num" style="font-size:9px">sc</span> การสร้าง search <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="pages/joomla/menu.html"><span class="detail-num" style="font-size:9px">mn</span> การสร้าง menu <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="pages/joomla/favicon.html"><span class="detail-num" style="font-size:9px">fv</span> การสร้าง favicon</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. แบบเรียน Flash -->
+          <div class="course-card card-flash reveal reveal-delay-1" role="article" aria-labelledby="card-flash-title">
+            <div class="card-arrow" tabindex="0" onclick="toggleDetail('detail-flash')">›</div>
+            <div class="card-icon icon-flash">🎨</div>
+            <h3 class="card-title" id="card-flash-title">แบบเรียน Flash</h3>
+            <p class="card-desc">Motion tween, Shape Tween, Pop up และ Action script</p>
+            <div class="card-topics">
+              <span class="topic-tag">Flash</span><span class="topic-tag">Animation</span>
+            </div>
+            <div class="course-detail" id="detail-flash">
+              <div class="detail-grid">
+                <a class="detail-item" href="pages/flash/motion-tween.html"><span class="detail-num" style="font-size:9px">mt</span> Motion tween</a>
+                <a class="detail-item" href="pages/flash/shape-tween.html"><span class="detail-num" style="font-size:9px">st</span> Shape Tween</a>
+                <a class="detail-item" href="#" style="pointer-events: none; opacity: 0.6;" ><span class="detail-num" style="font-size:9px">pu</span> pop up <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="pages/flash/mouse-event.html"><span class="detail-num" style="font-size:9px">me</span> Mouse Event</a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">ff</span> fream by fream <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">วด</span> วาดหน้าคนจากวงกลมและเส้นตรง <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="pages/flash/basics.html"><span class="detail-num" style="font-size:9px">พฐ</span> พื้นฐาน Flash</a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">as</span> การสร้างสี่เหลี่ยมโดยใช้ action script <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="pages/flash/timer.html"><span class="detail-num" style="font-size:9px">tm</span> การใช้งาน Timer</a>
+                <a class="detail-item" href="pages/flash/m6-semester2.html"><span class="detail-num" style="font-size:9px">ม6</span> แบบเรียน ม.6 ภาคเรียนที่ 2</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. อบรมครู KM -->
+          <div class="course-card card-media reveal reveal-delay-2" role="article" aria-labelledby="card-km-title">
+            <div class="card-arrow" tabindex="0" onclick="toggleDetail('detail-km')">›</div>
+            <div class="card-icon icon-about">🧑‍🏫</div>
+            <h3 class="card-title" id="card-km-title">อบรมครู KM</h3>
+            <p class="card-desc">คู่มือและแบบสอบถามสำหรับการอบรม infographic และ edmodo</p>
+            <div class="card-topics">
+              <span class="topic-tag">KM</span><span class="topic-tag">อบรมครู</span>
+            </div>
+            <div class="course-detail" id="detail-km">
+              <div class="detail-grid">
+                <a class="detail-item" href="#" style="pointer-events: none; opacity: 0.6;" ><span class="detail-num" style="font-size:9px">ig</span> คู่มือการอบรม infographic <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">qn</span> แบบสอบถามความพึงพอใจการอบรม infographic <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">ed</span> คู่มือ edmodo <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">qne</span> แบบสอบถามการอบรม edmodo <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. สื่อดิจิตอล ( Digital media ) -->
+          <div class="course-card card-media reveal" role="article" aria-labelledby="card-digital-title">
+            <div class="card-arrow" tabindex="0" onclick="toggleDetail('detail-digital')">›</div>
+            <div class="card-icon icon-media">📺</div>
+            <h3 class="card-title" id="card-digital-title">สื่อดิจิตอล ( Digital media )</h3>
+            <p class="card-desc">Digital Media สื่อดิจิตอล, Infographic และสื่อ e-learning</p>
+            <div class="card-topics">
+              <span class="topic-tag">Digital</span><span class="topic-tag">Media</span>
+            </div>
+            <div class="course-detail" id="detail-digital">
+              <div class="detail-grid">
+                <a class="detail-item" href="#" style="pointer-events: none; opacity: 0.6;" ><span class="detail-num" style="font-size:9px">dm</span> Digital Media สื่อดิจิตอล <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#" style="pointer-events: none; opacity: 0.6;" ><span class="detail-num" style="font-size:9px">ig</span> Infographic <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#" style="pointer-events: none; opacity: 0.6;" ><span class="detail-num" style="font-size:9px">ตง</span> ตามงาน <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#" style="pointer-events: none; opacity: 0.6;" ><span class="detail-num" style="font-size:9px">el</span> สื่อ e-learning <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. แบบทดสอบ Online -->
+          <div class="course-card card-about reveal reveal-delay-1" role="article" aria-labelledby="card-test-title">
+            <div class="card-arrow" tabindex="0" onclick="toggleDetail('detail-test')">›</div>
+            <div class="card-icon icon-html">📝</div>
+            <h3 class="card-title" id="card-test-title">แบบทดสอบ Online</h3>
+            <p class="card-desc">ทำแบบทดสอบออนไลน์เพื่อประเมินผลการเรียน</p>
+            <div class="card-topics">
+              <span class="topic-tag">Quiz</span><span class="topic-tag">Exam</span>
+            </div>
+            <div class="course-detail" id="detail-test">
+              <div class="detail-grid">
+                <a class="detail-item" href="#" style="pointer-events: none; opacity: 0.6;" ><span class="detail-num" style="font-size:9px">qz</span> แบบทดสอบ online <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 9. Main Menu -->
+          <div class="course-card card-about reveal reveal-delay-2" role="article" aria-labelledby="card-main-title">
+            <div class="card-arrow" tabindex="0" onclick="toggleDetail('detail-main')">›</div>
+            <div class="card-icon icon-joomla">📋</div>
+            <h3 class="card-title" id="card-main-title">Main Menu</h3>
+            <p class="card-desc">ผลงานครูดีเด่น, กิจกรรมเพื่อสังคม, โครงการขาเทียมพระราชทาน</p>
+            <div class="card-topics">
+              <span class="topic-tag">ผลงาน</span><span class="topic-tag">กิจกรรม</span>
+            </div>
+            <div class="course-detail" id="detail-main">
+              <div class="detail-grid">
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">ขา</span> บริจาคอลูมิเนียม ทำขาเทียม <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">hm</span> home <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">พด</span> พระราชดำรัส <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">yt</span> youtube <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">พค</span> พูดคุย <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="pages/activities/paint.html"><span class="detail-num" style="font-size:9px">pt</span> สอนวาดรูปด้วย Paint</a>
+                <a class="detail-item" href="pages/activities/prosthetic-leg.html"><span class="detail-num" style="font-size:9px">ขท</span> โครงการขาเทียมพระราชทาน</a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">ผง</span> ผลงานครู <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#" style="pointer-events: none; opacity: 0.6;" ><span class="detail-num" style="font-size:9px">คร</span> ครูดีเด่นระดับโรงเรียน <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">ผม</span> บริจาคเส้นผมเพื่อผู้ป่วยโรคมะเร็ง <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">คส</span> คำพ่อสอน <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#" style="pointer-events: none; opacity: 0.6;" ><span class="detail-num" style="font-size:9px">ปม</span> ประเมินโครงงาน <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="pages/activities/netgen.html"><span class="detail-num" style="font-size:9px">ng</span> NetGen <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">sv</span> แจ้งย้าย server <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#" style="pointer-events: none; opacity: 0.6;" ><span class="detail-num" style="font-size:9px">ฝก</span> ครูดีเด่นระดับฝ่ายการศึกษา <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="pages/activities/mos.html"><span class="detail-num" style="font-size:9px">mo</span> MOS รอบ 2</a>
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">m3</span> ภาษา html ม.3 ภาคเรียนที่2 <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+                <a class="detail-item" href="#stem"><span class="detail-num" style="font-size:9px">st</span> stem</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 10. ROBOT TEAM -->
+          <div class="course-card card-flash reveal reveal-delay-3" role="article" aria-labelledby="card-robot-title">
+            <div class="card-arrow" tabindex="0" onclick="toggleDetail('detail-robot')">›</div>
+            <div class="card-icon icon-cpp">🤖</div>
+            <h3 class="card-title" id="card-robot-title">ROBOT TEAM</h3>
+            <p class="card-desc">ทีมหุ่นยนต์โรงเรียนยอแซฟอุปถัมภ์</p>
+            <div class="card-topics">
+              <span class="topic-tag">Robot</span><span class="topic-tag">Innovation</span>
+            </div>
+            <div class="course-detail" id="detail-robot">
+              <div class="detail-grid">
+                <a class="detail-item" href="#"><span class="detail-num" style="font-size:9px">rb</span> Robot Team Info <span style="color:#ef4444; font-size:11px; margin-left:4px;">(ไม่ทำงาน!)</span></a>
+              </div>
+            </div>
+          </div>
+</div>
+      </div>
+    </section>
+
+    <!-- ===================== STEM EDUCATION ===================== -->
+    <section id="stem" aria-labelledby="stem-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">เนื้อหา</span>
+          <h2 class="section-title" id="stem-title">สะเต็มศึกษา (STEM Education)</h2>
+          <p class="section-desc">แนวทางการศึกษาแบบบูรณาการ เพื่อพัฒนาทักษะแห่งศตวรรษที่ 21</p>
+        </div>
+
+        <div class="stem-hero-card reveal">
+          <p class="stem-definition">
+            <strong>สะเต็มศึกษา (STEM Education)</strong> คือ แนวทางการศึกษาที่ได้บูรณาการความรู้ระหว่างศาสตร์วิชาต่างๆ
+            เช่น ความรู้ทางวิทยาศาสตร์ ความรู้ทางด้านเทคโนโลยี ความรู้ทางด้านวิศวกรรม
+            และความรู้ด้านคณิตศาสตร์ รวมเข้าด้วยกัน
+          </p>
+
+          <div class="stem-pillars" role="list" aria-label="เสาหลัก STEM 4 ด้าน">
+            <div class="stem-pillar pillar-s" role="listitem">
+              <div class="pillar-letter">S</div>
+              <div class="pillar-name">Science — วิทยาศาสตร์</div>
+              <div class="pillar-desc">ศึกษาปรากฏการณ์ต่างๆ ในธรรมชาติ โดยอาศัยกระบวนการสืบเสาะทางวิทยาศาสตร์ (Scientific Inquiry)</div>
+            </div>
+            <div class="stem-pillar pillar-t" role="listitem">
+              <div class="pillar-letter">T</div>
+              <div class="pillar-name">Technology — เทคโนโลยี</div>
+              <div class="pillar-desc">กระบวนการทำงานที่มีการประยุกต์ศาสตร์สาขาอื่นๆ เพื่อแก้ปัญหา ปรับปรุง และพัฒนาสิ่งต่างๆ</div>
+            </div>
+            <div class="stem-pillar pillar-e" role="listitem">
+              <div class="pillar-letter">E</div>
+              <div class="pillar-name">Engineering — วิศวกรรม</div>
+              <div class="pillar-desc">สร้างสรรค์นวัตกรรมเพื่ออำนวยความสะดวก โดยอาศัยความรู้ด้านวิทยาศาสตร์และคณิตศาสตร์</div>
+            </div>
+            <div class="stem-pillar pillar-m" role="listitem">
+              <div class="pillar-letter">M</div>
+              <div class="pillar-name">Mathematics — คณิตศาสตร์</div>
+              <div class="pillar-desc">การศึกษาเกี่ยวกับการคำนวณ เป็นพื้นฐานสำคัญในการศึกษาและต่อยอดทางวิศวกรรมศาสตร์</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stem-content-grid reveal">
+          <div class="stem-content-card">
+            <h3>🌍 จุดเริ่มต้นของ STEM Education</h3>
+            <p>เนื่องจากสหรัฐอเมริกาประสบปัญหาผลการทดสอบ <strong style="color:var(--text-accent)">PISA</strong> ต่ำกว่าหลายประเทศ และส่งผลต่อขีดความสามารถด้านวิทยาศาสตร์ เทคโนโลยี และวิศวกรรม</p>
+            <p>รัฐบาลจึงมีนโยบายส่งเสริมการศึกษาโดยพัฒนา STEM Education ขึ้นมา เพื่อหวังยกระดับผล <strong style="color:var(--text-accent)">PISA</strong> และ <strong style="color:var(--text-accent)">TIMSS</strong> (Trends in International Mathematics and Science Study)</p>
+            <p>และเป็นแนวทางส่งเสริมทักษะที่จำเป็นสำหรับผู้เรียนในศตวรรษที่ 21</p>
+          </div>
+
+          <div class="stem-content-card">
+            <h3>✨ ทักษะ 3 ด้านที่มุ่งพัฒนา</h3>
+            <ul class="stem-skills-list" role="list">
+              <li role="listitem">
+                <span class="skill-num">1</span>
+                <span><strong style="color:var(--text-primary)">ด้านปัญญา</strong> — ผู้เรียนสามารถเข้าใจเนื้อหาได้อย่างลึกซึ้ง</span>
+              </li>
+              <li role="listitem">
+                <span class="skill-num">2</span>
+                <span><strong style="color:var(--text-primary)">ด้านทักษะการคิด</strong> — พัฒนาการคิดขั้นสูง เช่น การคิดวิเคราะห์ การคิดสร้างสรรค์</span>
+              </li>
+              <li role="listitem">
+                <span class="skill-num">3</span>
+                <span><strong style="color:var(--text-primary)">ด้านคุณลักษณะ</strong> — ทักษะการทำงานกลุ่ม การสื่อสารที่มีประสิทธิภาพ</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Thailand STEM -->
+        <div class="stem-content-card reveal" style="margin-top:24px;">
+          <h3>🇹🇭 STEM Education ในประเทศไทย</h3>
+          <p>โดยความร่วมมือระหว่างสถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี <strong style="color:var(--text-accent)">(สสวท.)</strong> และสำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน <strong style="color:var(--text-accent)">(สพฐ.)</strong> กระทรวงศึกษาธิการ ได้สร้างศูนย์เรียนรู้นำร่อง <strong style="color:var(--text-accent)">10 จังหวัด</strong> จังหวัดละ 3 โรงเรียน รวม <strong style="color:var(--text-accent)">30 โรงเรียน</strong> ในปี พ.ศ. 2556</p>
+          <p>สะเต็มศึกษาจึงไม่ใช่เรื่องใหม่ แต่เป็นการต่อยอดหลักสูตรโดยการบูรณาการการเรียนรู้วิทยาศาสตร์ คณิตศาสตร์ เทคโนโลยีและกระบวนการทางวิศวกรรมศาสตร์ เพื่อเน้นการนำความรู้ไปใช้แก้ปัญหาในการดำเนินชีวิต</p>
+          <p style="margin:0; padding-top:12px; border-top:1px solid var(--border-subtle); font-size:13px; color:var(--text-muted);">
+            📚 อ้างอิง: พรทิพย์ ศิริภัทราชัย. (2556, เมษายน-มิถุนายน). STEM Education กับการพัฒนาทักษะในศตวรรษที่ 21. <em>วารสารนักบริหาร มหาวิทยาลัยศรีนครินทรวิโรฒ</em>, 2, หน้า 49–56.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== TEACHER PROFILE ===================== -->
+    <section id="teacher" aria-labelledby="teacher-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">เกี่ยวกับ</span>
+          <h2 class="section-title" id="teacher-title">ครูปู</h2>
+          <p class="section-desc">ครูวรายุภัสร์ ปานอำพันธ์ — ครูผู้สอนวิชาคอมพิวเตอร์และเทคโนโลยี</p>
+        </div>
+
+        <div class="teacher-card reveal">
+          <div class="teacher-avatar" id="teacher-avatar-wrap">
+            <img
+              src="images/teacher-krupu.jpg"
+              alt="ครูวรายุภัสร์ ปานอำพันธ์ (ครูปู)"
+              style="width:100%;height:100%;object-fit:cover;object-position:center top;"
+              onerror="this.style.display='none';document.getElementById('teacher-avatar-wrap').innerHTML='<span style=\'font-size:64px\'>👩‍🏫</span>';"
+            >
+          </div>
+          <div class="teacher-info">
+            <div class="teacher-name">ครูวรายุภัสร์ ปานอำพันธ์</div>
+            <div class="teacher-name-en">Warayuphat Panumphan · "Kru Pu"</div>
+            <div class="teacher-school" role="note">
+              🏫 โรงเรียนยอแซฟอุปถัมภ์ สามพราน · Joseph Upatham School, Samphran
+            </div>
+            <p style="font-size:15px; color:var(--text-secondary); line-height:1.8; margin-bottom:8px;">
+              ครูผู้สอนวิชา<strong style="color:var(--text-accent)">วิทยาการคำนวณ</strong> มีความเชี่ยวชาญด้านการพัฒนาเว็บไซต์ การเขียนโปรแกรม C/C++ และการสร้างสื่อดิจิตอล เพื่อส่งเสริมการเรียนรู้ในยุคศตวรรษที่ 21 ตามแนวทาง STEM Education
+            </p>
+            <div class="teacher-achievements" role="list" aria-label="ผลงานและรางวัล">
+              <div class="achievement-item" role="listitem"><span class="achievement-icon">🏆</span> ครูดีเด่นระดับโรงเรียน ปี 2556</div>
+              <div class="achievement-item" role="listitem"><span class="achievement-icon">🥇</span> ครูดีเด่นระดับฝ่ายการศึกษา ปี 2556</div>
+              <div class="achievement-item" role="listitem"><span class="achievement-icon">🎖️</span> รับรางวัลครูดีเด่นโล่ทอง</div>
+              <div class="achievement-item" role="listitem"><span class="achievement-icon">🤖</span> ROBOT TEAM</div>
+              <div class="achievement-item" role="listitem"><span class="achievement-icon">💻</span> MOS Competition รอบ 2</div>
+              <div class="achievement-item" role="listitem"><span class="achievement-icon">🦾</span> โครงการขาเทียมพระราชทาน</div>
+              <div class="achievement-item" role="listitem"><span class="achievement-icon">📊</span> วิทยากร Infographic</div>
+              <div class="achievement-item" role="listitem"><span class="achievement-icon">📚</span> วิทยากร Edmodo</div>
+              <div class="achievement-item" role="listitem"><span class="achievement-icon">📋</span> อบรม O-NET — สทศ. (31 มี.ค. 2569)</div>
+            </div>
+            <div style="margin-top:24px;">
+              <a href="pages/about.html" style="display:inline-flex;align-items:center;gap:8px;padding:10px 22px;background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3);border-radius:100px;color:#a78bfa;text-decoration:none;font-size:14px;font-weight:600;transition:all 0.3s ease;" onmouseover="this.style.background='rgba(124,58,237,0.25)'" onmouseout="this.style.background='rgba(124,58,237,0.15)'">
+                👩‍🏫 ดูโปรไฟล์เต็ม &amp; รายงานการอบรม ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== KM / SAENGTHAM ===================== -->
+    <section id="km" aria-labelledby="km-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">กิจกรรม</span>
+          <h2 class="section-title" id="km-title">อบรมครู KM &amp; Saengtham College</h2>
+          <p class="section-desc">เอกสารและหัวข้อการอบรมพัฒนาครูด้านเทคโนโลยีการสอน</p>
+        </div>
+
+        <div class="km-grid reveal">
+          <div class="km-card">
+            <div class="km-card-title">👩‍🏫 อบรมครู KM (Knowledge Management)</div>
+            <ul class="km-list" role="list">
+              <li role="listitem"><span class="km-list-icon">📄</span> คู่มือการอบรม Infographic</li>
+              <li role="listitem"><span class="km-list-icon">📋</span> แบบสอบถามความพึงพอใจการอบรม Infographic</li>
+              <li role="listitem"><span class="km-list-icon">📘</span> คู่มือ Edmodo</li>
+              <li role="listitem"><span class="km-list-icon">✏️</span> แบบสอบถามการอบรม Edmodo</li>
+            </ul>
+          </div>
+
+          <div class="km-card">
+            <div class="km-card-title">🏅 Best Practice ปี 2556</div>
+            <ul class="km-list" role="list">
+              <li role="listitem"><span class="km-list-icon">👩‍🏫</span> คุณครูสุนีย์ ฟักวงศ์</li>
+              <li role="listitem"><span class="km-list-icon">👨‍🏫</span> มาสเซอร์ชำนิ กิจเครือ</li>
+              <li role="listitem"><span class="km-list-icon">👩‍🏫</span> คุณครูวรายุภัสร์ ปานอำพันธ์</li>
+              <li role="listitem"><span class="km-list-icon">🏫</span> บรรยากาศประเมินรอบ 1 ระดับโรงเรียน</li>
+              <li role="listitem"><span class="km-list-icon">🏛️</span> บรรยากาศประเมินรอบ 3 ระดับฝ่ายการศึกษา</li>
+              <li role="listitem"><span class="km-list-icon">🪧</span> คำแนะนำเรื่องป้ายไวนิล</li>
+              <li role="listitem"><span class="km-list-icon">🥇</span> รับรางวัลครูดีเด่นโล่ทอง</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Saengtham College -->
+        <div class="section-header reveal" style="margin-top:48px; margin-bottom:32px;">
+          <span class="section-tag">Saengtham College</span>
+          <h3 class="section-title" style="font-size:1.8rem;">เทคโนโลยีและนวัตกรรมการศึกษา</h3>
+        </div>
+
+        <div class="saengtham-weeks reveal">
+          <div class="week-card">
+            <span class="week-badge">Week 1</span>
+            <div class="week-title">เทคโนโลยีและนวัตกรรมการศึกษา</div>
+          </div>
+          <div class="week-card">
+            <span class="week-badge">Week 2</span>
+            <div class="week-title">แนวคิด ทฤษฎีด้านการออกแบบ</div>
+          </div>
+          <div class="week-card">
+            <span class="week-badge">Week 3</span>
+            <div class="week-title">การเลือกใช้และการผลิตสื่อ</div>
+            <ul class="week-subs">
+              <li>3.1 โปรแกรมสร้าง Presentation</li>
+              <li>3.2 Short URL</li>
+              <li>3.3 Infographic</li>
+            </ul>
+          </div>
+          <div class="week-card">
+            <span class="week-badge">Week 4</span>
+            <div class="week-title">รูปแบบการจัดวาง Layout</div>
+            <ul class="week-subs">
+              <li>ขั้นตอนการสร้างเว็บไซต์</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ONLINE QUIZ ===================== -->
+    <section id="quiz" aria-labelledby="quiz-title">
+      <div class="container">
+        <div class="quiz-card reveal">
+          <span class="quiz-icon" aria-hidden="true">📝</span>
+          <h2 class="quiz-title" id="quiz-title">แบบทดสอบ Online</h2>
+          <p class="quiz-desc">ทดสอบความรู้ของคุณผ่านระบบ Online ที่ครูปูจัดเตรียมไว้ให้</p>
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <span style="padding:10px 24px; background:rgba(124,58,237,0.1); border:1px solid rgba(124,58,237,0.2); border-radius:100px; font-size:14px; color:var(--text-accent);">📊 Pretest</span>
+            <span style="padding:10px 24px; background:rgba(37,99,235,0.1); border:1px solid rgba(37,99,235,0.2); border-radius:100px; font-size:14px; color:#60a5fa;">🖊️ แบบทดสอบออนไลน์</span>
+            <span style="padding:10px 24px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.2); border-radius:100px; font-size:14px; color:#34d399;">📋 แบบสอบถาม</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== REFERENCES ===================== -->
+    <section id="references" aria-labelledby="ref-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">อ้างอิง</span>
+          <h2 class="section-title" id="ref-title">แหล่งอ้างอิง</h2>
+        </div>
+
+        <div class="ref-card reveal">
+          <h3>📚 บรรณานุกรม</h3>
+          <ul class="ref-list" role="list">
+            <li role="listitem">พรทิพย์ ศิริภัทราชัย. (2556, เมษายน-มิถุนายน). STEM Education กับการพัฒนาทักษะในศตวรรษที่ 21. <em>วารสารนักบริหาร มหาวิทยาลัยศรีนครินทรวิโรฒ</em>, 2, หน้า 49–56.</li>
+            <li role="listitem">http://www.gammaco.com/forums/index.php?topic=153.0</li>
+            <li role="listitem">http://www.krusmart.com/stem-education-innovation-thailand/</li>
+            <li role="listitem">http://lekratiporn.wordpress.com/2013/08/04/stem-education/</li>
+            <li role="listitem">http://secondsci.ipst.ac.th/index.php?option=com_content&amp;view=article&amp;id=331:stemeduworkshop&amp;catid=19:2009-05-04-05-01-56&amp;Itemid=34</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo" aria-hidden="true">KP</div>
+        <div class="footer-title">ครูวรายุภัสร์ ปานอำพันธ์ (ครูปู)</div>
+        <div class="footer-school">🏫 โรงเรียนยอแซฟอุปถัมภ์ สามพราน · Joseph Upatham School, Samphran</div>
+        <div class="footer-divider"></div>
+        <div class="footer-copy">
+          เว็บไซต์นี้รีโนเวทใหม่จากเนื้อหาเดิม — เนื้อหาทั้งหมดเป็นของ <span>ครูวรายุภัสร์ ปานอำพันธ์</span> · Redesigned with ❤️
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

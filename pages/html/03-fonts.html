@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รูปแบบของตัวอักษร — ครูปู · Kru Pu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #0a0a0f;
+            color: #e2e8f0;
+            font-family: 'Sarabun', 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ---- floating orbs ---- */
+        .orb {
+            position: fixed; border-radius: 50%; filter: blur(80px);
+            pointer-events: none; z-index: 0;
+        }
+        .orb-1 { width: 400px; height: 400px; background: rgba(124,58,237,0.15); top: -100px; right: -100px; }
+        .orb-2 { width: 300px; height: 300px; background: rgba(37,99,235,0.12); bottom: 100px; left: -80px; }
+
+        /* ---- top bar ---- */
+        .topbar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(10,10,15,0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding: 0 24px;
+            display: flex; align-items: center; gap: 16px; height: 60px;
+        }
+        .topbar-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .topbar-logo {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 800; color: #fff;
+        }
+        .topbar-name { font-size: 14px; font-weight: 600; color: #f1f5f9; }
+        .topbar-sep { color: rgba(255,255,255,0.2); font-size: 18px; }
+        .topbar-lesson { font-size: 14px; color: #a78bfa; font-weight: 500;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 400px; }
+        .back-btn {
+            margin-left: auto;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 16px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 100px;
+            color: #94a3b8; font-size: 13px; text-decoration: none;
+            transition: all 0.2s ease; white-space: nowrap;
+        }
+        .back-btn:hover { background: rgba(124,58,237,0.2); border-color: rgba(124,58,237,0.4); color: #a78bfa; }
+
+        /* ---- page layout ---- */
+        .page-wrap {
+            position: relative; z-index: 1;
+            max-width: 860px; margin: 48px auto;
+            padding: 0 20px 80px;
+        }
+
+        /* ---- lesson title card ---- */
+        .lesson-header {
+            background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(37,99,235,0.1));
+            border: 1px solid rgba(124,58,237,0.25);
+            border-radius: 20px;
+            padding: 36px 40px;
+            margin-bottom: 32px;
+        }
+        .lesson-tag {
+            display: inline-block;
+            font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+            text-transform: uppercase; color: #a78bfa;
+            background: rgba(124,58,237,0.15);
+            border: 1px solid rgba(124,58,237,0.3);
+            padding: 4px 12px; border-radius: 100px;
+            margin-bottom: 14px;
+        }
+        .lesson-title {
+            font-size: 28px; font-weight: 700; color: #f1f5f9;
+            line-height: 1.3;
+        }
+
+        /* ---- content card ---- */
+        .content-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        /* ---- typography overrides for Joomla content ---- */
+        .content-card p { margin-bottom: 1.1em; color: #cbd5e1; }
+        .content-card h1, .content-card h2, .content-card h3,
+        .content-card h4, .content-card h5 {
+            color: #a78bfa; font-weight: 700;
+            margin: 1.4em 0 0.5em;
+            line-height: 1.4;
+        }
+        .content-card h1 { font-size: 22px; }
+        .content-card h2 { font-size: 20px; }
+        .content-card h3 { font-size: 18px; }
+        .content-card a { color: #60a5fa; }
+        .content-card a:hover { color: #a78bfa; }
+        .content-card img {
+            max-width: 100%; height: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin: 12px 0;
+        }
+        .content-card table {
+            width: 100%; border-collapse: collapse; margin: 16px 0;
+        }
+        .content-card td, .content-card th {
+            padding: 10px 14px;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+            background: transparent !important;
+            color: #cbd5e1 !important;
+            font-family: 'Sarabun', sans-serif !important;
+        }
+        .content-card strong { color: #f1f5f9; }
+        /* kill all Joomla inline colour / font */
+        .content-card font { color: inherit !important; font-family: inherit !important; font-size: inherit !important; }
+        .content-card span { color: inherit !important; }
+        /* hide Joomla PDF/Print/Email buttons row */
+        .content-card .buttonheading { display: none; }
+        .content-card .createdate,
+        .content-card .modifydate,
+        .content-card .small { font-size: 12px; color: #475569 !important; }
+
+        /* ---- footer ---- */
+        .lesson-footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            display: flex; justify-content: center;
+        }
+        .footer-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border-radius: 100px;
+            color: #fff; font-weight: 600; font-size: 14px; text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .footer-back:hover { opacity: 0.85; }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Top navigation bar -->
+    <header class="topbar">
+        <a class="topbar-brand" href="../../index.html">
+            <div class="topbar-logo">KP</div>
+            <span class="topbar-name">ครูปู</span>
+        </a>
+        <span class="topbar-sep">/</span>
+        <span class="topbar-lesson">รูปแบบของตัวอักษร</span>
+        <a class="back-btn" href="../../index.html">← หน้าหลัก</a>
+    </header>
+
+    <div class="page-wrap">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <div class="lesson-tag">📖 บทเรียน</div>
+            <h1 class="lesson-title">รูปแบบของตัวอักษร</h1>
+        </div>
+
+        <!-- Lesson Content -->
+        <div class="content-card">
+            <table class="contentpaneopen">
+<tr>
+<td class="contentheading" width="100%">
+					03 รูปแบบ ของตัวอักษร			</td>
+
+
+
+</tr>
+</table><table class="contentpaneopen">
+<tr>
+<td valign="top">
+<span class="small">
+			Written by Administrator		</span>
+		  
+	</td>
+</tr>
+<tr>
+<td class="createdate" valign="top">
+		Thursday, 03 May 2018 08:19	</td>
+</tr>
+<tr>
+<td valign="top">
+<p><strong>รูปแบบ ของตัวอักษร</strong><strong></strong></p>
+<p>วิธีการทำตัวอักษรหลาย ๆ รูปแบบ เช่น   ตัวหนา   ตัวเอน    ตัวใหญ่  ตัวเล็ก</p>
+<p>ซึ่งลักษณะต่างๆ เหล่านี้จะทำให้เว็บเพจ ของเราสวยงามยิ่งขึ้น</p>
+<p> </p>
+<p><strong>หัวเรื่อง </strong><strong></strong></p>
+<p>รูปแบบ &lt;Hx&gt; ข้อความ &lt;/Hx&gt;</p>
+<p>ตัวอย่าง &lt;H1&gt; หัวข้อใหญ่สุด &lt;/H1&gt;</p>
+<p>ในการกำหนดขนาดให้หัวเรื่องนั้นมีการกำหนด ไว้ 6 ระดับตั้งแต่ 1 - 6 โดย x แทนตัวเลขแต่ละลำดับโดย H1 มีขนาดใหญ่ที่สุด H6 เล็กที่สุดเมื่อต้องการใช้หัวเรื่องที่มีขนาดตัวอักษรเท่าใดเขียนอยู่ระหว่าง &lt;Hx&gt;....&lt;/Hx&gt;</p>
+<p> </p>
+<p><strong>ขนาดตัวอักษร </strong><strong></strong></p>
+<p>รูปแบบ &lt;FONT SIZE=x&gt;ข้อความ&lt;/FONT&gt;</p>
+<p>ตัวอย่าง &lt;FONT SIZE=2&gt;bcoms.net&lt;/FONT&gt;</p>
+<p>เราสามารถกำหนดขนาดของตัวอักษรให้แตกต่างกันได้ ภายในบรรทัดเดียวกัน โดยเราใช้ &lt;FONT SIZE=value&gt; มากำหนด โดยที่ value เป็นตัวเลขแสดงขนาด ตัวอักษร 7 ขนาด ตัวเลขยิ่งมาก ยิ่งมีขนาด ใหญ่ ตั้งแต่ -7 ไปจนถึง +7</p>
+<p> </p>
+<p><strong>ตัวหนา (</strong><strong>Bold)</strong></p>
+<p>รูปแบบ &lt;B&gt;ข้อความ&lt;/B&gt;</p>
+<p>ตัวอย่าง &lt;B&gt;bcoms.net&lt;/B&gt;</p>
+<p>จะทำให้ข้อความที่อยู่ใน &lt;B&gt;....&lt;/B&gt; มีความหนาเกิดขึ้น เช่น bcoms.net</p>
+<p> </p>
+<p><strong>ตัวเอน (</strong><strong>Itatic)</strong></p>
+<p>รูปแบบ &lt;I&gt;ข้อความ&lt;/I&gt;</p>
+<p>ตัวอย่าง &lt;I&gt;bcoms.net&lt;/I&gt;</p>
+<p>ทำให้ข้อความที่อยู่ใน&lt;I&gt;....&lt;/I&gt; เกิดเป็นตัวเอนขึ้น เช่น bcoms.net</p>
+<p> </p>
+<p><strong>ตัวขีดเส้นใต้ (</strong><strong>Underline) </strong></p>
+<p>รูปแบบ &lt;U&gt;ข้อความ&lt;/U&gt;</p>
+<p>ตัวอย่าง &lt;U&gt;bcoms.net&lt;/U&gt;</p>
+<p>ทำให้ข้อความที่อยู่ใน &lt;U&gt;.....&lt;U&gt; มีเส้นขีดอยู่ใต้ตัวอักษรเกิดขึ้น เช่น bcoms.net</p>
+<p> </p>
+<p><strong>ตัวอักษรมีขนาดคงที่ (</strong><strong>Typewriter text)</strong></p>
+<p>รูปแบบ &lt;TT&gt;ข้อความ&lt;/TT&gt;</p>
+<p>ตัวอย่าง &lt;TT&gt;bcoms.net&lt;/TT&gt;</p>
+<p>ทำให้ ข้อความ ที่อยู่ใน&lt;TT&gt;.....&lt;/TT&gt; มีลักษณะเป็น fixed space เกิดขึ้น เช่น bcoms.net</p>
+<p> </p>
+<p><strong>แบบของตัวอักษร</strong><strong></strong></p>
+<p>รูปแบบ &lt;FONT FACE="font name&gt;ข้อความ&lt;/FONT&gt;</p>
+<p>c &lt;FONT FACE="AngsanaUPC"&gt;bcoms.net&lt;/FONT&gt;</p>
+<p>Font name เป็นชื่อของ Font ที่เราต้องการให้เป็น เช่น &lt;FONT FACE="AngsanaUPC"&gt; bcoms.net&lt;/FONT&gt; และเราสามารถใส่ชื่อ Font หลาย ๆ ตัวได้เพื่อบางครั้ง Browser ไม่มี Font ตามต้องการโดยให้คั้นด้วยตัว (,)</p>
+<p> </p>
+<p><strong>ขนาด </strong><strong>Font ทั้งเอกสาร</strong></p>
+<p>รูปแบบ Basefont size="X"&gt;</p>
+<p>ตัวอย่าง &lt;Basefont size=3&gt;</p>
+<p>เป็นการกำหนดขนาดของตัวอักษรในโฮมเพจให้มีขนาด เท่ากันทั้งเอกสาร เพื่อสะดวกเราจะได้ไม่ต้องกำหนดบ่อย ๆ ปกติแล้วจะกำหนดขนาดเป็น 3 โดยไม่ต้องมีตัวปิดเหมือนคำสั่งอื่น ๆ (X แทนตัวเลข)</p>
+<p> </p>
+<p><strong>ตัวอักษรแบบพิเศษ </strong><strong></strong></p>
+<p>รูปแบบ</p>
+<p>&lt;      แทนด้วย     &amp;lt;</p>
+<p>&gt;      แทนด้วย     &amp;gt;</p>
+<p>&amp;     แทนด้วย     &amp;amp;</p>
+<p>"      แทนด้วย     &amp;quot;</p>
+<p> </p>
+<p><strong>เว้นวรรค</strong> แทนด้วย &amp;nbsp;</p>
+<p>ตัวอย่างเช่น &amp;quot;bcoms.net&amp;quot; จะเป็น "bcoms.net"</p>
+</td>
+</tr>
+</table>
+        </div>
+
+        <!-- Footer back button -->
+        <div class="lesson-footer">
+            <a class="footer-back" href="../../index.html">← กลับไปหน้าหลัก</a>
+        </div>
+    </div>
+</body>
+</html>

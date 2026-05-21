@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>การเติมสีสันให้เอกสาร — ครูปู · Kru Pu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #0a0a0f;
+            color: #e2e8f0;
+            font-family: 'Sarabun', 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ---- floating orbs ---- */
+        .orb {
+            position: fixed; border-radius: 50%; filter: blur(80px);
+            pointer-events: none; z-index: 0;
+        }
+        .orb-1 { width: 400px; height: 400px; background: rgba(124,58,237,0.15); top: -100px; right: -100px; }
+        .orb-2 { width: 300px; height: 300px; background: rgba(37,99,235,0.12); bottom: 100px; left: -80px; }
+
+        /* ---- top bar ---- */
+        .topbar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(10,10,15,0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding: 0 24px;
+            display: flex; align-items: center; gap: 16px; height: 60px;
+        }
+        .topbar-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .topbar-logo {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 800; color: #fff;
+        }
+        .topbar-name { font-size: 14px; font-weight: 600; color: #f1f5f9; }
+        .topbar-sep { color: rgba(255,255,255,0.2); font-size: 18px; }
+        .topbar-lesson { font-size: 14px; color: #a78bfa; font-weight: 500;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 400px; }
+        .back-btn {
+            margin-left: auto;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 16px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 100px;
+            color: #94a3b8; font-size: 13px; text-decoration: none;
+            transition: all 0.2s ease; white-space: nowrap;
+        }
+        .back-btn:hover { background: rgba(124,58,237,0.2); border-color: rgba(124,58,237,0.4); color: #a78bfa; }
+
+        /* ---- page layout ---- */
+        .page-wrap {
+            position: relative; z-index: 1;
+            max-width: 860px; margin: 48px auto;
+            padding: 0 20px 80px;
+        }
+
+        /* ---- lesson title card ---- */
+        .lesson-header {
+            background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(37,99,235,0.1));
+            border: 1px solid rgba(124,58,237,0.25);
+            border-radius: 20px;
+            padding: 36px 40px;
+            margin-bottom: 32px;
+        }
+        .lesson-tag {
+            display: inline-block;
+            font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+            text-transform: uppercase; color: #a78bfa;
+            background: rgba(124,58,237,0.15);
+            border: 1px solid rgba(124,58,237,0.3);
+            padding: 4px 12px; border-radius: 100px;
+            margin-bottom: 14px;
+        }
+        .lesson-title {
+            font-size: 28px; font-weight: 700; color: #f1f5f9;
+            line-height: 1.3;
+        }
+
+        /* ---- content card ---- */
+        .content-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        /* ---- typography overrides for Joomla content ---- */
+        .content-card p { margin-bottom: 1.1em; color: #cbd5e1; }
+        .content-card h1, .content-card h2, .content-card h3,
+        .content-card h4, .content-card h5 {
+            color: #a78bfa; font-weight: 700;
+            margin: 1.4em 0 0.5em;
+            line-height: 1.4;
+        }
+        .content-card h1 { font-size: 22px; }
+        .content-card h2 { font-size: 20px; }
+        .content-card h3 { font-size: 18px; }
+        .content-card a { color: #60a5fa; }
+        .content-card a:hover { color: #a78bfa; }
+        .content-card img {
+            max-width: 100%; height: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin: 12px 0;
+        }
+        .content-card table {
+            width: 100%; border-collapse: collapse; margin: 16px 0;
+        }
+        .content-card td, .content-card th {
+            padding: 10px 14px;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+            background: transparent !important;
+            color: #cbd5e1 !important;
+            font-family: 'Sarabun', sans-serif !important;
+        }
+        .content-card strong { color: #f1f5f9; }
+        /* kill all Joomla inline colour / font */
+        .content-card font { color: inherit !important; font-family: inherit !important; font-size: inherit !important; }
+        .content-card span { color: inherit !important; }
+        /* hide Joomla PDF/Print/Email buttons row */
+        .content-card .buttonheading { display: none; }
+        .content-card .createdate,
+        .content-card .modifydate,
+        .content-card .small { font-size: 12px; color: #475569 !important; }
+
+        /* ---- footer ---- */
+        .lesson-footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            display: flex; justify-content: center;
+        }
+        .footer-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border-radius: 100px;
+            color: #fff; font-weight: 600; font-size: 14px; text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .footer-back:hover { opacity: 0.85; }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Top navigation bar -->
+    <header class="topbar">
+        <a class="topbar-brand" href="../../index.html">
+            <div class="topbar-logo">KP</div>
+            <span class="topbar-name">ครูปู</span>
+        </a>
+        <span class="topbar-sep">/</span>
+        <span class="topbar-lesson">การเติมสีสันให้เอกสาร</span>
+        <a class="back-btn" href="../../index.html">← หน้าหลัก</a>
+    </header>
+
+    <div class="page-wrap">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <div class="lesson-tag">📖 บทเรียน</div>
+            <h1 class="lesson-title">การเติมสีสันให้เอกสาร</h1>
+        </div>
+
+        <!-- Lesson Content -->
+        <div class="content-card">
+            <table class="contentpaneopen">
+<tr>
+<td class="contentheading" width="100%">
+					02 การเติมสีสันให้เอกสาร			</td>
+
+
+
+</tr>
+</table><table class="contentpaneopen">
+<tr>
+<td valign="top">
+<span class="small">
+			Written by Administrator		</span>
+		  
+	</td>
+</tr>
+<tr>
+<td class="createdate" valign="top">
+		Thursday, 03 May 2018 08:16	</td>
+</tr>
+<tr>
+<td valign="top">
+<p><strong>การเติมสีสันให้เอกสาร</strong><strong> </strong></p>
+<p>การแสดงผลบนเว็บเพจ ปกติทั่วไปตัวอักษรจะเป็น สีดำ พื้นสีเทา ถ้าต้องการ ที่จะ เปลี่ยนสี ของตัวอักษร หรือสีของจอภาพ สามารถทำได้โดยการกำหนด แอตทริบิวต์ (Attribute) ของตัวอักษร เป็นกลุ่มตัวเลขฐาน 16 จำนวน 3 ชุด โดยชุดที่ หนึ่ง ทำหน้าที่ แทนค่าสีแดง ชุดที่สอง ทำหน้าที่ แทนสีเขียว และชุดที่สาม ทำหน้าที่แทนสีน้ำเงิน ข้อมูลในตาราง ต่อไปนี้จะแสดง สีพื้นฐาน และรหัสสี ที่สามารถแสดงได้ทุกเว็บเพจ <br/></p>
+<table border="0" cellpadding="0" cellspacing="1" style="width: 60%;">
+<tbody>
+<tr>
+<td valign="top">
+<p align="center"><strong>สี</strong></p>
+</td>
+<td valign="top">
+<p align="center"><strong>รหัสสี</strong></p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<p align="center">ขาว</p>
+</td>
+<td valign="top">
+<p align="center">#FFFFFF</p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<p align="center">ดำ</p>
+</td>
+<td valign="top">
+<p align="center">#000000</p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<p align="center">เทา</p>
+</td>
+<td valign="top">
+<p align="center">#BBBBBB</p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<p align="center">แดง</p>
+</td>
+<td valign="top">
+<p align="center">#FF0000</p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<p align="center">เขียว</p>
+</td>
+<td valign="top">
+<p align="center">#00FF00</p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<p align="center">น้ำเงิน</p>
+</td>
+<td valign="top">
+<p align="center">#0000FF</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><br/> ในบางครั้งถ้าเราไม่ต้องการใส่รหัสสีเป็นเลขฐานเราก็สามารถใส่ชื่อ สีลงไปได้เลย ตัวอย่างต่อไปนี้ <br/> แสดงชื่อสีที่ Internet Explorer สนับสนุนแต่ Netscape ไม่สนับสนุน <br/> <br/> <strong>AQUA           BULE             GRAY                LIME </strong></p>
+<p><strong>NAVY </strong><strong>PURPLE </strong><strong>SILVER </strong><strong>WHITE</strong><strong> (สีขาว) </strong></p>
+<p><strong>BLACK </strong><strong>FUCHSIA </strong><strong>GREEN </strong><strong>MAROON</strong><strong><br/> </strong><strong>OLTVE </strong><strong>RED </strong><strong>TEAL </strong><strong>YELLOW</strong> <br/> <br/> <strong>สีของพื้นฉากหลัง</strong><strong> </strong><br/> <strong>รูปแบบ BGCOLOR   =  #สีที่ต้องการ</strong><br/> <strong>ตัวอย่าง &lt;BODY BGCOLOR  =  "#FF0000"&gt; </strong><br/> เราใช้ BGCOLOR = #สีที่ต้องการ ให้เป็นส่วนหนึ่งของ &lt;BODY&gt; ซึ่งจะทำให้เกิดสีตามที่เราเลือก ลักษณะเป็นฉากสีอยู่ข้างหลัง</p>
+<p> </p>
+<p><strong>สีของตัวอักษรบนเว็บ</strong><strong> </strong><br/> <strong>รูปแบบ Text  =  #รหัสสี</strong><br/> <strong>ตัวอย่าง</strong> <strong>&lt;BODY TEXT  =  "#00FF00"&gt;</strong><br/> การกำหนดเช่นเดียวกับการทำสีของพื้นฉากหลังโดยให้เป็นส่วน หนึ่งของ &lt;BODY&gt; แต่การใส่รหัสสีต้องดู ให้เหมาะสมกับฉากหลังด้วยเช่น &lt;BODY TEXT="#00FF00"&gt; การทำสีของตัวอักษรนี้ สีจะปรากฎบนเว็บเบราเซอร์ เป็นสีเดียวตลอด</p>
+<p> </p>
+<p><strong>สีของตัวอักษรเฉพาะที่</strong><strong> </strong><br/> <strong>รูปแบบ &lt;FONT COLOR="#สีที่ต้องการ"&gt;...&lt;/FONT&gt;</strong><br/> <strong>ตัวอย่าง &lt;font color="#FF0000"&gt;สีแดง&lt;/font&gt;</strong> <br/> คำสั่งนี้ใช้ในการเปลี่ยนสีของตัวอักษร ในส่วนที่ต้องการให้เกิดสีสันแตกต่างไปจากสีตัวอักษร อื่น ๆ เช่น</p>
+<p>&lt;FONT COLOR="#FF0000"&gt;สีแดง&lt;/FONT&gt;ตัวหนังสือคำว่าสีแดงก็จะเป็นสีแดงตามต้องการ<br/> <br/> <strong>สีของตัวอักษรที่เป็นจุดคลิกเมาส์</strong><br/> <strong>รูปแบบ LINK="#รหัสสี" ALINK="#รหัสสี" VLINK"#รหัสสี"</strong><br/> <strong>ตัวอย่าง</strong> <strong>&lt;BODY BGCOLOR="000000" TEXT="#F0F0F0" LINK="#FFFF00" ALIGN="#0077FF" VLINK="#22AA22"</strong>&gt; <br/> กำหนดอยู่ในส่วนของ BODY โดยกำหนดให้<br/> LINK       =    สีของตัวอักษรก่อนมีการคลิก<br/> ALIGN    =    สีของตัวอักษรขณะถูกคลิก<br/> VLINK    =    สีของอักษรหลังจากคลิกแล้ว</p>
+<p align="center"><strong>ตัวอย่างรหัสสี</strong><strong> </strong></p>
+<table border="0" cellpadding="0" cellspacing="1">
+<tbody>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Aliceblue<br/> F0F8FF</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Antiquewhite<br/> FAEBD7</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Aqua<br/> 00FFFF</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Aquamarine<br/> 7FFFD4</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Azure<br/> F0FFFF</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Beige<br/> F5F5DC</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Bisque<br/> FFE4C4</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Black<br/> 000000</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Blanchedalmond<br/> FFEBCD</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Blue<br/> 0000FF</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Blueviolet<br/> 8A2BE2</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Brown<br/> A52A2A</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Burlywood<br/> DEB887</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Cadetblue<br/> 5F9EA0</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Chartreuse<br/> 7FFF00</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Chocolate<br/> D2691E</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Coral<br/> FF7F50</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Cornflowerblue<br/> 6495ED</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Cornsilk<br/> FFF8DC</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Crimson<br/> DC143C</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Cyan<br/> 00FFFF</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Darkblue<br/> 00008B</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Darkcyan<br/> 008B8B</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Darkgoldenrod<br/> B8860B</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Darkgray<br/> A9A9A9</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Darkgreen<br/> 006400</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Darkkhaki<br/> BDB76B</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Darkmagenta<br/> 8B008B</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Darkolivegreen<br/> 556B2F</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Darkorange<br/> FF8C00</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Darkorchid<br/> 9932CC</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Darkred<br/> 8B0000</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Darksalmon<br/> E9967A</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Darkseagreen<br/> 8FBC8F</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Darkslateblue<br/> 483D8B</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Darkslategray<br/> 2F4F4F</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Darkturquoise<br/> 00CED1</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Darkviolet<br/> 9400D3</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">deeppink<br/> FF1493</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Deepskyblue<br/> 00BFFF</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Dimgray<br/> 696969</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Dodgerblue<br/> 1E90FF</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Firebrick<br/> B22222</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Floralwhite<br/> FFFAF0</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Forestgreen<br/> 228B22</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Fuchsia<br/> FF00FF</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Gainsboro<br/> DCDCDC</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Ghostwhite<br/> F8F8FF</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Gold<br/> FFD700</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Goldenrod<br/> DAA520</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Gray<br/> 808080</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Green<br/> 008000</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Greenyellow<br/> ADFF2F</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Honeydew<br/> F0FFF0</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Hotpink<br/> FF69B4</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Indianred<br/> CD5C5C</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Indigo<br/> 4B0082</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Ivory<br/> FFFFF0</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Khaki<br/> F0E68C</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Lavendar<br/> E6E6FA</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Lavenderblush<br/> FFF0F5</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Lawngreen<br/> 7CFC00</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Lemonchiffon<br/> FFFACD</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Lightblue<br/> ADD8E6</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Lightcoral<br/> F08080</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Lightcyan<br/> E0FFFF</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Lightgoldenrodyellow<br/> FAFAD2</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Lightgreen<br/> 90EE90</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Lightgrey<br/> D3D3D3</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Lightpink<br/> FFB6C1</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Lightsalmon<br/> FFA07A</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Lightseagreen<br/> 20B2AA</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Lightskyblue<br/> 87CEFA</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Lightslategray<br/> 778899</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Lightsteelblue<br/> B0C4DE</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Lightyellow<br/> FFFFE0</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Lime<br/> 00FF00</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Limegreen<br/> 32CD32</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Linen<br/> FAF0E6</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Magenta<br/> FF00FF</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Maroon<br/> 800000</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Mediumauqamarine<br/> 66CDAA</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Mediumblue<br/> 0000CD</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Mediumorchid<br/> BA55D3</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Mediumpurple<br/> 9370D8</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Mediumseagreen<br/> 3CB371</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Mediumslateblue<br/> 7B68EE</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Mediumspringgreen<br/> 00FA9A</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Mediumturquoise<br/> 48D1CC</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Mediumvioletred<br/> C71585</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Midnightblue<br/> 191970</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Mintcream<br/> F5FFFA</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Mistyrose<br/> FFE4E1</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Moccasin<br/> FFE4B5</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Navajowhite<br/> FFDEAD</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Navy<br/> 000080</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Oldlace<br/> FDF5E6</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Olive<br/> 808000</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Olivedrab<br/> 688E23</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Orange<br/> FFA500</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Orangered<br/> FF4500</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Orchid<br/> DA70D6</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Palegoldenrod<br/> EEE8AA</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Palegreen<br/> 98FB98</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Paleturquoise<br/> AFEEEE</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Palevioletred<br/> D87093</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Papayawhip<br/> FFEFD5</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Peachpuff<br/> FFDAB9</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Peru<br/> CD853F</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Pink<br/> FFC0CB</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Plum<br/> DDA0DD</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Powderblue<br/> B0E0E6</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Purple<br/> 800080</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Red<br/> FF0000</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Rosybrown<br/> BC8F8F</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Royalblue<br/> 4169E1</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Saddlebrown<br/> 8B4513</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Salmon<br/> FA8072</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Sandybrown<br/> F4A460</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Seagreen<br/> 2E8B57</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Seashell<br/> FFF5EE</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Sienna<br/> A0522D</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Silver<br/> C0C0C0</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Skyblue<br/> 87CEEB</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Slateblue<br/> 6A5ACD</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Slategray<br/> 708090</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Snow<br/> FFFAFA</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Springgreen<br/> 00FF7F</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Steelblue<br/> 4682B4</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Tan<br/> D2B48C</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Teal<br/> 008080</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Thistle<br/> D8BFD8</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">Tomato<br/> FF6347</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Turquoise<br/> 40E0D0</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Violet<br/> EE82EE</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Wheat<br/> F5DEB3</p>
+</td>
+</tr>
+<tr>
+<td valign="top" width="15%">
+<p align="center">White<br/> FFFFFF</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Whitesmoke<br/> F5F5F5</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">Yellow<br/> FFFF00</p>
+</td>
+<td valign="top" width="15%">
+<p align="center">YellowGreen<br/> 9ACD32</p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td class="modifydate">
+		Last Updated on Thursday, 03 May 2018 08:21	</td>
+</tr>
+</table>
+        </div>
+
+        <!-- Footer back button -->
+        <div class="lesson-footer">
+            <a class="footer-back" href="../../index.html">← กลับไปหน้าหลัก</a>
+        </div>
+    </div>
+</body>
+</html>

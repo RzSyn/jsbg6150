@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse Event — ครูปู · Kru Pu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #0a0a0f;
+            color: #e2e8f0;
+            font-family: 'Sarabun', 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ---- floating orbs ---- */
+        .orb {
+            position: fixed; border-radius: 50%; filter: blur(80px);
+            pointer-events: none; z-index: 0;
+        }
+        .orb-1 { width: 400px; height: 400px; background: rgba(124,58,237,0.15); top: -100px; right: -100px; }
+        .orb-2 { width: 300px; height: 300px; background: rgba(37,99,235,0.12); bottom: 100px; left: -80px; }
+
+        /* ---- top bar ---- */
+        .topbar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(10,10,15,0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding: 0 24px;
+            display: flex; align-items: center; gap: 16px; height: 60px;
+        }
+        .topbar-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .topbar-logo {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 800; color: #fff;
+        }
+        .topbar-name { font-size: 14px; font-weight: 600; color: #f1f5f9; }
+        .topbar-sep { color: rgba(255,255,255,0.2); font-size: 18px; }
+        .topbar-lesson { font-size: 14px; color: #a78bfa; font-weight: 500;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 400px; }
+        .back-btn {
+            margin-left: auto;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 16px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 100px;
+            color: #94a3b8; font-size: 13px; text-decoration: none;
+            transition: all 0.2s ease; white-space: nowrap;
+        }
+        .back-btn:hover { background: rgba(124,58,237,0.2); border-color: rgba(124,58,237,0.4); color: #a78bfa; }
+
+        /* ---- page layout ---- */
+        .page-wrap {
+            position: relative; z-index: 1;
+            max-width: 860px; margin: 48px auto;
+            padding: 0 20px 80px;
+        }
+
+        /* ---- lesson title card ---- */
+        .lesson-header {
+            background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(37,99,235,0.1));
+            border: 1px solid rgba(124,58,237,0.25);
+            border-radius: 20px;
+            padding: 36px 40px;
+            margin-bottom: 32px;
+        }
+        .lesson-tag {
+            display: inline-block;
+            font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+            text-transform: uppercase; color: #a78bfa;
+            background: rgba(124,58,237,0.15);
+            border: 1px solid rgba(124,58,237,0.3);
+            padding: 4px 12px; border-radius: 100px;
+            margin-bottom: 14px;
+        }
+        .lesson-title {
+            font-size: 28px; font-weight: 700; color: #f1f5f9;
+            line-height: 1.3;
+        }
+
+        /* ---- content card ---- */
+        .content-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        /* ---- typography overrides for Joomla content ---- */
+        .content-card p { margin-bottom: 1.1em; color: #cbd5e1; }
+        .content-card h1, .content-card h2, .content-card h3,
+        .content-card h4, .content-card h5 {
+            color: #a78bfa; font-weight: 700;
+            margin: 1.4em 0 0.5em;
+            line-height: 1.4;
+        }
+        .content-card h1 { font-size: 22px; }
+        .content-card h2 { font-size: 20px; }
+        .content-card h3 { font-size: 18px; }
+        .content-card a { color: #60a5fa; }
+        .content-card a:hover { color: #a78bfa; }
+        .content-card img {
+            max-width: 100%; height: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin: 12px 0;
+        }
+        .content-card table {
+            width: 100%; border-collapse: collapse; margin: 16px 0;
+        }
+        .content-card td, .content-card th {
+            padding: 10px 14px;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+            background: transparent !important;
+            color: #cbd5e1 !important;
+            font-family: 'Sarabun', sans-serif !important;
+        }
+        .content-card strong { color: #f1f5f9; }
+        /* kill all Joomla inline colour / font */
+        .content-card font { color: inherit !important; font-family: inherit !important; font-size: inherit !important; }
+        .content-card span { color: inherit !important; }
+        /* hide Joomla PDF/Print/Email buttons row */
+        .content-card .buttonheading { display: none; }
+        .content-card .createdate,
+        .content-card .modifydate,
+        .content-card .small { font-size: 12px; color: #475569 !important; }
+
+        /* ---- footer ---- */
+        .lesson-footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            display: flex; justify-content: center;
+        }
+        .footer-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border-radius: 100px;
+            color: #fff; font-weight: 600; font-size: 14px; text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .footer-back:hover { opacity: 0.85; }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Top navigation bar -->
+    <header class="topbar">
+        <a class="topbar-brand" href="../../index.html">
+            <div class="topbar-logo">KP</div>
+            <span class="topbar-name">ครูปู</span>
+        </a>
+        <span class="topbar-sep">/</span>
+        <span class="topbar-lesson">Mouse Event</span>
+        <a class="back-btn" href="../../index.html">← หน้าหลัก</a>
+    </header>
+
+    <div class="page-wrap">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <div class="lesson-tag">📖 บทเรียน</div>
+            <h1 class="lesson-title">Mouse Event</h1>
+        </div>
+
+        <!-- Lesson Content -->
+        <div class="content-card">
+            <table class="contentpaneopen">
+<tr>
+<td class="contentheading" width="100%">
+					Mouse Event			</td>
+
+
+
+</tr>
+</table><table class="contentpaneopen">
+<tr>
+<td valign="top">
+<span class="small">
+			Written by Administrator		</span>
+		  
+	</td>
+</tr>
+<tr>
+<td class="createdate" valign="top">
+		Friday, 26 October 2012 03:51	</td>
+</tr>
+<tr>
+<td valign="top">
+<p>Event เป็น 1 ในชุดคำสั่ง Actionscript ของโปรแกรม Flash<br/>ซึ่ง Event นี้ใช้สำหรับรับ-ส่งคำสั่งจากเมาส์, คีย์บอร์ด ฯลฯ<br/>ซึ่งต้องใช้คำสั่ง EventListener ในการตอบรับการโต้ตอบโดยมีโค้ดดังนี้</p>
+<p><span style="background-color: #ccffcc;"><span style="color: #ff0000;">eventTarget</span>.addEventListener(<span style="0ff;">EventClass</span>.<span style="color: #00ccff;">EVENT_NAME</span>,<span style="color: #339966;"> eventListener</span>);</span></p>
+<p><span style="color: #ff0000;">eventTarget =  สิ่งที่เราจะใช้รองรับคำสั่ง เช่น ปุ่ม, รูปภาพ, ลูกบอล, ปืน ฯลฯ</span></p>
+<p><span style="0ff;">EventClass = เป็นส่วนที่ระบุชุดของการรับคำสั่ง event (รับจากไหน) เช่น MouseEvent, KeyboardEvent ฯลฯ</span></p>
+<p><span style="color: #00ccff;">EVENT_NAME = การกระทำที่เราต้องการจะให้รับ เช่น CLICK, DOUBLE_CLICK, DRAG, UP, DOWN, LEFT, RIGHT ฯลฯ</span></p>
+<p><span style="color: #339966;">eventListener = คำสั่งที่เราต้องการจะให้กระทำเมื่อรับการกระทำแล้ว ส่วนใหญ่นิยมเขียนเป็น function เช่น เพิ่มคะแนน, ไปหน้าถัดไป, เดินหน้า ฯลฯ</span></p>
+<p><span style="color: #339966;"><span style="">ตัวอย่างการใช้ตัว Listener ดูได้ดังนี้<br/></span></span></p>
+<p><span style="color: #339966;"><span style=""><span style="background-color: #ccffcc;">button.addEventListener(MouseEvent.CLICK,NextPage);</span><br/><span style="background-color: #ccffcc;">function NextPage(event:MouseEvent) </span><br/><span style="background-color: #ccffcc;">{ </span><br/><span style="background-color: #ccffcc;">gotoAndStop(2); </span><br/><span style="background-color: #ccffcc;">} </span></span></span></p>
+<p><span style="color: #339966;"><span style="">จากตัวอย่างจะเป็นการรับคำสั่งจากปุ่ม button โดยการคลิก ซึ่งเมื่อคลิกแล้วจะทำการเปลี่ยนหน้าไปเป็นหน้า 2 (เฟรมที่ 2)</span></span></p>
+<p> </p>
+<hr/>
+<p> </p>
+<p>ซึ่งในหัวข้อนี้ เราจะทำ "ปุ่มคำสั่ง" ซึ่งมีขั้นตอนดังนี้</p>
+<p>1.เปิดโปรแกรม Flach CS5&gt;Create New&gt;Actionscript 3.0<br/><br/><a class="thumbnail" href="https://web.archive.org/web/20181226230937/http://jsbg.joseph.ac.th/6150/images/stories/MouseEvent/1.jpg" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/><br/>2.สร้างเลเยอร์ใหม่ 3 ตัวคือ<br/>- Action<br/>- Button<br/>- Page<br/>โดยสร้างคีย์เฟรมโดยกด F6 ที่เฟรมที่ 2 ทั้ง 3 เลเยอร์<br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></p>
+<p>3.ที่เลเยอร์ Page พิมพ์ตัวเลข 1 และ 2 ขนาด 100pt ไว้ที่เฟรมที่ 1 และ 2 ตามลำดับ<br/><br/><a class="thumbnail" href="https://web.archive.org/web/20181226230937/http://jsbg.joseph.ac.th/6150/images/stories/MouseEvent/3-1.1.jpg" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/><a class="thumbnail" href="https://web.archive.org/web/20181226230937/http://jsbg.joseph.ac.th/6150/images/stories/MouseEvent/3-2.1.jpg" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>4.ที่เฟรมที่ 1 ของเลเยอร์ Button วาดรูปร่างมาตรฐานขึ้นมา 1 รูป (วงกลม สามเหลี่ยม สี่เหลี่ยม ฯลฯ) ไว้ใต้เลข 1 มุมขวามือ<br/><br/><a class="thumbnail" href="https://web.archive.org/web/20181226230937/http://jsbg.joseph.ac.th/6150/images/stories/MouseEvent/4.1.jpg" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>5.คลิกขวาที่รูปที่เราวาด&gt;covert to symbol..<br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>6.ตั้งชื่อว่า Shape แล้วกด OK<br/><br/><a class="thumbnail" href="https://web.archive.org/web/20181226230937/http://jsbg.joseph.ac.th/6150/images/stories/MouseEvent/6.jpg" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/><br/>7.คลิกที่รูป 1 ครั้ง ที่แท็บ properties ใส่คำว่า bt1 ลงในช่อง instant name<br/><br/><a class="thumbnail" href="https://web.archive.org/web/20181226230937/http://jsbg.joseph.ac.th/6150/images/stories/MouseEvent/7.jpg" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/><br/>8.คลิกที่เฟรมที่ 2 ของเลเยอร์ Button ลาก Symbol ชื่อ Shape ที่วาดไว้จาก Library มาวางไว้ใต้เลข 2 มุมซ้ายมือ<br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>9.คลิกที่รูปใหม่ 1 ครั้ง ที่แท็บ properties ใส่คำว่า bt2 ลงในช่อง instant name<br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>10.คลิกที่เฟรมที่ 1 ของเลเยอร์ Action แล้ว คลิกขวา&gt;action<br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>11.พิมพ์โค้ดดังนี้</p>
+<p><span style=""><a class="thumbnail" href="https://web.archive.org/web/20181226230937/http://jsbg.joseph.ac.th/6150/images/stories/MouseEvent/11_2.jpg" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a></span></p>
+<p><span style="color: #339966;"></span>12.คลิกที่เฟรมที่ 2 ของเลเยอร์ Action แล้ว คลิกซ้าย<br/><br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><br/><br/>13.พิมพ์โค้ดดังนี้</p>
+<p style="text-align: left;"><span style=""><a class="thumbnail" href="https://web.archive.org/web/20181226230937/http://jsbg.joseph.ac.th/6150/images/stories/MouseEvent/13_2.jpg" rel="lightbox[68]" style="" target="_blank" title=""><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></a><br/></span><br/>14.Ctrl+Enter ดูผล จะได้ว่าเมื่อคลิกที่รูปร่างที่เราวาดไว้ (Shape) จะเปลี่ยนหน้าที่มีตัวเลข 1 และ 2 ไปมา</p>
+<p style="text-align: left;">
+<!-- JoomlaWorks "AllVideos" Plugin (v4.1) starts here -->
+<div class="avPlayerWrapper">
+<div class="avPlayerContainer" style="width:400px;">
+<div class="avPlayerBlock" id="AVPlayerID_ae670e34_30113">
+<object data="/web/20181226230937im_/http://jsbg.joseph.ac.th/6150/images/stories/videos/banners\MouseEvent.swf" style="width:400px;height:300px;" type="application/x-shockwave-flash">
+<param name="movie" value="/6150/images/stories/videos/banners\MouseEvent.swf"/>
+<param name="quality" value="high"/>
+<param name="wmode" value="transparent"/>
+<param name="bgcolor" value="#010101"/>
+<param name="autoplay" value="false"/>
+</object>
+</div>
+</div>
+</div>
+<!-- JoomlaWorks "AllVideos" Plugin (v4.1) ends here -->
+</p>
+</td>
+</tr>
+<tr>
+<td class="modifydate">
+		Last Updated on Friday, 30 November 2012 04:33	</td>
+</tr>
+</table>
+        </div>
+
+        <!-- Footer back button -->
+        <div class="lesson-footer">
+            <a class="footer-back" href="../../index.html">← กลับไปหน้าหลัก</a>
+        </div>
+    </div>
+</body>
+</html>

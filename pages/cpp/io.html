@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>การแสดงผลและการรับข้อมูล - Kru Pu</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 40px 20px;
+            font-family: 'Inter', 'Prompt', sans-serif;
+            line-height: 1.6;
+        }
+        .lesson-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-card);
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 30px;
+            font-size: 14px;
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 100px;
+            transition: var(--transition);
+        }
+        .back-link:hover {
+            background: rgba(255,255,255,0.15);
+            color: var(--text-primary);
+        }
+        .contentpaneopen {
+            width: 100%;
+        }
+        .contentpaneopen td {
+            padding: 10px 0;
+        }
+        .contentheading {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #a78bfa;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        /* Override inline styles from old Joomla */
+        font, span, div, td, p {
+            color: inherit !important;
+            font-family: inherit !important;
+        }
+        td { background: transparent !important; border-color: rgba(255,255,255,0.1) !important; }
+    </style>
+</head>
+<body>
+    <div class="lesson-container">
+        <a href="../../index.html" class="back-link">← กลับไปหน้าหลัก (Home)</a>
+        <table class="contentpaneopen">
+<tr>
+<td class="contentheading" width="100%">
+					การแสดงผลและการรับข้อมูล 			</td>
+
+
+
+</tr>
+</table><table class="contentpaneopen">
+<tr>
+<td valign="top">
+<span class="small">
+			Written by Administrator		</span>
+		  
+	</td>
+</tr>
+<tr>
+<td class="createdate" valign="top">
+		Thursday, 04 October 2012 07:47	</td>
+</tr>
+<tr>
+<td valign="top">
+<p><span style="color: #800000;"><strong>การแสดงผลและการรับข้อมูล<br/></strong></span><span style="0ff;">• ความหมายของการแสดงผล<br/></span>การแสดงผล หมายถึง การสั่งให้คอมพิวเตอร์นำข้อมูลและผลลัพธ์ที่มีอยู่ในหน่วยความ จำไป<br/>แสดงผลออกที่อุปกรณ์แสดงผล (output device) ของคอมพิวเตอร์ การแสดงผลที่อุปกรณ์แสดงผลอาจมีเพียงอุปกรณ์เดียว หรือหลาย ๆ อุปกรณ์พร้อมกันก็ได้ เช่น แสดงผลที่จอภาพ เครื่องพิมพ์(Printer)<br/>ลำโพง แผ่นดิสก์ เป็นต้น<br/><span style="0ff;">• การแสดงผลทางจอภาพด้วย cout<br/></span>จากรูปแบบโครงสร้างของโปรแกรม C++ ในบทที่ 1 จะเห็นตัวอย่างการใช้ประโยคคำสั่ง cout (อ่านว่า c - out ซีเอาต์ ย่อมาจาก character out) หมายถึง การแสดงผลในลักษณะอักษรหรือข้อความที่อยู่ในเครื่องหมาย "…… " หรือค่าของตัวแปร(variable)ออกทางจอภาพ<br/>cout เป็นออบเจ็กต์(object) อยู่ในไฟล์ iostream.h ซึ่ง cout จะเป็น object ที่ทำหน้าที่ดำเนิน<br/>การเกี่ยวกับกระแสข้อมูล(Stream) ของภาษา C++ ออกไปแสดงผลสู่อุปกรณ์ต่าง ๆ<br/>&lt;&lt; เป็น operator หรือตัวดำเนินการ มีชื่อว่า put to หรือส่งไปที่ หรือเรียกว่า insertion<br/>หมายถึง การแสดงข้อความ เครื่องหมาย &lt;&lt; จะทำหน้าที่นำค่าที่อยู่ทางขวาของเครื่องหมายซึ่งอาจจะ<br/>เป็นค่าคงที่ ข้อความหรือ string ที่อยู่ในเครื่องหมาย "……" หรือค่าตัวแปร(variable) ก็ได้ ส่งให้แก่<br/>Object ที่อยู่ทางซ้ายของเครื่องหมาย<br/>รูปแบบการแสดงผลข้อความทางจอภาพ โดยใช้ cout &lt;&lt; มีดังนี้<br/>cout &lt;&lt; " ข้อความ " &lt;&lt; "ข้อความ " &lt;&lt; ตัวแปร;<br/>cout &lt;&lt; ตัวแปร&lt;&lt;"ข้อความ"&lt;&lt;ตัวแปร&lt;&lt;…;<br/><br/><span style="0ff;">ตัวอย่างโปรแกรม</span> cout_exp.cpp แสดงการใช้ cout &lt;&lt; แสดงข้อความออกทางจอภาพ<br/>/* Program : cout_exp.cpp<br/>Process : display cout object in iostream.h */<br/>#include &lt;iostream&gt;<br/>int main()<br/>using namespace std;<br/>{<br/>cout &lt;&lt; "This is Turbo C++ Program ";<br/>cout&lt;&lt; "C++ is high language";<br/>return 0;<br/>}<br/>จากตัวอย่างโปรแกรมนี้ cout จะทำหน้าที่ส่งกระแสข้อมูลข้อความ This is Turbo C++ Program C++ is high language ไปแสดงที่จอภาพ ณ ตำแหน่งปัจจุบันที่ cursor ชี้อยู่<br/><br/><span style="0ff;">โปรแกรม cout_ex2.cpp</span> แสดงข้อความต่อกันโดยใช้ &lt;&lt; ออกทางจอภาพ<br/>/* Program : cout_ex2.cpp<br/>Process : display cout object in iostream.h<br/>*/<br/>#include &lt;iostream&gt;<br/>int main()<br/>using namespace std;<br/>{<br/>cout&lt;&lt; "This is Turbo C++ Program."&lt;&lt;" "&lt;&lt;" It is very easy.";<br/>cout&lt;&lt; "I love C++."&lt;&lt;" "&lt;&lt;"It's high level language.";<br/>return 0;<br/>}<br/>จากโปรแกรม cout_ex2.cpp จะแสดงข้อความต่อไปนี้บนจอภาพ<br/>This is Turbo C++ Program. It is very easy. I love C++. It's high level language.</p>
+<p align="right"><a href="https://web.archive.org/web/20181206052319/http://web.sansai.ac.th/c++/ex5.html#top">Go to Top</a></p>
+<p><strong><span style="0ff;">ตำแหน่งแสดงผลที่จอภาพด้วย endl</span></strong><a name="endl"></a><br/>การใช้ endl เป็นโอเปอเรเตอร์ประเภทตัวผสม (manipulator) ทำหน้าที่เลื่อนเคอร์เซอร์ เพื่อขึ้นบรรทัดใหม่และการแสดงผลข้อความที่ตามมาจะขึ้นบรรทัดใหม่ด้วย ตัวอย่างโปรแกรม endl_exp.cpp แสดงข้อความ และกํ าหนดให้แสดงข้อความขึ้น บรรทัดใหม่ด้วย manipulator คือ endl<br/>/* Program : endl_exp.cpp<br/>Process : display cout object in iostream.h<br/>*/<br/>#include &lt;iostream&gt;<br/>#include &lt;conio.h&gt;<br/>int main()<br/>using namespace std;<br/>{<br/> clrscr(); //clear screen standard function from conio.h<br/>cout &lt;&lt; "This is Turbo C++ Program"&lt;&lt;endl;<br/>cout &lt;&lt; "It is very easy."&lt;&lt;endl;<br/>cout &lt;&lt;endl&lt;&lt;endl; // space 2 line<br/>cout &lt;&lt; "I like C++ Program"&lt;&lt;endl&lt;&lt;endl;<br/>cout &lt;&lt; "Press any key to continue..."&lt;&lt;endl;<br/>getch(); //get character standard function from conio.h<br/>return 0;<br/>}<br/><a href="https://web.archive.org/web/20181206052319/http://web.sansai.ac.th/c++/ex5.html#top">Go to Top</a></p>
+<p><strong><span style="0ff;">การแสดงผลการคำนวณทางคณิตศาสตร์</span></strong><a name="math"></a><br/><span style="0ff;">ตัวอย่างโปรแกรม cout_mat.cpp</span> แสดงการใช้ cout เพื่อแสดงผลของการคำนวณทาง<br/>คณิตศาสตร์<br/>/* Program : cout_mat.cpp<br/>Process : Display mathmetic calculate result*/<br/>#include &lt;iostream&gt;<br/>#include &lt;conio.h&gt;<br/>int main()<br/>using namespace std;<br/>{<br/> int number1,number2;<br/>float x,y,z;<br/>// set value of variable<br/>number1=20;<br/>number2=30;<br/>x=25.25; y=30.05; z=10.75;<br/>// display calculation result<br/>clrscr();<br/>cout&lt;&lt; "Program Display Mathmetic calculation"&lt;&lt;endl;<br/>cout&lt;&lt; "number1 = " &lt;&lt; number1 &lt;&lt;endl;<br/>cout&lt;&lt; "number2 = " &lt;&lt; number2 &lt;&lt;endl;<br/>cout&lt;&lt; "number1 + number2 = "&lt;&lt;number1+number2 &lt;&lt;endl;<br/>cout&lt;&lt; "number1 - number2 = "&lt;&lt;number1-number2 &lt;&lt;endl;<br/>cout&lt;&lt; "x+y+z = "&lt;&lt; x+y+z &lt;&lt; endl;<br/>cout&lt;&lt; "x*y*z = " &lt;&lt; x*y*z &lt;&lt;endl;<br/>cout&lt;&lt; "50*25*12.5 = " &lt;&lt; 50*25*12.5 &lt;&lt; endl;<br/>getch();<br/>return 0;<br/>}<br/><br/><span style="0ff;">ตัวอย่างโปรแกรม set_dec.cpp การใช้ manipulator ที่ชื่อ setprecision(n) ร่วมกับ cout&lt;&lt;<br/>เพื่อกําหนดความละเอียดของตำแหน่งทศนิยมของจำนวนจริง โดยที่ n คือจำนวน<br/>ตำแหน่งทศนิยม<br/></span>/*Program : set_dec.cpp<br/>process : set decimal precision of float number<br/>*/<br/>#include &lt;iostream&gt;<br/>#include &lt;iomanip.h&gt;<br/>#include &lt;conio.h&gt;<br/>int main()<br/>using namespace std;<br/>{<br/>float A=125.25125;<br/>float B=10.7525;<br/>float C=212.15;<br/>clrscr(); //function in conio.h for clear screen<br/>cout&lt;&lt;"Display set precision of float number ...."&lt;&lt;endl;<br/>cout&lt;&lt;"A+B = "&lt;&lt;setprecision(10)&lt;&lt;A+B&lt;&lt;endl;<br/>cout&lt;&lt;"A*B*C = "&lt;&lt;setprecision(15)&lt;&lt;A*B*C&lt;&lt;endl;<br/>cout&lt;&lt;"A*B = "&lt;&lt;setprecision(5)&lt;&lt;A*B&lt;&lt;endl;<br/>cout&lt;&lt;"A+B+C = "&lt;&lt;setprecision(3)&lt;&lt;A+B+C&lt;&lt;endl;<br/>cout&lt;&lt;"A+B+C = "&lt;&lt;setprecision(2)&lt;&lt;A+B+C&lt;&lt;endl;<br/>cout&lt;&lt;"A/B = "&lt;&lt;setprecision(1)&lt;&lt;A/B&lt;&lt;endl;<br/>getch();<br/>return 0;<br/>}</p>
+<p align="right"><a href="https://web.archive.org/web/20181206052319/http://web.sansai.ac.th/c++/ex5.html#top">Go to Top</a></p>
+<p><strong><span style="0ff;">การคำนวณโดยใช้ฟังก์ชันทางคณิตศาสตร์</span></strong><a name="CalByFunction"></a><br/>การคำนวณค่าฟังก์ชันทางคณิตศาสตร์ เช่น ค่ายกกํ าลัง ค่ารากที่สอง ค่าสัมบูรณ์ จะต้องใช้ ฟังก์ชันมาตรฐาน (standard function) ทางด้านคณิตศาสตร์ ที่ C++ จัดเตรียมไว้ให้ใน โดยจัดเก็บคลังคำสั่งไว้ในไฟล์ Math.h ดังนั้นในโปรแกรมที่ต้องการใช้ฟังก์ชันทางคณิตศาสตร์จะต้อง มีการ include ไฟล์ Math.h เป็น preprocessor directive ด้วย (วิธีการตรวจสอบว่ามีฟังก์ชันใดบ้างใน ไฟล์ Math.h ให้ใช้คำสั่ง Help , Index แล้วพิมพ์ คำว่า Math.h เมื่อพบคำว่า Math.h แล้วให้กดแป้น Enter จะแสดงให้เห็นชื่อฟังก์ชันต่าง ๆ ทางด้านคณิตศาสตร์)<br/><br/><span style="0ff;">ตัวอย่างโปรแกรม Func_Mat.cpp</span> แสดงการหาค่าทางคณิตศาสตร์โดยใช้ฟังก์ชัน pow() และฟังก์ชัน sqrt() เพื่อหาค่าเลขยกกํ าลังและรากที่สอง<br/>/*Program : Func_Mat.Cpp<br/>Process : Display using mathmetic function<br/>*/<br/>#include &lt;iostream&gt;<br/>#include &lt;math.h&gt;<br/>#include &lt;conio.h&gt;<br/>#include &lt;iomanip.h&gt;<br/>int main()<br/>using namespace std;<br/>{<br/>double x = 9.0, y = 2.0;<br/>clrscr();<br/>cout&lt;&lt;"Display using mathmetic functions ...\a"&lt;&lt;endl&lt;&lt;endl;<br/>cout&lt;&lt;x&lt;&lt;" power by "&lt;&lt;y&lt;&lt;" = "&lt;&lt; pow(x, y)&lt;&lt;endl;<br/>cout&lt;&lt;" SquareRoot "&lt;&lt;x&lt;&lt;" = "&lt;&lt; sqrt(x)&lt;&lt;endl;<br/>cout&lt;&lt;"(x power y)*(sqrt(y)) = "&lt;&lt;setprecision(3)&lt;&lt;pow(x,y)*(sqrt(y));<br/>cout&lt;&lt;endl&lt;&lt;endl&lt;&lt;"Press any key to exit...";<br/>getch(); <br/>return 0;<br/>}</p>
+<p align="right"><a href="https://web.archive.org/web/20181206052319/http://web.sansai.ac.th/c++/ex5.html#top">Go to Top</a></p>
+<p><strong><span style="0ff;">การแสดงผลด้วยการใช้ escape sequence</span></strong><a name="escape"></a><br/>escape sequence เป็นรหัสอักขระแบบคอนสแตนต์(constant) ชนิดอักษร(character) ซึ่ง ประกอบด้วยเครื่องหมาย \ (backslash) และตัวอักษร อยู่ภายในเครื่องหมาย ' ' เช่น '\n' '\t' ทำหน้าที่ จัดรูปแบบการแสดงผลร่วมกับ cout เหมือนกับ endl รายละเอียดดังตารางต่อไปนี้<br/>ตาราง แสดง escape sequence และความหมาย<br/><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span> <br/><span style="0ff;">ตัวอย่างโปรแกรม</span> escape.cpp แสดงการใช้เครื่องหมาย escape sequence ร่วมกับ cout<br/>สำหรับการแสดงผล<br/>/*Program : escape.cpp<br/>Process : display with escape sequence<br/>*/<br/>#include &lt;iostream&gt;<br/>#include &lt;conio.h&gt;<br/>int main()<br/>using namespace std;<br/>{ clrscr(); //clear screen<br/>cout&lt;&lt; "Hello Program C++" &lt;&lt; '\n'; //new line<br/>cout&lt;&lt; "\t\tC++ is very interest language \n"; // 2 tab and newline<br/>cout&lt;&lt; "\tC++ is OOP Language\b \n"; //tab, backspace and new line<br/>getch(); //wait for press any key<br/>return 0;<br/>}</p>
+<p align="right"><a href="https://web.archive.org/web/20181206052319/http://web.sansai.ac.th/c++/ex5.html#top">Go to Top</a></p>
+<p><strong><span style="0ff;">การรับข้อมูลจากคีบอร์ดด้วย cin</span></strong><a name="cin"></a><br/>ในการเขียนโปรแกรมเพื่อการประมวล มีความจำเป็นอย่างยิ่งที่โปรแกรมด้วยทั่วไป จะต้องมีการรับข้อมูลจากผู้ใช้ (user) ผ่านทางคีย์บอร์ดหรือแป้นพิมพ์ เพื่อความยืดหยุ่นในการใช้งาน โปรแกรม ใน C++ สามารถใช้ออปเจ็กต์ cin ที่อยู่ในไฟล์ iostream.h เพื่อรับข้อมูลจากคีย์บอร์ดและ อุปกรณ์อื่น ๆ ได้ มีรูปแบบดังนี้<br/>cin &gt;&gt; ชื่อตัวแปร;<br/>cin&gt;&gt;ชื่อตัวแปร&gt;&gt;ชื่อตัวแปร&gt;&gt;ชื่อตัวแปร&gt;&gt;…;<br/>โดยที่ cin อ่านว่า ซีอิน ย่อมาจาก character in ซึ่งหมายถึงการรับข้อมูลในลักษณะ<br/>ของอักษร cin เป็นออปเจ็กต์ที่สร้างอยู่ในไฟล์ iostream.h<br/>&gt;&gt; เป็นโอเปเรเตอร์ ซึ่งมีชื่อว่า เอ๊กซ์แทร็กชัน (extraction - รับเข้ามา) หรือ get from จะทำ<br/>หน้าที่รับค่าที่อยู่ทางซ้ายของเครื่องหมายส่งให้แก่ตัวแปรที่อยู่ทางขวาของ เครื่องหมาย(ถ้าไม่ระบุอุปกรณ์หมายถึงรับข้อมูลเข้าทางคีย์บอร์ด)<br/><span style="0ff;">ตัวอย่างโปรแกรม cin_exp.cpp</span> แสดงการรับ ค่าจำนวนตัวเลขและตัวอักษรทางแป้นพิมพ์<br/>เพื่อเก็บไว้ในตัวแปร โดยใช้ cin&gt;&gt;<br/>/* Program : cin_exp.cpp<br/>Process : input number and character to variable, and display value*/<br/>#include &lt;iostream&gt;<br/>#include &lt;conio.h&gt;<br/>int main()<br/>using namespace std;<br/>{ int number1,number2; //declared integer variable<br/>char ch; //declared character variable<br/>//start statement<br/>clrscr();<br/>cout&lt;&lt; " Please Enter number and character : \n";<br/>cout&lt;&lt; " Enter number1 : ";<br/>cin&gt;&gt;number1; //enter integer from keyboard<br/>cout&lt;&lt; "\nEnter number 2 : ";<br/>cin&gt;&gt;number2; //enter integer from keyboard<br/>cout&lt;&lt; "\nEnter 1 character : ";<br/>cin&gt;&gt;ch; //enter 1 character from keyboard<br/>cout&lt;&lt; "\n\nPress any key to display...";<br/>getch(); //wait press any key<br/>clrscr();<br/>// process display value from variable<br/>cout&lt;&lt; "You enter number and character : \n\a";<br/>cout&lt;&lt; "Value of number1 : " &lt;&lt;number1;<br/>cout&lt;&lt; "\nValue of number 2 : " &lt;&lt;number2;<br/>cout&lt;&lt; "\nValue of character : " &lt;&lt;ch;<br/>cout&lt;&lt; "\n\nPress any key to exit...";<br/>getch(); //wait press any key<br/>return 0;<br/>}<br/><br/><span style="0ff;">ตัวอย่างโปรแกรม area_cir.cpp</span> แสดงการคำนวณพื้นที่วงกลมและแสดงผลลัพธ์<br/>ออกมาทางจอภาพ โดยรับค่ารัศมีของวงกลมจากคีย์บอร์ดกํ าหนดให้มีตัวแปรประเภท<br/>float และมี constant ในโปรแกรมด้วย<br/>/*Program : area_cir.cpp<br/>Process : calculate circle area by input radius<br/>*/<br/>#include &lt;iostream&gt;<br/>#include &lt;conio.h&gt;<br/>int main()<br/>using namespace std;<br/>{ float rad; //declared real variable<br/>const float PI = 3.14159; // defined constant PI<br/>//start statement<br/>clrscr();<br/>cout&lt;&lt; "Please enter radius of circle : ";<br/>cin&gt;&gt;rad;<br/>float area = PI*rad*rad; //declared variable at position that want to use<br/>cout&lt;&lt; "\n\nRadius of circle = "&lt;&lt;rad;<br/>cout&lt;&lt; "\n\nArea of circles = \a\n"&lt;&lt;area;<br/>getch();<br/>return 0;<br/>}<br/><span style="color: #800000;">วิธีการกําหนดให้โปรแกรมรับข้อมูลหลาย ๆ ตัวแปร ต่อเนื่องกันมีวิธีการเขียนประโยค ดังนี้<br/></span>cin &gt;&gt; number1 &gt;&gt; number2 &gt;&gt; number3;<br/>วิธีป้อนข้อมูลเมื่อ run โปรแกรม มี 2 วิธี คือ<br/>- กรอกเลข 3 จำนวน แต่ละจำนวนเว้นวรรค แล้ว Enter ที่จำนวนสุดท้าย เช่น<br/>50 30 40 &lt;Enter&gt; หรือ<br/>- กรอกเลขแต่ละจำนวน แล้วกดแป้น Enter ตาม เช่น<br/>50 &lt;Enter&gt;<br/>30 &lt;Enter&gt;<br/>40 &lt;Enter&gt;<br/><br/><span style="0ff;">ตัวอย่างโปรแกรม cin_cout.cpp</span> แสดงการกรอกข้อมูลตัวเลข 3 จำนวน ทางแป้นพิมพ์<br/>/* Program : cin_cont.cpp<br/>Process : input 3 number and display value*/<br/>#include &lt;iostream&gt;<br/>#include &lt;conio.h&gt;<br/>int main()<br/>using namespace std;<br/>{ int number1,number2,number3; //declared 3 integer variable<br/>//start statement<br/>clrscr();<br/>cout&lt;&lt; "Please enter 3 integer number : \n";<br/>cin&gt;&gt;number1&gt;&gt;number2&gt;&gt;number3; //enter 3 amount integer from keyboard<br/>cout&lt;&lt; "\nPress any key to display...";<br/>getch(); //wait press any key<br/>clrscr();<br/>// process display value from variable<br/>cout&lt;&lt; "You enter 3 number : \n\a";<br/>cout&lt;&lt; "Value of number1 : " &lt;&lt;number1;<br/>cout&lt;&lt; "\nValue of number 2 : " &lt;&lt;number2;<br/>cout&lt;&lt; "\nValue of number 3 : " &lt;&lt;number3;<br/>cout&lt;&lt; "\n\nPress any key to exit...";<br/>getch(); //wait press any key<br/>return 0;<br/>}</p>
+</td>
+</tr>
+</table>
+    </div>
+</body>
+</html>

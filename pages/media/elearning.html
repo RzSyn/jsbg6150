@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สื่อ E-Learning — ครูปู · Kru Pu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #0a0a0f;
+            color: #e2e8f0;
+            font-family: 'Sarabun', 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ---- floating orbs ---- */
+        .orb {
+            position: fixed; border-radius: 50%; filter: blur(80px);
+            pointer-events: none; z-index: 0;
+        }
+        .orb-1 { width: 400px; height: 400px; background: rgba(124,58,237,0.15); top: -100px; right: -100px; }
+        .orb-2 { width: 300px; height: 300px; background: rgba(37,99,235,0.12); bottom: 100px; left: -80px; }
+
+        /* ---- top bar ---- */
+        .topbar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(10,10,15,0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding: 0 24px;
+            display: flex; align-items: center; gap: 16px; height: 60px;
+        }
+        .topbar-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .topbar-logo {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 800; color: #fff;
+        }
+        .topbar-name { font-size: 14px; font-weight: 600; color: #f1f5f9; }
+        .topbar-sep { color: rgba(255,255,255,0.2); font-size: 18px; }
+        .topbar-lesson { font-size: 14px; color: #a78bfa; font-weight: 500;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 400px; }
+        .back-btn {
+            margin-left: auto;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 16px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 100px;
+            color: #94a3b8; font-size: 13px; text-decoration: none;
+            transition: all 0.2s ease; white-space: nowrap;
+        }
+        .back-btn:hover { background: rgba(124,58,237,0.2); border-color: rgba(124,58,237,0.4); color: #a78bfa; }
+
+        /* ---- page layout ---- */
+        .page-wrap {
+            position: relative; z-index: 1;
+            max-width: 860px; margin: 48px auto;
+            padding: 0 20px 80px;
+        }
+
+        /* ---- lesson title card ---- */
+        .lesson-header {
+            background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(37,99,235,0.1));
+            border: 1px solid rgba(124,58,237,0.25);
+            border-radius: 20px;
+            padding: 36px 40px;
+            margin-bottom: 32px;
+        }
+        .lesson-tag {
+            display: inline-block;
+            font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+            text-transform: uppercase; color: #a78bfa;
+            background: rgba(124,58,237,0.15);
+            border: 1px solid rgba(124,58,237,0.3);
+            padding: 4px 12px; border-radius: 100px;
+            margin-bottom: 14px;
+        }
+        .lesson-title {
+            font-size: 28px; font-weight: 700; color: #f1f5f9;
+            line-height: 1.3;
+        }
+
+        /* ---- content card ---- */
+        .content-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        /* ---- typography overrides for Joomla content ---- */
+        .content-card p { margin-bottom: 1.1em; color: #cbd5e1; }
+        .content-card h1, .content-card h2, .content-card h3,
+        .content-card h4, .content-card h5 {
+            color: #a78bfa; font-weight: 700;
+            margin: 1.4em 0 0.5em;
+            line-height: 1.4;
+        }
+        .content-card h1 { font-size: 22px; }
+        .content-card h2 { font-size: 20px; }
+        .content-card h3 { font-size: 18px; }
+        .content-card a { color: #60a5fa; }
+        .content-card a:hover { color: #a78bfa; }
+        .content-card img {
+            max-width: 100%; height: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin: 12px 0;
+        }
+        .content-card table {
+            width: 100%; border-collapse: collapse; margin: 16px 0;
+        }
+        .content-card td, .content-card th {
+            padding: 10px 14px;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+            background: transparent !important;
+            color: #cbd5e1 !important;
+            font-family: 'Sarabun', sans-serif !important;
+        }
+        .content-card strong { color: #f1f5f9; }
+        /* kill all Joomla inline colour / font */
+        .content-card font { color: inherit !important; font-family: inherit !important; font-size: inherit !important; }
+        .content-card span { color: inherit !important; }
+        /* hide Joomla PDF/Print/Email buttons row */
+        .content-card .buttonheading { display: none; }
+        .content-card .createdate,
+        .content-card .modifydate,
+        .content-card .small { font-size: 12px; color: #475569 !important; }
+
+        /* ---- footer ---- */
+        .lesson-footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            display: flex; justify-content: center;
+        }
+        .footer-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border-radius: 100px;
+            color: #fff; font-weight: 600; font-size: 14px; text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .footer-back:hover { opacity: 0.85; }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Top navigation bar -->
+    <header class="topbar">
+        <a class="topbar-brand" href="../../index.html">
+            <div class="topbar-logo">KP</div>
+            <span class="topbar-name">ครูปู</span>
+        </a>
+        <span class="topbar-sep">/</span>
+        <span class="topbar-lesson">สื่อ E-Learning</span>
+        <a class="back-btn" href="../../index.html">← หน้าหลัก</a>
+    </header>
+
+    <div class="page-wrap">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <div class="lesson-tag">📖 บทเรียน</div>
+            <h1 class="lesson-title">สื่อ E-Learning <span style="color:#ef4444; font-size:18px;"></span></h1>
+        </div>
+
+        <!-- Lesson Content -->
+        <div class="content-card">
+            <table class="contentpaneopen">
+<tr>
+<td class="contentheading" width="100%">
+					e-learning			</td>
+
+
+
+</tr>
+</table><table class="contentpaneopen">
+<tr>
+<td valign="top">
+<span class="small">
+			Written by Administrator		</span>
+		  
+	</td>
+</tr>
+<tr>
+<td class="createdate" valign="top">
+		Thursday, 21 September 2017 10:10	</td>
+</tr>
+<tr>
+<td valign="top">
+<p><a href="https://web.archive.org/web/20181225131226/http://110.164.192.5/learnpu/" target="_blank">บทเรียน e-learning เรื่อง การเขียนโปรแกรมคอมพิวเตอร์ ภาษา C++ ระดับชั้นมัธยมศึกษาปีที่5 </a></p>
+<p><a href="https://web.archive.org/web/20181225131226/http://110.164.192.5/learnpu/pluginfile.php/624/mod_resource/content/1/Student%20Guide.pdf" target="_blank" title="คู่มือนักเรียน">คู่มือนักเรียน</a></p>
+<div id="_mcePaste" style="position: absolute; left: -10000px; top: 0px; width: 1px; height: 1px; overflow: hidden;"><!--[if !mso]> <mce:style><!  v\:* {behavior:url(#default#VML);} o\:* {behavior:url(#default#VML);} w\:* {behavior:url(#default#VML);} .shape {behavior:url(#default#VML);} --> <!--[endif] -->
+<p class="MsoTitle"><span style='font-family:"TH SarabunPSK","sans-serif"'>Student Guide</span></p>
+<div style="mso-element:para-border-div;border:solid #946204 1.0pt;mso-border-themecolor: accent4;mso-border-themeshade:128;mso-border-alt:solid #946204 .5pt;mso-border-themecolor: accent4;mso-border-themeshade:128;padding:5.0pt 4.0pt 5.0pt 4.0pt;background: #946204;mso-background-themecolor:accent4;mso-background-themeshade:128; margin-left:252.0pt;margin-right:90.0pt">
+<p class="ContactHeading" style="margin-top:0cm;margin-right:0cm;margin-bottom: 24.0pt;margin-left:0cm;background:#946204;mso-background-themecolor:accent4; mso-background-themeshade:128"><span style='font-size:24.0pt;line-height:125%; font-family:"TH SarabunPSK","sans-serif"'>By</span></p>
+</div>
+<p class="ContactInfo"><span style='font-size:26.0pt;line-height:125%;font-family: "TH SarabunPSK","sans-serif"'>Warayuphat<span style="mso-spacerun:yes"> </span>Panumphan</span></p>
+<p class="ContactInfo"><span style='font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<div style="mso-element:para-border-div;border:solid #B53D68 1.0pt;mso-border-themecolor: accent1;mso-border-alt:solid #B53D68 .25pt;mso-border-themecolor:accent1; padding:4.0pt 4.0pt 4.0pt 4.0pt;background:#B53D68;mso-background-themecolor: accent1">
+<h1><span lang="TH" style='font-size:18.0pt;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>การสมัครสมาชิกใหม่ และการเข้าสู่ระบบ</span><span style='font-size:18.0pt;font-family:"TH SarabunPSK","sans-serif"'> </span></h1>
+</div>
+<p class="MsoNormal" style="text-indent:36.0pt"><span lang="TH" style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>นักเรียนในระดับชั้นมัธยมศึกษาปีที่ </span><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'>5 </span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>ห้อง </span><span style='font-size:18.0pt;line-height: 110%;font-family:"TH SarabunPSK","sans-serif"'>1,2,3,4,5,6,7</span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>และ </span><span style='font-size:18.0pt;line-height: 110%;font-family:"TH SarabunPSK","sans-serif"'>8 </span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>ครูผู้สอน ได้ทำการ สมัครสมาชิกในระบบให้นักเรียนเรียบร้อยแล้ว ให้นักเรียนกรอกชื่อผู้ใช้(</span><span style='font-size:18.0pt;line-height: 110%;font-family:"TH SarabunPSK","sans-serif"'>username) </span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>และรหัสผ่าน(</span><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'>password) </span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>ตอนเข้าใช้งานดังนี้</span><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style="mso-ignore: vglayout; position: absolute; z-index: 251658195; left: 0px; margin-left: 145px; margin-top: 8px; width: 323px; height: 211px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p align="center" class="MsoNormal" style="text-align:center;text-indent:36.0pt"><span style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt;tab-stops:312.2pt"><span style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"'><span style="mso-tab-count:1"> </span></span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span lang="TH" style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>นักเรียนเข้าเว็บไซต์ ผ่าน<span style="mso-spacerun:yes"> </span></span><span style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"'>http://110.164.192.5/learnpu/ </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>จากนั้นคลิกเข้าสู่ระบบดังรูป</span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style="mso-ignore:vglayout"> </span></p>
+<table align="left" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td height="32" width="0"><br/></td>
+<td width="95"><br/></td>
+<td width="412"><br/></td>
+<td width="50"><br/></td>
+</tr>
+<tr>
+<td height="275"><br/></td>
+<td align="left" colspan="3" valign="top"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></td>
+</tr>
+<tr>
+<td height="298"><br/></td>
+</tr>
+<tr>
+<td height="192"><br/></td>
+<td><br/></td>
+<td align="left" valign="top"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></td>
+</tr>
+</tbody>
+</table>
+<span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif"'> </span>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<br style="mso-ignore:vglayout"/>
+<p class="MsoNormal" style="text-indent:36.0pt"><span lang="TH" style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>จะได้หน้าจอใหม่ดังรูปด้านล่าง</span><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal"><span style="mso-ignore:vglayout"> </span></p>
+<table align="left" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td height="8" width="113"><br/></td>
+</tr>
+<tr>
+<td><br/></td>
+<td><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></td>
+</tr>
+</tbody>
+</table>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<br style="mso-ignore:vglayout"/>
+<p class="MsoNormal" style="text-indent:36.0pt"><span lang="TH" style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>กรอกชื่อผู้ใช้ และรหัสผ่าน ตามที่ได้แจ้งไว้ข้างต้น เช่น นักเรียนอยู่ ม.</span><span style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"'>5/3</span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> เลขที่ </span><span style='font-size:18.0pt;line-height: 110%;font-family:"TH SarabunPSK","sans-serif"'>1</span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span lang="TH" style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>ชื่อผู้ใช้ <span style="mso-tab-count:2"> </span></span><span style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"'>5301</span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span lang="TH" style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>รหัสผ่าน<span style="mso-spacerun:yes"> </span><span style="mso-tab-count: 1"> </span></span><span style='font-size:18.0pt;line-height:110%; font-family:"TH SarabunPSK","sans-serif"'>Js@00000</span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span lang="TH" style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>จากนั้น กด เข้าสู่ระบบ<span style="mso-spacerun:yes"> </span>จะพบหน้าจอดังรูป</span><span style='font-size:18.0pt;line-height:110%; font-family:"TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span><span style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt;tab-stops:323.05pt"><span style="mso-ignore: vglayout; position: absolute; z-index: 251697107; left: 0px; margin-left: 4px; margin-top: 11px; width: 609px; height: 456px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'><span style="mso-tab-count:1"> </span></span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style="mso-ignore:vglayout"> </span></p>
+<table align="left" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td height="3" width="127"><br/></td>
+</tr>
+<tr>
+<td><br/></td>
+<td><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></td>
+</tr>
+</tbody>
+</table>
+<span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif"'> </span> <br style="mso-ignore:vglayout"/>
+<p class="MsoNormal" style="text-indent:36.0pt;tab-stops:217.9pt"><span style="mso-ignore: vglayout; position: absolute; z-index: 251671552; left: 0px; margin-left: 57px; margin-top: 4px; width: 83px; height: 24px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'><span style="mso-tab-count:1"> </span></span></p>
+<p class="MsoNormal" style="text-indent:36.0pt;tab-stops:304.3pt"><span style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"'><span style="mso-tab-count:1"> </span></span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt;tab-stops:182.5pt center 249.75pt"><span style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"'><span style="mso-tab-count:2"> </span></span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span lang="TH" style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>นักเรียนสามารถคลิกเลือกลูกศรลงมา เพื่อเปลี่ยนเมนู เป็นภาษาไทย </span><span style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<div style="mso-element:para-border-div;border:solid #B53D68 1.0pt;mso-border-themecolor: accent1;mso-border-alt:solid #B53D68 .25pt;mso-border-themecolor:accent1; padding:4.0pt 4.0pt 4.0pt 4.0pt;background:#B53D68;mso-background-themecolor: accent1">
+<h1><span lang="TH" style='font-size:18.0pt;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>การใช้งานระบบ</span><span style='font-size:18.0pt; font-family:"TH SarabunPSK","sans-serif"'> </span></h1>
+</div>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style="mso-ignore:vglayout"> </span></p>
+<table align="left" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td height="20" width="41"><br/></td>
+<td width="59"><br/></td>
+<td width="286"><br/></td>
+<td width="237"><br/></td>
+</tr>
+<tr>
+<td height="111"><br/></td>
+<td><br/></td>
+<td align="left" valign="top"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></td>
+</tr>
+<tr>
+<td height="103"><br/></td>
+</tr>
+<tr>
+<td height="415"><br/></td>
+<td align="left" colspan="3" valign="top"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></td>
+</tr>
+</tbody>
+</table>
+<span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<br style="mso-ignore:vglayout"/>
+<p class="MsoNormal" style="text-indent:36.0pt"><span lang="TH" style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>- นักเรียนสามารถเลือกเรียนรายวิชาที่มีอยู่ โดยการคลิกเม้าส์ตามหัวข้อที่ต้องการ </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style="mso-ignore:vglayout"> </span></p>
+<table align="left" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td height="18" width="22"><br/></td>
+</tr>
+<tr>
+<td><br/></td>
+<td><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></td>
+</tr>
+</tbody>
+</table>
+<span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<br style="mso-ignore:vglayout"/>
+<p class="MsoNormal" style="text-indent:36.0pt"><span lang="TH" style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>- นักเรียนสามารถเลือกดูรายวิชาที่มี โดยการคลิกเม้าส์ หัวข้อ “วิชาเรียนของฉัน”</span></p>
+<p class="MsoNormal" style="text-indent:36.0pt;tab-stops:359.5pt"><span style="mso-ignore: vglayout; position: absolute; z-index: 251703296; left: 0px; margin-left: 182px; margin-top: 189px; width: 351px; height: 76px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span><span style="mso-ignore: vglayout; position: absolute; z-index: 251705344; left: 0px; margin-left: 63px; margin-top: 139px; width: 124px; height: 146px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span><span style="mso-fareast-language: EN-US;mso-bidi-language:TH;mso-no-proof:yes"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span><span lang="TH" style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'><span style="mso-tab-count:1"> </span></span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span lang="TH" style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>- นักเรียนสามารถ คลิก เพื่อเลือกเรียนวิชาที่ต้องการได้</span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style="mso-ignore:vglayout;position:relative;z-index:251707392"><span style="left: 33px; position: absolute; top: -21px; width: 586px; height: 343px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></span><span style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<br style="mso-ignore:vglayout"/>
+<p class="MsoNormal" style="text-indent:36.0pt"><span lang="TH" style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>เมนูด้านขวาในหัวข้อ “หน้าหลัก” นักเรียนสามารถคลิกเลือกใช้งานดังนี้</span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span lang="TH" style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>- โหลดโปรแกรม </span><span style='font-size:18.0pt;line-height:110%; font-family:"TH SarabunPSK","sans-serif";mso-bidi-language:TH'>Code::Blocks</span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>-<span lang="TH"> โหลดคู่มือนักเรียน</span></span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>-<span lang="TH"> หัวข้อ </span>Link to <span lang="TH">คลิกเพื่อเปิดเว็บไซต์ที่เกี่ยวข้องกับการเรียนการสอน</span></span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span lang="TH" style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<div style="mso-element:para-border-div;border:solid #B53D68 1.0pt;mso-border-themecolor: accent1;mso-border-alt:solid #B53D68 .25pt;mso-border-themecolor:accent1; padding:4.0pt 4.0pt 4.0pt 4.0pt;background:#B53D68;mso-background-themecolor: accent1">
+<h1><span lang="TH" style='font-size:18.0pt;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>การทำกิจกรรม </span></h1>
+</div>
+<div style="mso-element:para-border-div;border:solid #F1D7E0 1.0pt;mso-border-themecolor: accent2;mso-border-alt:solid #F1D7E0 .25pt;mso-border-themecolor:accent2; padding:4.0pt 4.0pt 4.0pt 4.0pt;background:#F1D7E0;mso-background-themecolor: accent2">
+<h2><span lang="TH" style='font-size:18.0pt;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>บทเรียน <span style="mso-spacerun:yes"> </span>ใบความรู้ <span style="mso-spacerun:yes"> </span>ใบงาน<span style="mso-spacerun:yes"> </span>กระดานสนทนา</span></h2>
+</div>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style="mso-ignore:vglayout"> </span></p>
+<table align="left" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td height="2" width="0"><br/></td>
+</tr>
+<tr>
+<td><br/></td>
+<td><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></td>
+</tr>
+</tbody>
+</table>
+<span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<br style="mso-ignore:vglayout"/>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span lang="TH" style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>เมื่อนักเรียนคลิกเลือกหัวข้อที่ต้องการเรียน ในแต่ละหัวข้อจะมีรายละเอียดดังนี้</span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><strong><span style='font-size:5.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></strong></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%; tab-stops:90.0pt"><strong><span lang="TH" style='font-size:18.0pt;line-height:115%; font-family:"TH SarabunPSK","sans-serif";mso-bidi-language:TH'><span style="mso-tab-count:1"> </span></span></strong><span style="mso-fareast-language: EN-US;mso-bidi-language:TH;mso-no-proof:yes"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span><strong> </strong></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><strong><span style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></strong></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><strong><span style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></strong></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><strong><span lang="TH" style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>รายละเอียดการใช้งาน</span></strong><strong> </strong></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><strong><span style='font-size:10.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></strong></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><strong><span lang="TH" style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>1. กระดานข่าว<span style="mso-spacerun:yes"> </span></span></strong><strong> </strong></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span lang="TH" style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>เป็นพื้นที่สำหรับ คุณครู<span style="mso-spacerun:yes"> </span>เพื่อใช้แจ้งข่าวให้นักเรียนทราบในสัปดาห์นั้นๆ</span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><strong><span style='font-size:8.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></strong></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><strong><span lang="TH" style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>2. ปัญหาประจำสัปดาห์<span style="mso-spacerun:yes"> </span></span></strong><strong> </strong></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span lang="TH" style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>ปัญหาที่ได้รับไปในแต่ละสัปดาห์ เปรียบเสมือนงานที่นักเรียนต้องร่วมกันแก้ไข เป็นกลุ่ม ตามที่ได้ตกลงไว้ โดยให้นักเรียนแบ่งหน้าที่ความรับผิดชอบ แล้วโพสไว้บนกระดานสนทนาว่าใครรับหน้าที่ใด</span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><strong><span style='font-size:8.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></strong></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><strong><span lang="TH" style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>3. กระดานสนทนา</span></strong><span lang="TH" style='font-size: 18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> เป็นพื้นที่สำหรับนักเรียนเพื่อ </span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span lang="TH" style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>- แจ้งชื่อกลุ่ม และชี้แจงหน้าที่ความรับผิดชอบของสมาชิกในกลุ่ม</span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span lang="TH" style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>- ซักถาม ข้อสงสัย </span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span lang="TH" style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>- ที่ส่งงาน</span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span style="mso-ignore:vglayout;position: relative;z-index:251715584"><span style="left: 363px; position: absolute; top: -1px; width: 281px; height: 94px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></span><span style="mso-fareast-language:EN-US;mso-bidi-language:TH;mso-no-proof:yes"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span style="mso-ignore: vglayout; position: absolute; z-index: 251717632; left: 0px; margin-left: 128px; margin-top: 69px; width: 283px; height: 65px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span><span style="mso-fareast-language:EN-US;mso-bidi-language:TH;mso-no-proof:yes"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span style="mso-ignore: vglayout; position: absolute; z-index: 251725824; left: 0px; margin-left: 647px; margin-top: 422px; width: 381px; height: 123px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span><span style="mso-ignore: vglayout; position: absolute; z-index: 251723776; left: 0px; margin-left: 285px; margin-top: 300px; width: 342px; height: 119px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span><span style="mso-ignore: vglayout; position: absolute; z-index: 251721728; left: 0px; margin-left: 261px; margin-top: 41px; width: 365px; height: 256px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span><span style="mso-ignore:vglayout;position: relative;z-index:251719680"><span style="left: 253px; position: absolute; top: -13px; width: 290px; height: 53px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></span><span style="mso-fareast-language:EN-US;mso-bidi-language:TH;mso-no-proof:yes"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><strong><span style='font-size:8.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></strong></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><strong><span lang="TH" style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>4. ไฟล์เอกสาร ที่เป็นนามสกุล </span></strong><strong><span style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>PDF <span lang="TH">และ </span>word </span></strong></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span lang="TH" style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>เป็นเนื้อหาที่ครูได้จัดเตรียมไว้ให้นักเรียนได้ศึกษาด้วยตนเอง สามารถคลิกเพื่อเข้าไปเรียนรู้</span></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><strong><span style='font-size:8.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></strong></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><strong><span lang="TH" style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>5. </span></strong><strong><span style='font-size:18.0pt; line-height:115%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>youtube <span lang="TH"><span style="mso-spacerun:yes"> </span></span></span></strong></p>
+<p class="MsoNormal" style="margin-top:0cm;text-indent:36.0pt;line-height:115%"><span lang="TH" style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>เป็นสื่อการสอนในรูปแบบ </span><span style='font-size: 18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>vdo <span lang="TH">ที่นักเรียนสามารถคลิก เพื่อศึกษาเพิ่มเติม</span></span></p>
+<p class="MsoNormal" style="margin-top:0cm;line-height:115%"><strong><span lang="TH" style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>หมายเหตุ</span></strong><span lang="TH" style='font-size:18.0pt; line-height:115%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> <span style="mso-spacerun:yes"> </span></span></p>
+<p class="MsoNormal" style="margin-top:0cm;line-height:115%"><span style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>- <span lang="TH">นักเรียนสามารถศึกษาเพิ่มเติมได้จากเว็บไซต์ที่เกี่ยวข้อง ที่ครูแนะนำไว้ในหัวข้อ “หน้าหลัก” </span></span></p>
+<p class="MsoNormal" style="margin-top:0cm;line-height:115%"><span style='font-size:18.0pt;line-height:115%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>Link to <span lang="TH"><span style="mso-spacerun:yes"> </span>หรือ ค้นคว้าด้วยตัวเองจากสื่อบนระบบ </span>internet</span></p>
+<p class="MsoNormal"><span lang="TH" style='font-size:18.0pt;line-height:110%; font-family:"TH SarabunPSK","sans-serif";mso-bidi-language:TH'>- นักเรียนสามารถเรียนได้จากทุกที่ ทุกเวลา ผ่านระบบเครือข่าย </span><span style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>internet</span></p>
+<div style="mso-element:para-border-div;border:solid #B53D68 1.0pt;mso-border-themecolor: accent1;mso-border-alt:solid #B53D68 .25pt;mso-border-themecolor:accent1; padding:4.0pt 4.0pt 4.0pt 4.0pt;background:#B53D68;mso-background-themecolor: accent1">
+<h1><span lang="TH" style='font-size:18.0pt;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>การทำแบบทดสอบ </span></h1>
+</div>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style="mso-fareast-language:EN-US;mso-bidi-language: TH;mso-no-proof:yes"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style="mso-ignore: vglayout; position: absolute; z-index: 251726848; margin-left: 45px; margin-top: 186px; width: 244px; height: 62px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span><span style="mso-fareast-language:EN-US;mso-bidi-language:TH;mso-no-proof:yes"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></p>
+<p align="right" class="MsoNormal" style="text-align:right"><span style="mso-ignore:vglayout"> </span></p>
+<table align="left" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td height="14" width="86"><br/></td>
+</tr>
+<tr>
+<td><br/></td>
+<td><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></td>
+</tr>
+</tbody>
+</table>
+<span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span> <br style="mso-ignore:vglayout"/>
+<p class="MsoNormal"><span style="mso-ignore: vglayout; position: absolute; z-index: 251734016; margin-left: 397px; margin-top: 176px; width: 251px; height: 154px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span><span style="mso-fareast-language:EN-US;mso-bidi-language:TH;mso-no-proof:yes"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p align="right" class="MsoNormal" style="text-align:right"><span style="mso-ignore: vglayout; position: absolute; z-index: 251736064; left: 0px; margin-left: 69px; margin-top: 251px; width: 166px; height: 104px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span><span style="mso-fareast-language:EN-US;mso-bidi-language:TH;mso-no-proof:yes"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></p>
+<p align="center" class="MsoNormal" style="text-align:center"><span style="mso-fareast-language:EN-US;mso-bidi-language:TH;mso-no-proof:yes"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></p>
+<p class="MsoNormal"><span style="mso-ignore:vglayout;position: relative;z-index:251738112"><span style="position: absolute; left: 98px; top: -23px; width: 482px; height: 421px;"> </span></span></p>
+<table align="left" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td height="0" width="0"><br/></td>
+<td width="57"><br/></td>
+<td width="397"><br/></td>
+<td width="28"><br/></td>
+</tr>
+<tr>
+<td height="140"><br/></td>
+<td><br/></td>
+<td align="left" valign="top"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></td>
+</tr>
+<tr>
+<td height="47"><br/></td>
+</tr>
+<tr>
+<td height="234"><br/></td>
+<td align="left" colspan="3" valign="top"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></td>
+</tr>
+</tbody>
+</table>
+<span style='font-size:18.0pt;line-height:110%; font-family:"TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p align="center" class="MsoNormal" style="text-align:center"><span style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<br style="mso-ignore:vglayout"/>
+<p class="MsoNormal"><strong><span lang="TH" style='font-size:18.0pt;line-height:110%; font-family:"TH SarabunPSK","sans-serif";mso-bidi-language:TH'>หลังจากนั้นโปรแกรมจะแสดงผลคะแนนให้ทราบทันที </span></strong><strong> </strong></p>
+<p align="center" class="MsoNormal" style="text-align:center"><span style="mso-fareast-language:EN-US;mso-bidi-language:TH;mso-no-proof:yes"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p align="center" class="MsoNormal" style="text-align:center"><span style="mso-fareast-language:EN-US;mso-bidi-language:TH;mso-no-proof:yes"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></p>
+<p class="MsoNormal"><span style="mso-ignore:vglayout;position: relative;z-index:251745280"><span style="position: absolute; left: 100px; top: -13px; width: 199px; height: 91px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></span><span style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></p>
+<br style="mso-ignore:vglayout"/>
+<div style="mso-element:para-border-div;border:solid #B53D68 1.0pt;mso-border-themecolor: accent1;mso-border-alt:solid #B53D68 .25pt;mso-border-themecolor:accent1; padding:4.0pt 4.0pt 4.0pt 4.0pt;background:#B53D68;mso-background-themecolor: accent1">
+<h1><span style="mso-ignore: vglayout; position: absolute; z-index: 251683840; margin-left: 425px; margin-top: 33px; width: 151px; height: 152px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span><span lang="TH" style='font-size:18.0pt; font-family:"TH SarabunPSK","sans-serif";mso-bidi-language:TH'>การออกจากบทเรียน </span></h1>
+</div>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:2.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style="mso-ignore: vglayout; position: absolute; z-index: 251682816; left: 0px; margin-left: 518px; margin-top: 105px; width: 36px; height: 15px;"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span><span style="mso-fareast-language:EN-US;mso-bidi-language:TH;mso-no-proof:yes"><span style="color:#f59e0b; font-size:14px; font-style:italic; display:inline-block; margin: 10px 0;"></span></span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span lang="TH" style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'>หน้าจอจะแสดงสถานะของสมาชิกซึ่งจะเห็น รหัสตัวเองอยู่ด้านขวาบนจอ หากต้องการออกจากระบบ ให้คลิกลูกศรชี้ลง แล้วเลือก (ออกจากระบบ) </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><strong><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'><span style="mso-spacerun:yes"> </span>หลักเกณฑ์ และเงื่อนไข</span></strong><strong> </strong></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><strong><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></strong></p>
+<p class="MsoNormal" style="text-align:justify;text-justify:inter-cluster; text-indent:36.0pt"><span lang="TH" style='font-size:18.0pt;line-height:110%; font-family:"TH SarabunPSK","sans-serif";mso-bidi-language:TH'>การเรียนรู้ด้วยตนเองผ่านสื่ออิเล็กทรอนิกส์ (</span><span style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"'>e-Learning) </span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>เป็นการเพิ่มโอกาสในการเรียนรู้ให้กับนักเรียน และเพิ่มผลสัมฤทธิ์ทางการเรียน<span style="mso-spacerun:yes"> </span>ช่วยให้นักเรียนสามารถเรียนรู้ได้ตามอัธยาศัย ทุกที่ ทุกเวลา เพิ่มโอกาสในการทำกิจกรรมกลุ่มร่วมกัน รวมทั้งนักเรียนที่ขาดเรียน สามารถติดตามงานได้</span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal"><strong><span lang="TH" style='font-size:18.0pt;line-height:110%; font-family:"TH SarabunPSK","sans-serif";mso-bidi-language:TH'>กลุ่มเป้าหมาย </span></strong><strong> </strong></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'><span style="mso-spacerun:yes"> </span>1. </span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>นักเรียนชั้นมัธยมศึกษาปีที่ </span><span style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"'>5</span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> โรงเรียนยอแซฟอุปถัมภ์</span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'><span style="mso-spacerun:yes"> </span><span style="mso-spacerun:yes"> </span>2. </span><span lang="TH" style='font-size:18.0pt;line-height:110%; font-family:"TH SarabunPSK","sans-serif";mso-bidi-language:TH'>ผู้สนใจทั่วไป</span></p>
+<p class="MsoNormal"><strong><span style='font-size:18.0pt;line-height:110%; font-family:"TH SarabunPSK","sans-serif";mso-bidi-language:TH'> </span></strong></p>
+<p class="MsoNormal"><strong><span lang="TH" style='font-size:18.0pt;line-height:110%; font-family:"TH SarabunPSK","sans-serif";mso-bidi-language:TH'>หลักเกณฑ์และเงื่อนไข </span></strong><strong> </strong></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'><span style="mso-spacerun:yes"> </span>1. </span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>ศึกษาบทเรียนแต่ละหน้าตามลำดับ</span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'><span style="mso-spacerun:yes"> </span>2. </span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>ห้ามให้ (</span><span style='font-size:18.0pt;line-height: 110%;font-family:"TH SarabunPSK","sans-serif"'>User ID) </span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>และรหัสผ่าน (</span><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'>Password) " </span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>ของตัวเอง หรือใช้ "รหัสผู้ใช้ (</span><span style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"'>User ID) </span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif";mso-bidi-language:TH'>และ รหัสผ่าน (</span><span style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"'>Password) " </span><span lang="TH" style='font-size:18.0pt;line-height:110%; font-family:"TH SarabunPSK","sans-serif";mso-bidi-language:TH'>ของผู้อื่น<span style="mso-spacerun:yes"> </span>เพื่อเข้าระบบ (</span><span style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"'>Login) </span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>ไม่ว่ากรณีใด</span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'><span style="mso-spacerun:yes"> </span>3. </span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>ระบบนับเวลา จะบันทึกข้อมูลการเปิดศึกษาบทเรียนแต่ละบท</span></p>
+<p class="MsoNormal"><span style='font-size:18.0pt;line-height:110%;font-family: "TH SarabunPSK","sans-serif"'> </span></p>
+<p class="MsoNormal"><strong><span lang="TH" style='font-size:18.0pt;line-height:110%; font-family:"TH SarabunPSK","sans-serif";mso-bidi-language:TH'>การประเมิน :</span></strong><strong> </strong></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'><span style="mso-spacerun:yes"> </span>1. </span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>นักเรียนเข้าร่วมกิจกรรมในระบบใช้เวลารวม<span style="mso-spacerun:yes"> </span>ไม่น้อยกว่า </span><span style='font-size: 18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"'>80%</span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'> ของเวลาเรียน</span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif"'><span style="mso-spacerun:yes"> </span>2. </span><span lang="TH" style='font-size:18.0pt;line-height:110%;font-family:"TH SarabunPSK","sans-serif"; mso-bidi-language:TH'>ประเมินจากผลงานแต่ละสัปดาห์ ทั้งงานกลุ่ม และงานเดี่ยว</span></p>
+<p class="MsoNormal" style="text-indent:36.0pt"><span style='font-size:18.0pt; line-height:110%;font-family:"TH SarabunPSK","sans-serif";mso-bidi-language: TH'> </span></p>
+<!--[if gte mso 9]><xml> <o:OfficeDocumentSettings> <o:AllowPNG /> </o:OfficeDocumentSettings> </xml><![endif]--><!--[if gte mso 9]><xml> <w:WordDocument> <w:View>Normal</w:View> <w:Zoom>0</w:Zoom> <w:TrackMoves>false</w:TrackMoves> <w:TrackFormatting /> <w:PunctuationKerning /> <w:ValidateAgainstSchemas /> <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid> <w:IgnoreMixedContent>false</w:IgnoreMixedContent> <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText> <w:DoNotPromoteQF /> <w:LidThemeOther>EN-US</w:LidThemeOther> <w:LidThemeAsian>X-NONE</w:LidThemeAsian> <w:LidThemeComplexScript>TH</w:LidThemeComplexScript> <w:Compatibility> <w:BreakWrappedTables /> <w:SnapToGridInCell /> <w:ApplyBreakingRules /> <w:WrapTextWithPunct /> <w:UseAsianBreakRules /> <w:DontGrowAutofit /> <w:SplitPgBreakAndParaMark /> <w:EnableOpenTypeKerning /> <w:DontFlipMirrorIndents /> <w:OverrideTableStyleHps /> <w:UseFELayout /> </w:Compatibility> <m:mathPr> <m:mathFont m:val="Cambria Math" /> <m:brkBin m:val="before" /> <m:brkBinSub m:val="&#45;-" /> <m:smallFrac m:val="off" /> <m:dispDef /> <m:lMargin m:val="0" /> <m:rMargin m:val="0" /> <m:defJc m:val="centerGroup" /> <m:wrapIndent m:val="1440" /> <m:intLim m:val="subSup" /> <m:naryLim m:val="undOvr" /> </m:mathPr></w:WordDocument> </xml><![endif]--><!--[if gte mso 9]><xml> <w:LatentStyles DefLockedState="false" DefUnhideWhenUsed="false"   DefSemiHidden="false" DefQFormat="false" DefPriority="99"   LatentStyleCount="371"> <w:LsdException Locked="false" Priority="0" QFormat="true" Name="Normal" /> <w:LsdException Locked="false" Priority="9" QFormat="true" Name="heading 1" /> <w:LsdException Locked="false" Priority="9" SemiHidden="true"    UnhideWhenUsed="true" QFormat="true" Name="heading 2" /> <w:LsdException Locked="false" Priority="9" SemiHidden="true"    UnhideWhenUsed="true" QFormat="true" Name="heading 3" /> <w:LsdException Locked="false" Priority="9" SemiHidden="true"    UnhideWhenUsed="true" QFormat="true" Name="heading 4" /> <w:LsdException Locked="false" Priority="9" SemiHidden="true"    UnhideWhenUsed="true" QFormat="true" Name="heading 5" /> <w:LsdException Locked="false" Priority="9" SemiHidden="true"    UnhideWhenUsed="true" QFormat="true" Name="heading 6" /> <w:LsdException Locked="false" Priority="9" SemiHidden="true"    UnhideWhenUsed="true" QFormat="true" Name="heading 7" /> <w:LsdException Locked="false" Priority="9" SemiHidden="true"    UnhideWhenUsed="true" QFormat="true" Name="heading 8" /> <w:LsdException Locked="false" Priority="9" SemiHidden="true"    UnhideWhenUsed="true" QFormat="true" Name="heading 9" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="index 1" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="index 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="index 3" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="index 4" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="index 5" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="index 6" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="index 7" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="index 8" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="index 9" /> <w:LsdException Locked="false" Priority="39" SemiHidden="true"    UnhideWhenUsed="true" Name="toc 1" /> <w:LsdException Locked="false" Priority="39" SemiHidden="true"    UnhideWhenUsed="true" Name="toc 2" /> <w:LsdException Locked="false" Priority="39" SemiHidden="true"    UnhideWhenUsed="true" Name="toc 3" /> <w:LsdException Locked="false" Priority="39" SemiHidden="true"    UnhideWhenUsed="true" Name="toc 4" /> <w:LsdException Locked="false" Priority="39" SemiHidden="true"    UnhideWhenUsed="true" Name="toc 5" /> <w:LsdException Locked="false" Priority="39" SemiHidden="true"    UnhideWhenUsed="true" Name="toc 6" /> <w:LsdException Locked="false" Priority="39" SemiHidden="true"    UnhideWhenUsed="true" Name="toc 7" /> <w:LsdException Locked="false" Priority="39" SemiHidden="true"    UnhideWhenUsed="true" Name="toc 8" /> <w:LsdException Locked="false" Priority="39" SemiHidden="true"    UnhideWhenUsed="true" Name="toc 9" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Normal Indent" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="footnote text" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="annotation text" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="header" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="footer" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="index heading" /> <w:LsdException Locked="false" Priority="35" SemiHidden="true"    UnhideWhenUsed="true" QFormat="true" Name="caption" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="table of figures" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="envelope address" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="envelope return" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="footnote reference" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="annotation reference" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="line number" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="page number" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="endnote reference" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="endnote text" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="table of authorities" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="macro" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="toa heading" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List Bullet" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List Number" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List 3" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List 4" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List 5" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List Bullet 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List Bullet 3" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List Bullet 4" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List Bullet 5" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List Number 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List Number 3" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List Number 4" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List Number 5" /> <w:LsdException Locked="false" Priority="10" QFormat="true" Name="Title" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Closing" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Signature" /> <w:LsdException Locked="false" Priority="1" SemiHidden="true"    UnhideWhenUsed="true" Name="Default Paragraph Font" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Body Text" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Body Text Indent" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List Continue" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List Continue 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List Continue 3" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List Continue 4" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="List Continue 5" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Message Header" /> <w:LsdException Locked="false" Priority="11" QFormat="true" Name="Subtitle" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Salutation" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Date" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Body Text First Indent" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Body Text First Indent 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Note Heading" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Body Text 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Body Text 3" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Body Text Indent 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Body Text Indent 3" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Block Text" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Hyperlink" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="FollowedHyperlink" /> <w:LsdException Locked="false" Priority="22" QFormat="true" Name="Strong" /> <w:LsdException Locked="false" Priority="20" QFormat="true" Name="Emphasis" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Document Map" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Plain Text" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="E-mail Signature" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="HTML Top of Form" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="HTML Bottom of Form" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Normal (Web)" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="HTML Acronym" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="HTML Address" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="HTML Cite" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="HTML Code" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="HTML Definition" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="HTML Keyboard" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="HTML Preformatted" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="HTML Sample" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="HTML Typewriter" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="HTML Variable" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Normal Table" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="annotation subject" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="No List" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Outline List 1" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Outline List 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Outline List 3" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Simple 1" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Simple 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Simple 3" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Classic 1" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Classic 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Classic 3" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Classic 4" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Colorful 1" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Colorful 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Colorful 3" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Columns 1" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Columns 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Columns 3" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Columns 4" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Columns 5" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Grid 1" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Grid 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Grid 3" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Grid 4" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Grid 5" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Grid 6" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Grid 7" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Grid 8" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table List 1" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table List 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table List 3" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table List 4" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table List 5" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table List 6" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table List 7" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table List 8" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table 3D effects 1" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table 3D effects 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table 3D effects 3" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Contemporary" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Elegant" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Professional" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Subtle 1" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Subtle 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Web 1" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Web 2" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Web 3" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Balloon Text" /> <w:LsdException Locked="false" Priority="39" Name="Table Grid" /> <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"    Name="Table Theme" /> <w:LsdException Locked="false" SemiHidden="true" Name="Placeholder Text" /> <w:LsdException Locked="false" Priority="1" QFormat="true" Name="No Spacing" /> <w:LsdException Locked="false" Priority="60" Name="Light Shading" /> <w:LsdException Locked="false" Priority="61" Name="Light List" /> <w:LsdException Locked="false" Priority="62" Name="Light Grid" /> <w:LsdException Locked="false" Priority="63" Name="Medium Shading 1" /> <w:LsdException Locked="false" Priority="64" Name="Medium Shading 2" /> <w:LsdException Locked="false" Priority="65" Name="Medium List 1" /> <w:LsdException Locked="false" Priority="66" Name="Medium List 2" /> <w:LsdException Locked="false" Priority="67" Name="Medium Grid 1" /> <w:LsdException Locked="false" Priority="68" Name="Medium Grid 2" /> <w:LsdException Locked="false" Priority="69" Name="Medium Grid 3" /> <w:LsdException Locked="false" Priority="70" Name="Dark List" /> <w:LsdException Locked="false" Priority="71" Name="Colorful Shading" /> <w:LsdException Locked="false" Priority="72" Name="Colorful List" /> <w:LsdException Locked="false" Priority="73" Name="Colorful Grid" /> <w:LsdException Locked="false" Priority="60" Name="Light Shading Accent 1" /> <w:LsdException Locked="false" Priority="61" Name="Light List Accent 1" /> <w:LsdException Locked="false" Priority="62" Name="Light Grid Accent 1" /> <w:LsdException Locked="false" Priority="63" Name="Medium Shading 1 Accent 1" /> <w:LsdException Locked="false" Priority="64" Name="Medium Shading 2 Accent 1" /> <w:LsdException Locked="false" Priority="65" Name="Medium List 1 Accent 1" /> <w:LsdException Locked="false" SemiHidden="true" Name="Revision" /> <w:LsdException Locked="false" Priority="34" QFormat="true"    Name="List Paragraph" /> <w:LsdException Locked="false" Priority="29" QFormat="true" Name="Quote" /> <w:LsdException Locked="false" Priority="30" QFormat="true"    Name="Intense Quote" /> <w:LsdException Locked="false" Priority="66" Name="Medium List 2 Accent 1" /> <w:LsdException Locked="false" Priority="67" Name="Medium Grid 1 Accent 1" /> <w:LsdException Locked="false" Priority="68" Name="Medium Grid 2 Accent 1" /> <w:LsdException Locked="false" Priority="69" Name="Medium Grid 3 Accent 1" /> <w:LsdException Locked="false" Priority="70" Name="Dark List Accent 1" /> <w:LsdException Locked="false" Priority="71" Name="Colorful Shading Accent 1" /> <w:LsdException Locked="false" Priority="72" Name="Colorful List Accent 1" /> <w:LsdException Locked="false" Priority="73" Name="Colorful Grid Accent 1" /> <w:LsdException Locked="false" Priority="60" Name="Light Shading Accent 2" /> <w:LsdException Locked="false" Priority="61" Name="Light List Accent 2" /> <w:LsdException Locked="false" Priority="62" Name="Light Grid Accent 2" /> <w:LsdException Locked="false" Priority="63" Name="Medium Shading 1 Accent 2" /> <w:LsdException Locked="false" Priority="64" Name="Medium Shading 2 Accent 2" /> <w:LsdException Locked="false" Priority="65" Name="Medium List 1 Accent 2" /> <w:LsdException Locked="false" Priority="66" Name="Medium List 2 Accent 2" /> <w:LsdException Locked="false" Priority="67" Name="Medium Grid 1 Accent 2" /> <w:LsdException Locked="false" Priority="68" Name="Medium Grid 2 Accent 2" /> <w:LsdException Locked="false" Priority="69" Name="Medium Grid 3 Accent 2" /> <w:LsdException Locked="false" Priority="70" Name="Dark List Accent 2" /> <w:LsdException Locked="false" Priority="71" Name="Colorful Shading Accent 2" /> <w:LsdException Locked="false" Priority="72" Name="Colorful List Accent 2" /> <w:LsdException Locked="false" Priority="73" Name="Colorful Grid Accent 2" /> <w:LsdException Locked="false" Priority="60" Name="Light Shading Accent 3" /> <w:LsdException Locked="false" Priority="61" Name="Light List Accent 3" /> <w:LsdException Locked="false" Priority="62" Name="Light Grid Accent 3" /> <w:LsdException Locked="false" Priority="63" Name="Medium Shading 1 Accent 3" /> <w:LsdException Locked="false" Priority="64" Name="Medium Shading 2 Accent 3" /> <w:LsdException Locked="false" Priority="65" Name="Medium List 1 Accent 3" /> <w:LsdException Locked="false" Priority="66" Name="Medium List 2 Accent 3" /> <w:LsdException Locked="false" Priority="67" Name="Medium Grid 1 Accent 3" /> <w:LsdException Locked="false" Priority="68" Name="Medium Grid 2 Accent 3" /> <w:LsdException Locked="false" Priority="69" Name="Medium Grid 3 Accent 3" /> <w:LsdException Locked="false" Priority="70" Name="Dark List Accent 3" /> <w:LsdException Locked="false" Priority="71" Name="Colorful Shading Accent 3" /> <w:LsdException Locked="false" Priority="72" Name="Colorful List Accent 3" /> <w:LsdException Locked="false" Priority="73" Name="Colorful Grid Accent 3" /> <w:LsdException Locked="false" Priority="60" Name="Light Shading Accent 4" /> <w:LsdException Locked="false" Priority="61" Name="Light List Accent 4" /> <w:LsdException Locked="false" Priority="62" Name="Light Grid Accent 4" /> <w:LsdException Locked="false" Priority="63" Name="Medium Shading 1 Accent 4" /> <w:LsdException Locked="false" Priority="64" Name="Medium Shading 2 Accent 4" /> <w:LsdException Locked="false" Priority="65" Name="Medium List 1 Accent 4" /> <w:LsdException Locked="false" Priority="66" Name="Medium List 2 Accent 4" /> <w:LsdException Locked="false" Priority="67" Name="Medium Grid 1 Accent 4" /> <w:LsdException Locked="false" Priority="68" Name="Medium Grid 2 Accent 4" /> <w:LsdException Locked="false" Priority="69" Name="Medium Grid 3 Accent 4" /> <w:LsdException Locked="false" Priority="70" Name="Dark List Accent 4" /> <w:LsdException Locked="false" Priority="71" Name="Colorful Shading Accent 4" /> <w:LsdException Locked="false" Priority="72" Name="Colorful List Accent 4" /> <w:LsdException Locked="false" Priority="73" Name="Colorful Grid Accent 4" /> <w:LsdException Locked="false" Priority="60" Name="Light Shading Accent 5" /> <w:LsdException Locked="false" Priority="61" Name="Light List Accent 5" /> <w:LsdException Locked="false" Priority="62" Name="Light Grid Accent 5" /> <w:LsdException Locked="false" Priority="63" Name="Medium Shading 1 Accent 5" /> <w:LsdException Locked="false" Priority="64" Name="Medium Shading 2 Accent 5" /> <w:LsdException Locked="false" Priority="65" Name="Medium List 1 Accent 5" /> <w:LsdException Locked="false" Priority="66" Name="Medium List 2 Accent 5" /> <w:LsdException Locked="false" Priority="67" Name="Medium Grid 1 Accent 5" /> <w:LsdException Locked="false" Priority="68" Name="Medium Grid 2 Accent 5" /> <w:LsdException Locked="false" Priority="69" Name="Medium Grid 3 Accent 5" /> <w:LsdException Locked="false" Priority="70" Name="Dark List Accent 5" /> <w:LsdException Locked="false" Priority="71" Name="Colorful Shading Accent 5" /> <w:LsdException Locked="false" Priority="72" Name="Colorful List Accent 5" /> <w:LsdException Locked="false" Priority="73" Name="Colorful Grid Accent 5" /> <w:LsdException Locked="false" Priority="60" Name="Light Shading Accent 6" /> <w:LsdException Locked="false" Priority="61" Name="Light List Accent 6" /> <w:LsdException Locked="false" Priority="62" Name="Light Grid Accent 6" /> <w:LsdException Locked="false" Priority="63" Name="Medium Shading 1 Accent 6" /> <w:LsdException Locked="false" Priority="64" Name="Medium Shading 2 Accent 6" /> <w:LsdException Locked="false" Priority="65" Name="Medium List 1 Accent 6" /> <w:LsdException Locked="false" Priority="66" Name="Medium List 2 Accent 6" /> <w:LsdException Locked="false" Priority="67" Name="Medium Grid 1 Accent 6" /> <w:LsdException Locked="false" Priority="68" Name="Medium Grid 2 Accent 6" /> <w:LsdException Locked="false" Priority="69" Name="Medium Grid 3 Accent 6" /> <w:LsdException Locked="false" Priority="70" Name="Dark List Accent 6" /> <w:LsdException Locked="false" Priority="71" Name="Colorful Shading Accent 6" /> <w:LsdException Locked="false" Priority="72" Name="Colorful List Accent 6" /> <w:LsdException Locked="false" Priority="73" Name="Colorful Grid Accent 6" /> <w:LsdException Locked="false" Priority="19" QFormat="true"    Name="Subtle Emphasis" /> <w:LsdException Locked="false" Priority="21" QFormat="true"    Name="Intense Emphasis" /> <w:LsdException Locked="false" Priority="31" QFormat="true"    Name="Subtle Reference" /> <w:LsdException Locked="false" Priority="32" QFormat="true"    Name="Intense Reference" /> <w:LsdException Locked="false" Priority="33" QFormat="true" Name="Book Title" /> <w:LsdException Locked="false" Priority="37" SemiHidden="true"    UnhideWhenUsed="true" Name="Bibliography" /> <w:LsdException Locked="false" Priority="39" SemiHidden="true"    UnhideWhenUsed="true" QFormat="true" Name="TOC Heading" /> <w:LsdException Locked="false" Priority="41" Name="Plain Table 1" /> <w:LsdException Locked="false" Priority="42" Name="Plain Table 2" /> <w:LsdException Locked="false" Priority="43" Name="Plain Table 3" /> <w:LsdException Locked="false" Priority="44" Name="Plain Table 4" /> <w:LsdException Locked="false" Priority="45" Name="Plain Table 5" /> <w:LsdException Locked="false" Priority="40" Name="Grid Table Light" /> <w:LsdException Locked="false" Priority="46" Name="Grid Table 1 Light" /> <w:LsdException Locked="false" Priority="47" Name="Grid Table 2" /> <w:LsdException Locked="false" Priority="48" Name="Grid Table 3" /> <w:LsdException Locked="false" Priority="49" Name="Grid Table 4" /> <w:LsdException Locked="false" Priority="50" Name="Grid Table 5 Dark" /> <w:LsdException Locked="false" Priority="51" Name="Grid Table 6 Colorful" /> <w:LsdException Locked="false" Priority="52" Name="Grid Table 7 Colorful" /> <w:LsdException Locked="false" Priority="46"    Name="Grid Table 1 Light Accent 1" /> <w:LsdException Locked="false" Priority="47" Name="Grid Table 2 Accent 1" /> <w:LsdException Locked="false" Priority="48" Name="Grid Table 3 Accent 1" /> <w:LsdException Locked="false" Priority="49" Name="Grid Table 4 Accent 1" /> <w:LsdException Locked="false" Priority="50" Name="Grid Table 5 Dark Accent 1" /> <w:LsdException Locked="false" Priority="51"    Name="Grid Table 6 Colorful Accent 1" /> <w:LsdException Locked="false" Priority="52"    Name="Grid Table 7 Colorful Accent 1" /> <w:LsdException Locked="false" Priority="46"    Name="Grid Table 1 Light Accent 2" /> <w:LsdException Locked="false" Priority="47" Name="Grid Table 2 Accent 2" /> <w:LsdException Locked="false" Priority="48" Name="Grid Table 3 Accent 2" /> <w:LsdException Locked="false" Priority="49" Name="Grid Table 4 Accent 2" /> <w:LsdException Locked="false" Priority="50" Name="Grid Table 5 Dark Accent 2" /> <w:LsdException Locked="false" Priority="51"    Name="Grid Table 6 Colorful Accent 2" /> <w:LsdException Locked="false" Priority="52"    Name="Grid Table 7 Colorful Accent 2" /> <w:LsdException Locked="false" Priority="46"    Name="Grid Table 1 Light Accent 3" /> <w:LsdException Locked="false" Priority="47" Name="Grid Table 2 Accent 3" /> <w:LsdException Locked="false" Priority="48" Name="Grid Table 3 Accent 3" /> <w:LsdException Locked="false" Priority="49" Name="Grid Table 4 Accent 3" /> <w:LsdException Locked="false" Priority="50" Name="Grid Table 5 Dark Accent 3" /> <w:LsdException Locked="false" Priority="51"    Name="Grid Table 6 Colorful Accent 3" /> <w:LsdException Locked="false" Priority="52"    Name="Grid Table 7 Colorful Accent 3" /> <w:LsdException Locked="false" Priority="46"    Name="Grid Table 1 Light Accent 4" /> <w:LsdException Locked="false" Priority="47" Name="Grid Table 2 Accent 4" /> <w:LsdException Locked="false" Priority="48" Name="Grid Table 3 Accent 4" /> <w:LsdException Locked="false" Priority="49" Name="Grid Table 4 Accent 4" /> <w:LsdException Locked="false" Priority="50" Name="Grid Table 5 Dark Accent 4" /> <w:LsdException Locked="false" Priority="51"    Name="Grid Table 6 Colorful Accent 4" /> <w:LsdException Locked="false" Priority="52"    Name="Grid Table 7 Colorful Accent 4" /> <w:LsdException Locked="false" Priority="46"    Name="Grid Table 1 Light Accent 5" /> <w:LsdException Locked="false" Priority="47" Name="Grid Table 2 Accent 5" /> <w:LsdException Locked="false" Priority="48" Name="Grid Table 3 Accent 5" /> <w:LsdException Locked="false" Priority="49" Name="Grid Table 4 Accent 5" /> <w:LsdException Locked="false" Priority="50" Name="Grid Table 5 Dark Accent 5" /> <w:LsdException Locked="false" Priority="51"    Name="Grid Table 6 Colorful Accent 5" /> <w:LsdException Locked="false" Priority="52"    Name="Grid Table 7 Colorful Accent 5" /> <w:LsdException Locked="false" Priority="46"    Name="Grid Table 1 Light Accent 6" /> <w:LsdException Locked="false" Priority="47" Name="Grid Table 2 Accent 6" /> <w:LsdException Locked="false" Priority="48" Name="Grid Table 3 Accent 6" /> <w:LsdException Locked="false" Priority="49" Name="Grid Table 4 Accent 6" /> <w:LsdException Locked="false" Priority="50" Name="Grid Table 5 Dark Accent 6" /> <w:LsdException Locked="false" Priority="51"    Name="Grid Table 6 Colorful Accent 6" /> <w:LsdException Locked="false" Priority="52"    Name="Grid Table 7 Colorful Accent 6" /> <w:LsdException Locked="false" Priority="46" Name="List Table 1 Light" /> <w:LsdException Locked="false" Priority="47" Name="List Table 2" /> <w:LsdException Locked="false" Priority="48" Name="List Table 3" /> <w:LsdException Locked="false" Priority="49" Name="List Table 4" /> <w:LsdException Locked="false" Priority="50" Name="List Table 5 Dark" /> <w:LsdException Locked="false" Priority="51" Name="List Table 6 Colorful" /> <w:LsdException Locked="false" Priority="52" Name="List Table 7 Colorful" /> <w:LsdException Locked="false" Priority="46"    Name="List Table 1 Light Accent 1" /> <w:LsdException Locked="false" Priority="47" Name="List Table 2 Accent 1" /> <w:LsdException Locked="false" Priority="48" Name="List Table 3 Accent 1" /> <w:LsdException Locked="false" Priority="49" Name="List Table 4 Accent 1" /> <w:LsdException Locked="false" Priority="50" Name="List Table 5 Dark Accent 1" /> <w:LsdException Locked="false" Priority="51"    Name="List Table 6 Colorful Accent 1" /> <w:LsdException Locked="false" Priority="52"    Name="List Table 7 Colorful Accent 1" /> <w:LsdException Locked="false" Priority="46"    Name="List Table 1 Light Accent 2" /> <w:LsdException Locked="false" Priority="47" Name="List Table 2 Accent 2" /> <w:LsdException Locked="false" Priority="48" Name="List Table 3 Accent 2" /> <w:LsdException Locked="false" Priority="49" Name="List Table 4 Accent 2" /> <w:LsdException Locked="false" Priority="50" Name="List Table 5 Dark Accent 2" /> <w:LsdException Locked="false" Priority="51"    Name="List Table 6 Colorful Accent 2" /> <w:LsdException Locked="false" Priority="52"    Name="List Table 7 Colorful Accent 2" /> <w:LsdException Locked="false" Priority="46"    Name="List Table 1 Light Accent 3" /> <w:LsdException Locked="false" Priority="47" Name="List Table 2 Accent 3" /> <w:LsdException Locked="false" Priority="48" Name="List Table 3 Accent 3" /> <w:LsdException Locked="false" Priority="49" Name="List Table 4 Accent 3" /> <w:LsdException Locked="false" Priority="50" Name="List Table 5 Dark Accent 3" /> <w:LsdException Locked="false" Priority="51"    Name="List Table 6 Colorful Accent 3" /> <w:LsdException Locked="false" Priority="52"    Name="List Table 7 Colorful Accent 3" /> <w:LsdException Locked="false" Priority="46"    Name="List Table 1 Light Accent 4" /> <w:LsdException Locked="false" Priority="47" Name="List Table 2 Accent 4" /> <w:LsdException Locked="false" Priority="48" Name="List Table 3 Accent 4" /> <w:LsdException Locked="false" Priority="49" Name="List Table 4 Accent 4" /> <w:LsdException Locked="false" Priority="50" Name="List Table 5 Dark Accent 4" /> <w:LsdException Locked="false" Priority="51"    Name="List Table 6 Colorful Accent 4" /> <w:LsdException Locked="false" Priority="52"    Name="List Table 7 Colorful Accent 4" /> <w:LsdException Locked="false" Priority="46"    Name="List Table 1 Light Accent 5" /> <w:LsdException Locked="false" Priority="47" Name="List Table 2 Accent 5" /> <w:LsdException Locked="false" Priority="48" Name="List Table 3 Accent 5" /> <w:LsdException Locked="false" Priority="49" Name="List Table 4 Accent 5" /> <w:LsdException Locked="false" Priority="50" Name="List Table 5 Dark Accent 5" /> <w:LsdException Locked="false" Priority="51"    Name="List Table 6 Colorful Accent 5" /> <w:LsdException Locked="false" Priority="52"    Name="List Table 7 Colorful Accent 5" /> <w:LsdException Locked="false" Priority="46"    Name="List Table 1 Light Accent 6" /> <w:LsdException Locked="false" Priority="47" Name="List Table 2 Accent 6" /> <w:LsdException Locked="false" Priority="48" Name="List Table 3 Accent 6" /> <w:LsdException Locked="false" Priority="49" Name="List Table 4 Accent 6" /> <w:LsdException Locked="false" Priority="50" Name="List Table 5 Dark Accent 6" /> <w:LsdException Locked="false" Priority="51"    Name="List Table 6 Colorful Accent 6" /> <w:LsdException Locked="false" Priority="52"    Name="List Table 7 Colorful Accent 6" /> </w:LatentStyles> </xml><![endif]--><!--[if gte mso 10]> <mce:style><!   /* Style Definitions */  table.MsoNormalTable 	{mso-style-name:"Table Normal"; 	mso-tstyle-rowband-size:0; 	mso-tstyle-colband-size:0; 	mso-style-noshow:yes; 	mso-style-priority:99; 	mso-style-parent:""; 	mso-padding-alt:0cm 5.4pt 0cm 5.4pt; 	mso-para-margin-top:6.0pt; 	mso-para-margin-right:0cm; 	mso-para-margin-bottom:0cm; 	mso-para-margin-left:0cm; 	mso-para-margin-bottom:.0001pt; 	line-height:110%; 	mso-pagination:widow-orphan; 	font-size:11.0pt; 	font-family:"Times New Roman","serif"; 	mso-ascii-font-family:"Times New Roman"; 	mso-ascii-theme-font:minor-latin; 	mso-hansi-font-family:"Times New Roman"; 	mso-hansi-theme-font:minor-latin; 	mso-bidi-font-family:"Angsana New"; 	mso-bidi-theme-font:minor-bidi; 	mso-fareast-language:JA; 	mso-bidi-language:AR-SA;} --> <!--[endif] --><!--[if gte mso 9]><xml> <o:shapedefaults v:ext="edit" spidmax="2094" /> </xml><![endif]--><!--[if gte mso 9]><xml> <o:shapelayout v:ext="edit"> <o:idmap v:ext="edit" data="2" /> <o:rules v:ext="edit"> <o:r id="V:Rule1" type="connector" idref="#Straight_x0020_Arrow_x0020_Connector_x0020_40" /> <o:r id="V:Rule2" type="callout" idref="#Rectangular_x0020_Callout_x0020_62" /> <o:r id="V:Rule3" type="callout" idref="#Rectangular_x0020_Callout_x0020_60" /> <o:r id="V:Rule4" type="callout" idref="#Rectangular_x0020_Callout_x0020_59" /> <o:r id="V:Rule5" type="callout" idref="#Rectangular_x0020_Callout_x0020_58" /> <o:r id="V:Rule6" type="callout" idref="#Rectangular_x0020_Callout_x0020_57" /> <o:r id="V:Rule7" type="callout" idref="#Rectangular_x0020_Callout_x0020_56" /> <o:r id="V:Rule8" type="callout" idref="#Rectangular_x0020_Callout_x0020_48" /> <o:r id="V:Rule9" type="callout" idref="#Rounded_x0020_Rectangular_x0020_Callout_x0020_52" /> <o:r id="V:Rule10" type="callout" idref="#Rounded_x0020_Rectangular_x0020_Callout_x0020_53" /> <o:r id="V:Rule11" type="callout" idref="#Rounded_x0020_Rectangular_x0020_Callout_x0020_54" /> <o:r id="V:Rule12" type="callout" idref="#Rounded_x0020_Rectangular_x0020_Callout_x0020_55" /> <o:r id="V:Rule13" type="callout" idref="#Rounded_x0020_Rectangular_x0020_Callout_x0020_51" /> <o:r id="V:Rule14" type="callout" idref="#Rounded_x0020_Rectangular_x0020_Callout_x0020_50" /> <o:r id="V:Rule15" type="callout" idref="#Rounded_x0020_Rectangular_x0020_Callout_x0020_42" /> <o:r id="V:Rule16" type="callout" idref="#Rounded_x0020_Rectangular_x0020_Callout_x0020_28" /> <o:r id="V:Rule17" type="callout" idref="#Rounded_x0020_Rectangular_x0020_Callout_x0020_15" /> <o:r id="V:Rule18" type="callout" idref="#Rounded_x0020_Rectangular_x0020_Callout_x0020_13" /> <o:r id="V:Rule19" type="callout" idref="#Rounded_x0020_Rectangular_x0020_Callout_x0020_6" /> <o:r id="V:Rule20" type="callout" idref="#Rounded_x0020_Rectangular_x0020_Callout_x0020_4" /> <o:r id="V:Rule21" type="connector" idref="#Straight_x0020_Arrow_x0020_Connector_x0020_26" /> <o:r id="V:Rule22" type="connector" idref="#Straight_x0020_Arrow_x0020_Connector_x0020_19" /> <o:r id="V:Rule23" type="connector" idref="#Straight_x0020_Arrow_x0020_Connector_x0020_22" /> </o:rules> </o:shapelayout></xml><![endif]--></div>
+</td>
+</tr>
+<tr>
+<td class="modifydate">
+		Last Updated on Thursday, 21 September 2017 10:40	</td>
+</tr>
+</table>
+        </div>
+
+        <!-- Footer back button -->
+        <div class="lesson-footer">
+            <a class="footer-back" href="../../index.html">← กลับไปหน้าหลัก</a>
+        </div>
+    </div>
+</body>
+</html>
